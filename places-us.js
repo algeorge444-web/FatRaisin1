@@ -10063,7 +10063,6 @@
 ["Otherwise Brewing","1402 Grant Ave, San Francisco, CA 94133","San Francisco, CA","415-300-3474","otherwisebrewing.com",37.799903,-122.407316,"ovt",0,"brewery","c3d7rv7"],
 ["Gold Bar Whiskey Distillery","1 Ave of the Palms #167, San Francisco, CA 94130","San Francisco, CA","415-592-2177","goldbarwhiskey.com",37.817226,-122.37069,"ovt",0,"distillery","cedl375"],
 ["Howell Mountain Vineyards","400 California Ave, San Francisco, CA 94130","San Francisco, CA","707-637-9400","howellmountainvineyards.com",37.818442,-122.3673,"ovt",0,"winery","cmmlwz3"],
-["Sottomarino Winery","485 Jefferson St, San Francisco, CA 94109","San Francisco, CA","415-967-4200","sottomarinowinery.com",37.80717,-122.42017,"ovt",0,"winery","c9ncigp"],
 ["Sol Rouge Winery","29 Ave G, San Francisco, CA 94130","San Francisco, CA","415-756-2254","solrouge.com",37.818364,-122.366917,"ovt",0,"winery","cu35f2j"],
 ["Treasure Island Wines","995 9th St #201, San Francisco, CA 94130","San Francisco, CA","415-598-0155","tiwines.net",37.825711,-122.369354,"ovt",0,"winery","c675p93"],
 ["Kendric Vineyards","401 13th St, San Francisco, CA 94130","San Francisco, CA","415-806-4944","kendricvineyards.com",37.827241,-122.374586,"ovt",0,"winery","cg093sh"],
