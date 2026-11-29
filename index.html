@@ -6302,7 +6302,7 @@ function fillOneWine(w){
     }).catch(function(){});
   });
   /* the wine's own web page, through the helper */
-  p=p.then(function(){if(!wineNeeds(w)||!helperUrl())return;var pl=w.wid&&winery(w.wid),site=pl&&pl.website?hostOfUrl(/^https?:/.test(pl.website)?pl.website:'https://'+pl.website):'';
+  p=p.then(function(){if(!wineNeeds(w)||!helperUrl()||!WEB_SEARCH)return;var pl=w.wid&&winery(w.wid),site=pl&&pl.website?hostOfUrl(/^https?:/.test(pl.website)?pl.website:'https://'+pl.website):'';
     return helperGet('/find',{name:w.name||'',producer:w.producer||'',vintage:w.vintage||'',site:site,ctry:(pl&&countryOf(pl)==='US')?'US':''}).then(function(info){
       if(!info||!info.found||!webNameAgrees(w.name,info.title,w.producer))return;
       var txt=(String(info.title||'')+' '+String(info.description||'')).toLowerCase(),t='';
@@ -7130,6 +7130,9 @@ function titleCaseKeep(v){v=String(v||'').trim();return v===v.toUpperCase()&&/[A
    its name, price, official picture and description. Browsers can't read other websites directly. ----- */
 var HELPER_BUILTIN='https://floral-heart-6834.algeorge444.workers.dev'; /* paste your helper's address here to switch web lookup on for everyone who uses the app */
 var HLKEY='cellardoor:helper:v1';
+/* Web search for a wine's own page (the helper's /find, which needs a paid search service). Off since Nov 29 2026:
+   Serper's free searches ran out. Set to true once the helper has a working SEARCH_KEY again. */
+var WEB_SEARCH=false;
 function helperUrl(){var v='';try{v=localStorage.getItem(HLKEY)||''}catch(e){}return String(v||HELPER_BUILTIN||'').trim().replace(/\/+$/,'')}
 function helperGet(path,params){
   var base=helperUrl();if(!base)return Promise.reject({msg:'nohelper'});
@@ -7203,7 +7206,7 @@ function webNameAgrees(name,title,producer){
   return hit*2>=want.length&&hit>=Math.min(2,want.length);
 }
 function webFind(s){
-  if(!s||s.kind!=='wine')return;
+  if(!s||s.kind!=='wine'||!WEB_SEARCH)return;
   keepWineForm();var d=s.draft||{};
   if(!d.name&&!d.producer){s.webStatus={state:'err',msg:'Type the wine\u2019s name or producer first, then search.'};renderSheet();return}
   var w=d.wid&&winery(d.wid),site=w&&w.website?hostOfUrl(/^https?:/.test(w.website)?w.website:'https://'+w.website):'';
@@ -7221,7 +7224,7 @@ function webFind(s){
   }).catch(function(e){if(S.sheet!==s)return;var m=(e&&e.msg)||'';s.webStatus={state:'err',msg:m==='nohelper'?'':/(Serper|Brave Search) answered (400|402|429)/.test(m)?(isOwner()?'Web search is paused: the search service ('+m.split(' ')[0]+') has run out of searches. Top it up, then try again. Everything else here still works.':'Web search isn\u2019t available right now. The label photos and \u201cFind this wine\u201d still work.'):(m||'The web lookup didn\u2019t work.')};renderSheet()});
 }
 function autoWebLookup(s){
-  if(!s||s.kind!=='wine'||!helperUrl())return;
+  if(!s||s.kind!=='wine'||!helperUrl()||!WEB_SEARCH)return;
   var d=s.draft||{};if(!d.name&&!d.producer)return;
   /* already found the wine's page: more photos don't need another search (tap “Search the web” to redo it) */
   if(s.webStatus&&s.webStatus.state==='found')return;
@@ -7240,6 +7243,14 @@ function webBlockHTML(s){
   var d=s.draft||{},ws=s.webStatus||{};
   if(!helperUrl())return !isOwner()?'':'<p class="note" style="margin:0 0 12px"><button class="link" data-action="helper-setup">Set up web lookup</button> to fill in the price, official picture and description from the wine\u2019s own web page.</p>';
   var msg='';
+  if(!WEB_SEARCH){
+    if(!ws.state&&s.labelResps&&s.labelResps.length===1&&!s.pending)return '<p class="note" style="margin:0 0 12px">Add the back label next: it usually has the description.</p>';
+    if(ws.state==='err'&&ws.msg)msg='<p class="note" style="margin:0;color:var(--danger)">'+esc(ws.msg)+'</p>';
+    else if(ws.state==='busy')msg='<p class="note" style="margin:0">Reading the web page\u2026</p>';
+    else if(ws.state==='found')msg='<p class="note" style="margin:0">Read '+esc(ws.site||'the web page')+(ws.filled&&ws.filled.length?'. Filled in: '+esc(ws.filled.join(', '))+'.':'. Nothing new to add.')+'</p>';
+    if(!safeUrl(d.link))return msg?'<div class="weblook">'+msg+'</div>':'';
+    return '<div class="weblook">'+msg+'<div class="sheet-actions" style="justify-content:flex-start;flex-wrap:wrap;margin-top:'+(msg?'8px':'0')+'"><button class="btn small" data-action="cellar-web-link"'+(ws.state==='busy'?' disabled':'')+'>Read the web page link</button></div></div>';
+  }
   if(!ws.state&&s.labelResps&&s.labelResps.length===1&&!s.pending)
     return '<div class="weblook"><p class="note" style="margin:0">Add the back label next. The app reads it first, then searches the web with the details from both sides.</p>'+
       '<div class="sheet-actions" style="justify-content:flex-start;flex-wrap:wrap;margin-top:8px"><button class="btn small primary" data-action="cellar-label-again">'+CAM_ICON+'<span>Add the back label</span></button>'+
@@ -8515,7 +8526,7 @@ function cimpProgText(){return (CIMP.running?'Adding\u2026 ':'Done. ')+CIMP.done
 function cimpProg(){var el=$('#cimpProg');if(el)el.textContent=cimpProgText();else if(S.sheet&&S.sheet.kind==='catimport')renderSheet()}
 /* fill gaps from the wine's own web page, through the web lookup helper */
 function cimpLookup(w){
-  if(!helperUrl()||(w.img&&w.link&&w.grapes&&w.desc))return Promise.resolve(w);
+  if(!helperUrl()||!WEB_SEARCH||(w.img&&w.link&&w.grapes&&w.desc))return Promise.resolve(w);
   return helperGet('/find',{name:w.name,producer:w.producer||'',vintage:w.vintage||''}).then(function(info){
     if(!info||!info.found||!info.confident)return w;
     if(!w.img&&info.image)w.img=info.image;
