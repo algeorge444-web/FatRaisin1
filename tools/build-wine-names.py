@@ -53,8 +53,11 @@ print('LWIN rows', nl, 'from', [os.path.basename(f) for f in lw])
 
 # ---- US label approvals ----
 nu = 0
+MAX_ROWS = 380000  # keeps the file (and the phone's first search) a reasonable size
 for f in sorted(glob.glob(os.path.join(ROOT, 'tools/cola/*.json.gz')), reverse=True):  # newest years first
+    if len(rows) >= MAX_ROWS: print('row cap reached, skipping', os.path.basename(f)); continue
     for brand, fanciful, code, origin, year in json.load(gzip.open(f)):
+        if len(rows) >= MAX_ROWS: break
         before = len(rows); add(brand, fanciful, COLA_TYPE.get(code, 'other'), origin, 'U'); nu += len(rows) - before
 print('US label rows', nu)
 
