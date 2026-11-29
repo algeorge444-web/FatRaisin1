@@ -1,3 +1,5 @@
+session retry 0 ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+session retry 1 ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
 2024-01-01 2024-01-04 all 911 911
 2024-01-05 2024-01-08 all 506 1419
 2024-01-09 2024-01-10 all 804 2226
