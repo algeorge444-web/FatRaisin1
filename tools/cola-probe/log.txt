@@ -1,12 +1,15 @@
 AIA http://crt.sectigo.com/EntrustOVTLSIssuingRSACA2.crt
 adv 0
-total 324
-drwxr-xr-x 2 runner runner   4096 Nov 29 13:36 .
-drwxr-xr-x 3 runner runner   4096 Nov 29 13:36 ..
--rw-r--r-- 1 runner runner 118127 Nov 29 13:36 adv.html
--rw-r--r-- 1 runner runner 182960 Nov 29 13:36 bundle.pem
--rw-r--r-- 1 runner runner   1594 Nov 29 13:36 inter.bin
--rw-r--r-- 1 runner runner   2216 Nov 29 13:36 inter.pem
--rw-r--r-- 1 runner runner   1511 Nov 29 13:36 jar
--rw-r--r-- 1 runner runner   2455 Nov 29 13:36 leaf.pem
--rw-r--r-- 1 runner runner     63 Nov 29 13:36 log.txt
+probe 0
+total 352
+drwxr-xr-x 2 runner runner   4096 Nov 29 13:38 .
+drwxr-xr-x 3 runner runner   4096 Nov 29 13:38 ..
+-rw-r--r-- 1 runner runner 118127 Nov 29 13:38 adv.html
+-rw-r--r-- 1 runner runner 182960 Nov 29 13:38 bundle.pem
+-rw-r--r-- 1 runner runner   1594 Nov 29 13:38 inter.bin
+-rw-r--r-- 1 runner runner   2216 Nov 29 13:38 inter.pem
+-rw-r--r-- 1 runner runner   1511 Nov 29 13:38 jar
+-rw-r--r-- 1 runner runner   2455 Nov 29 13:38 leaf.pem
+-rw-r--r-- 1 runner runner      0 Nov 29 13:38 links.txt
+-rw-r--r-- 1 runner runner     71 Nov 29 13:38 log.txt
+-rw-r--r-- 1 runner runner  28340 Nov 29 13:38 results.html
