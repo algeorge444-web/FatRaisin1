@@ -7130,9 +7130,9 @@ function titleCaseKeep(v){v=String(v||'').trim();return v===v.toUpperCase()&&/[A
    its name, price, official picture and description. Browsers can't read other websites directly. ----- */
 var HELPER_BUILTIN='https://floral-heart-6834.algeorge444.workers.dev'; /* paste your helper's address here to switch web lookup on for everyone who uses the app */
 var HLKEY='cellardoor:helper:v1';
-/* Web search for a wine's own page (the helper's /find, which needs a paid search service). Off since Nov 29 2026:
-   Serper's free searches ran out. Set to true once the helper has a working SEARCH_KEY again. */
-var WEB_SEARCH=false;
+/* Web search for a wine's own page (the helper's /find). Since Nov 29 2026 the helper uses Tavily (free 1,000 searches a month;
+   Serper's free searches ran out). Set to false to hide it if the search service stops working. */
+var WEB_SEARCH=true;
 function helperUrl(){var v='';try{v=localStorage.getItem(HLKEY)||''}catch(e){}return String(v||HELPER_BUILTIN||'').trim().replace(/\/+$/,'')}
 function helperGet(path,params){
   var base=helperUrl();if(!base)return Promise.reject({msg:'nohelper'});
