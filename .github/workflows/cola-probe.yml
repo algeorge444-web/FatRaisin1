@@ -15,8 +15,11 @@ jobs:
       - run: |
           mkdir -p tools/cola-probe; cd tools/cola-probe
           UA="Mozilla/5.0 (FatRaisin wine list; github.com/algeorge444-web/FatRaisin1)"
-          curl -sL -c jar -b jar -A "$UA" -m 60 -o adv.html https://www.ttbonline.gov/colasonline/publicSearchColasAdvanced.do || true
-          curl -sL -A "$UA" -m 60 -o save.pdf https://www.ttb.gov/images/pdfs/labeling_colas-docs/save-search-results-in-public-cola-registry.pdf || true
+          rm -f save.pdf
+          for u in https://www.ttbonline.gov/colasonline/publicSearchColasAdvanced.do https://ttbonline.gov/colasonline/publicSearchColasBasic.do; do
+            curl -svL -c jar -b jar -A "$UA" -m 90 -o adv-$(echo $u|md5sum|cut -c1-6).html "$u" 2>> log.txt; echo "exit $? $u" >> log.txt
+          done
+          dig +short www.ttbonline.gov >> log.txt 2>&1 || true
           ls -la; rm -f jar
       - run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"
