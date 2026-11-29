@@ -712,6 +712,7 @@ main{max-width:920px;margin:0 auto;padding:16px 16px 110px}
 .wvfoot{margin-top:12px}
 .weblook{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 12px}
 .wgallery{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;margin-bottom:10px;-webkit-overflow-scrolling:touch}
+.wfind{display:flex;flex-direction:column;gap:4px;margin-top:6px}.wfind:empty{display:none}.wfind-row{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line,rgba(0,0,0,.1));background:var(--soft);color:inherit;font:inherit;cursor:pointer}.wfind-row b{font-weight:600}.wfind-row span{font-size:.85em;opacity:.75}
 .wthumb{position:relative;flex:none;width:72px;height:96px;border-radius:10px;overflow:hidden;background:var(--soft);border:2px solid transparent}
 .wthumb.cov{border-color:var(--accent-text)}
 .wthumb .wpick{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
@@ -6369,6 +6370,8 @@ function wineSheetHTML(s){
         return '<div class="wthumb web'+(on?' cov':'')+'"><button class="wpick" data-action="cellar-webimg" data-url="'+esc(u)+'" aria-label="Use this picture"><img src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth<160||this.naturalWidth>this.naturalHeight*1.25)this.closest(\'.wthumb\').style.display=\'none\'" onerror="this.closest(\'.wthumb\').style.display=\'none\'"></button>'+(on?'<span class="tag">Picture</span>':'')+'</div>';
       }).join('')+'</div><small>Pictures found online. They can be of a different wine, so they\u2019re only used if you tap one'+(d.cover==='web'?'. <button class="link" data-action="cellar-webimg-off">Use my photo instead</button>':'')+'. Pictures from the web load from the site they\u2019re on.</small></div>':'')+
     webBlockHTML(s)+
+    '<div class="field wfindf"><label for="cFind">Find this wine</label><input id="cFind" type="search" autocomplete="off" placeholder="Type the winery or wine name" value="'+esc(s.findQ||'')+'"><div id="cFindList" class="wfind" role="listbox">'+wnListHTML(s.findQ||'')+'</div>'+
+      '<small>Searches free wine lists (Liv-ex LWIN, US label approvals, BC Liquor Stores, VinoFYI). Pick one to fill in the name, winery, type and region.</small></div>'+
     field('cName','Wine name *',d.name||'',{ph:'e.g. Cabernet Franc Reserve'})+
     field('cProducer','Winery or producer',d.producer||'',{ph:'e.g. Peller Estates'})+
     '<div class="fieldrow">'+field('cVintage','Vintage',d.vintage||'',{type:'number',ph:'2021'})+
@@ -8177,6 +8180,91 @@ function catBackfill(){
     catPublish(todo[i++],null,true,true).then(function(r){if(r)ok++;else{catBackfill.busy=false;return}next()});
   })();
 }
+/* ---------- "Find this wine": searches free wine lists by name (wine-names.js: Liv-ex LWIN + US TTB label approvals,
+   plus the BC list in wine-barcodes.js). Both files load only when someone starts typing in the box. ---------- */
+var WN={p:null,rows:null,low:null,res:[],t:0};
+var WN_SRC={L:'Liv-ex LWIN',U:'US label approvals (TTB)',B:'BC Liquor Stores',V:'VinoFYI'};
+/* VinoFYI's free wine API (no key, CORS on) is asked live as you type; nothing is copied in bulk. */
+var WNV={q:'',res:[],ab:null,t:0};
+function wnVino(q){
+  q=String(q||'').trim();if(foldText(q).replace(/ /g,'').length<3){WNV.q='';WNV.res=[];return}
+  if(WNV.q===q)return;WNV.q=q;WNV.res=[];try{WNV.ab&&WNV.ab.abort()}catch(e){}
+  var ab=WNV.ab=typeof AbortController!=='undefined'?new AbortController():null;
+  var toks=foldText(q).split(' ').filter(function(w){return w.length>=2}),key=toks.slice().sort(function(a,b){return b.length-a.length})[0]||q;
+  fetch('https://vinofyi.com/api/v1/wines/?search='+encodeURIComponent(key),ab?{signal:ab.signal}:{}).then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(!j||WNV.q!==q)return;
+    var tmap={red:'red',white:'white','ros\u00e9':'rose',rose:'rose',sparkling:'sparkling',dessert:'dessert',fortified:'dessert'};
+    var rs=(j.results||[]).filter(function(w){var t=' '+foldText([w.winery_name,w.name,w.region_name,w.country_name].join(' '))+' ';return toks.every(function(k){return t.indexOf(k)>=0})});
+    WNV.res=rs.slice(0,6).map(function(w){return {producer:w.winery_name||'',name:w.name||'',type:tmap[String(w.wine_type||'').toLowerCase()]||'other',
+      region:[w.region_name,w.country_name].filter(Boolean).join(', '),abv:+w.abv>0?+w.abv:'',src:'V',barcode:'',vintage:'',
+      link:w.slug?'https://vinofyi.com/wine/'+encodeURIComponent(w.slug)+'/':'',
+      style:[w.body,w.acidity?String(w.acidity).toLowerCase()+' acidity':''].filter(Boolean).join(', ')}});
+    wnRefresh();
+  }).catch(function(){});
+}
+function wnLoad(){
+  if(WN.p)return WN.p;
+  var names=new Promise(function(res){var sc=document.createElement('script');sc.src='wine-names.js?v='+(window.FR_DV||1);sc.async=true;
+    sc.onload=function(){res(window.FR_WN||'')};sc.onerror=function(){res('')};document.head.appendChild(sc)});
+  if(!BCW.p)bcWineGet('0');
+  WN.p=Promise.all([names,BCW.p.catch(function(){return {}})]).then(function(a){
+    var rows=a[0]?String(a[0]).split('\n'):[],bc=a[1]||{};
+    Object.keys(bc).forEach(function(k){var e=bc[k];if(e&&e[0])rows.push([e[1]||'',e[0],e[3]||'',e[5]||'','B',k,e[2]||'',e[4]||''].join('\t'))});
+    WN.rows=rows;WN.low=rows.map(function(r){var f=r.split('\t');return ' '+foldText(f[0]+' '+f[1])+' '});
+    try{delete window.FR_WN}catch(e){window.FR_WN=null}
+    return rows;
+  }).catch(function(){WN.p=null;return []});
+  return WN.p;
+}
+function wnSearch(q){
+  var toks=foldText(q).split(' ').filter(function(w){return w.length>=2});
+  if(!toks.length||!WN.low)return [];
+  var hits=[],low=WN.low;
+  for(var i=0;i<low.length&&hits.length<400;i++){
+    var s=low[i],ok=true;
+    for(var j=0;j<toks.length;j++){if(s.indexOf(toks[j])<0){ok=false;break}}
+    if(ok)hits.push(i);
+  }
+  var first=' '+toks[0];
+  var rank=function(i){return (low[i].indexOf(first)===0?0:low[i].indexOf(first)>0?1:2)};
+  hits.sort(function(a,b){return rank(a)-rank(b)||low[a].length-low[b].length});
+  var seen={},out=[];
+  hits.forEach(function(i){if(out.length>=8)return;var k=low[i];if(seen[k])return;seen[k]=1;out.push(wnRow(WN.rows[i]))});
+  return out;
+}
+function wnRow(line){
+  var f=line.split('\t');
+  var o={producer:titleCaseKeep(f[0]||''),name:titleCaseKeep(f[1]||''),type:f[2]||'',region:titleCaseKeep(f[3]||''),src:f[4]||'',barcode:f[5]||'',vintage:f[6]||'',abv:f[7]||''};
+  if(!o.name){var tl=(WTYPES.filter(function(t){return t[0]===o.type})[0]||[])[1];o.name=o.producer+(tl&&o.type!=='other'?' '+tl:'')}
+  return o;
+}
+function wnListHTML(q){
+  q=String(q||'').trim();if(foldText(q).replace(/ /g,'').length<2)return '';
+  if(!WN.low){wnLoad().then(wnRefresh);return '<p class="note" style="margin:6px 0 0">Loading the wine lists…</p>'}
+  WN.res=wnSearch(q);
+  if(WNV.q===q&&WNV.res.length){var have={};WN.res.forEach(function(o){have[foldText(o.producer+' '+o.name)]=1});
+    WN.res=WN.res.slice(0,5).concat(WNV.res.filter(function(o){return !have[foldText(o.producer+' '+o.name)]}).slice(0,4)).concat(WN.res.slice(5)).slice(0,10)}
+  if(!WN.res.length)return '<p class="note" style="margin:6px 0 0">No match in the wine lists. Try fewer words, or just type the details below.</p>';
+  return WN.res.map(function(o,i){
+    var tl=(WTYPES.filter(function(t){return t[0]===o.type})[0]||[])[1]||'';
+    var sub=[o.name!==o.producer?o.producer:'',tl,o.region,o.vintage,o.src==='V'?'VinoFYI':''].filter(Boolean).join(' · ');
+    return '<button type="button" class="wfind-row" role="option" data-action="cellar-find-pick" data-i="'+i+'"><b>'+esc(o.name)+'</b>'+(sub?'<span>'+esc(sub)+'</span>':'')+'</button>';
+  }).join('');
+}
+function wnRefresh(){var s=S.sheet,box=$('#cFindList'),inp=$('#cFind');if(!s||!box||!inp)return;box.innerHTML=wnListHTML(inp.value);
+  if(WNV.q!==String(inp.value).trim()){clearTimeout(WNV.t);WNV.t=setTimeout(function(){var i2=$('#cFind');if(i2)wnVino(i2.value)},350)}}
+function wnPick(i){
+  var s=S.sheet,o=WN.res[+i];if(!s||!o)return;
+  keepWineForm();var d=s.draft=s.draft||{};
+  d.name=o.name;if(o.producer)d.producer=o.producer;if(o.type)d.type=o.type;if(o.region)d.region=o.region;
+  if(o.vintage&&!d.vintage)d.vintage=+o.vintage;if(o.abv&&+o.abv>0&&!d.abv)d.abv=+o.abv;
+  if(o.barcode&&!d.barcode)d.barcode=o.barcode;
+  if(o.link&&!d.link)d.link=o.link;
+  if(o.style&&!d.notes)d.notes=o.style.charAt(0).toUpperCase()+o.style.slice(1)+'.';
+  s.findQ='';WN.res=[];s.lookup='';
+  s.note='Filled in from '+(WN_SRC[o.src]||'a wine list')+'. Add the vintage and anything else on the label, then check it over.';
+  renderSheet();
+}
 /* wine barcodes from BC's open product list, in their own file that loads only when a barcode is scanned */
 var BCW={p:null};
 function bcWineGet(code){
@@ -8306,7 +8394,7 @@ function catalogSheetHTML(){
     (!S.fbUser?'<p class="note">Sign in to share the wines in your cellar to the catalogue.</p>':
       (CAT.lastErr?'<div class="weblook"><p class="note" style="margin:0;color:var(--danger)">Your wines couldn\u2019t be shared: '+esc(CAT.lastErr)+'</p><div class="sheet-actions" style="justify-content:flex-start;margin-top:8px"><button class="btn small" data-action="cat-share">Try again</button></div></div>':''))+
     '<div class="clist" id="catList">'+catListInner()+'</div>'+
-    '<p class="note" style="margin-top:14px">Some wine details and barcodes come from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> (open data, ODbL), from wineries\u2019 own websites, and from the BC Liquor Stores price list, which contains information licensed under the Open Government Licence \u2013 British Columbia.</p>';
+    '<p class="note" style="margin-top:14px">Some wine details and barcodes come from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> (open data, ODbL), from wineries\u2019 own websites, and from the BC Liquor Stores price list, which contains information licensed under the Open Government Licence \u2013 British Columbia. The \u201cFind this wine\u201d search uses the <a href="https://www.liv-ex.com/lwin/" target="_blank" rel="noopener">Liv-ex LWIN database</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; names shortened and wine types simplified) and label approvals from the <a href="https://www.ttbonline.gov/colasonline/publicSearchColasBasic.do" target="_blank" rel="noopener">US TTB Public COLA Registry</a> (public data), and looks wines up live in <a href="https://vinofyi.com" target="_blank" rel="noopener">VinoFYI</a>\u2019s free wine API.</p>';
 }
 function catAdd(id){
   var c=(CAT.list||[]).concat(CAT.sres||[]).filter(function(x){return x._id===id})[0];if(!c)return;
@@ -10638,6 +10726,7 @@ document.addEventListener('click',function(ev){
     case 'cellar-photo-uncrop':keepWineForm();if(S.sheet&&S.sheet.photos&&S.sheet.fullOf){var ui=+t.dataset.i,cp=S.sheet.photos[ui];if(S.sheet.fullOf[cp])S.sheet.photos[ui]=S.sheet.fullOf[cp]}renderSheet();break;
     case 'cellar-photo-del':keepWineForm();if(S.sheet&&S.sheet.photos){S.sheet.photos.splice(+t.dataset.i,1)}renderSheet();break;
     case 'cellar-photo-cover':keepWineForm();if(S.sheet&&S.sheet.photos){var pi=+t.dataset.i,pp=S.sheet.photos.splice(pi,1)[0];if(pp)S.sheet.photos.unshift(pp);S.sheet.draft.cover='mine';S.sheet.coverChosen=true}renderSheet();break;
+    case 'cellar-find-pick':wnPick(t.dataset.i);break;
     case 'cellar-webimg':keepWineForm();if(S.sheet&&S.sheet.draft){S.sheet.draft.img=t.dataset.url;S.sheet.draft.cover='web';S.sheet.coverChosen=true}renderSheet();break;
     case 'cellar-webimg-off':keepWineForm();if(S.sheet&&S.sheet.draft){S.sheet.draft.cover='mine';S.sheet.coverChosen=true}renderSheet();break;
     case 'scan-lookup':var sci=$('#scanCode'),scv=sci?sci.value.replace(/\s/g,''):'';if(!scv){toast('Type the barcode number first');break}stopScan();handleBarcode(scv);break;
@@ -10867,6 +10956,7 @@ document.addEventListener('input',function(ev){
   if(ev.target.id==='revText'){var rc=$('#revCount');if(rc)rc.textContent=ev.target.value.length+' / 500'}
   if(ev.target.id==='catSearch'){S.catSearch=ev.target.value;clearTimeout(CAT.st);CAT.st=setTimeout(function(){catSearchRun();var cl2=$('#catList');if(cl2)cl2.innerHTML=catListInner()},350);var cl=$('#catList');if(cl)cl.innerHTML=catListInner()}
   if(ev.target.id==='cSearch'){S.cSearch=ev.target.value;refreshCellarList()}
+  if(ev.target.id==='cFind'&&S.sheet){S.sheet.findQ=ev.target.value;clearTimeout(WN.t);WN.t=setTimeout(wnRefresh,WN.low?180:0)}
   if(ev.target.id==='wSearch'){S.wSearch=ev.target.value;S.wLimit=30;var l=$('#wlist');if(l)l.innerHTML=wineryListInner()}
 });
 (function(){var sx=0,sy=0,on=false;
