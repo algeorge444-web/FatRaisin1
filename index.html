@@ -7023,6 +7023,20 @@ function applyLabelResults(s){
   var d=s.draft||(s.draft={});s.auto=s.auto||{};
   if(!s.labelResps.length){s.lookup=s.labelErr?'label-err':'label-none';renderSheet();return}
   var merged=mergeVision(s.labelResps),r=extractFromLabel(merged)||{},filled=[];
+  /* what the AI label reader saw beats the old letter-by-letter reader; front label first, longest description wins */
+  var ais=s.labelResps.map(function(x){return x&&x.ai}).filter(Boolean);
+  if(ais.length){
+    var pick=function(k){for(var i=0;i<ais.length;i++)if(ais[i][k])return ais[i][k];return ''};
+    var nm=pick('name'),pr=pick('producer');
+    if(pr){r.producer=titleCaseKeep(pr);r.wid=''}
+    if(nm)r.name=titleCaseKeep(nm);else if(pr&&!r.name)r.name=titleCaseKeep(pr);
+    if(pick('vintage'))r.vintage=pick('vintage');
+    if(pick('type'))r.type=pick('type');
+    if(pick('grapes'))r.grapes=pick('grapes');
+    var rg=[pick('region'),pick('country')].filter(Boolean).filter(function(v,i,a){return a.indexOf(v)===i}).join(', ');if(rg)r.region=rg;
+    if(pick('abv'))r.abv=pick('abv');
+    var ds=ais.map(function(a){return a.description||''}).sort(function(a,b){return b.length-a.length})[0];if(ds&&ds.length>=25)r.desc=ds;
+  }
   s.src=s.src||{};
   /* label details fill empty fields and update earlier label guesses, but never replace
      what the wine's own web page said, or anything typed by hand */
@@ -7064,7 +7078,7 @@ function readLabelPhotos(files){
         if(bc&&S.sheet===s){keepWineForm();if(!s.draft.barcode){s.draft.barcode=bc.code;renderSheet()}}
       };im.src=du;
     }).catch(function(){});
-    bigP.then(visionReadText).then(function(resp){
+    bigP.then(function(du){return aiReadLabel(du).then(function(ai){return ai?{fullTextAnnotation:{text:'',pages:[]},webDetection:{},localizedObjectAnnotations:[],ai:ai}:visionReadText(du)})}).then(function(resp){
       s.labelResps.push(resp);
       /* the whole bottle on white when it's all in the photo; otherwise the photo stays as you took it */
       return Promise.all([thumbP,bigP]).then(function(a){
@@ -7093,6 +7107,22 @@ function readLabelPhotos(files){
   });
 }
 function readLabelPhoto(file){readLabelPhotos(file?[file]:[])}
+/* AI label reader on your helper (Cloudflare Workers AI, free daily allowance). Gives back null when the helper
+   isn't set up or can't be reached, so the phone's own reader is used instead. */
+var LABEL_HELPER=''; /* the label reader Worker's address (tools/label-worker.js), e.g. https://fatraisin-labels.yourname.workers.dev */
+var AIL={off:false};
+function aiReadLabel(dataUrl){
+  var base=String(LABEL_HELPER||'').replace(/\/+$/,'')||helperUrl();if(!base||AIL.off)return Promise.resolve(null);
+  return imageToJpeg(dataUrlToBlob(dataUrl),1280,.82).then(function(small){
+    var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ctl)ctl.abort()},45000);
+    return fetch(base+'/readlabel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:small}),signal:ctl?ctl.signal:undefined})
+      .then(function(r){clearTimeout(t);return r.json().catch(function(){return {}})})
+      .then(function(j){if(j&&(j.error==='nolabelai'||j.error==='Unknown request'))AIL.off=true;return j&&j.found?j:null});
+  }).catch(function(){return null});
+}
+function dataUrlToBlob(du){var p=String(du).split(','),b=atob(p[1]||''),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:(p[0].match(/:(.*?);/)||[])[1]||'image/jpeg'})}
+/* keeps names already in mixed case (e.g. "McManis"), only fixes ALL CAPS */
+function titleCaseKeep(v){v=String(v||'').trim();return v===v.toUpperCase()&&/[A-Z]{3}/.test(v)?titleCase(v):v}
 /* ----- web lookup: your own small helper (a Cloudflare Worker) searches for the wine's page and reads
    its name, price, official picture and description. Browsers can't read other websites directly. ----- */
 var HELPER_BUILTIN='https://floral-heart-6834.algeorge444.workers.dev'; /* paste your helper's address here to switch web lookup on for everyone who uses the app */
