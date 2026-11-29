@@ -7109,7 +7109,7 @@ function readLabelPhotos(files){
 function readLabelPhoto(file){readLabelPhotos(file?[file]:[])}
 /* AI label reader on your helper (Cloudflare Workers AI, free daily allowance). Gives back null when the helper
    isn't set up or can't be reached, so the phone's own reader is used instead. */
-var LABEL_HELPER=''; /* the label reader Worker's address (tools/label-worker.js), e.g. https://fatraisin-labels.yourname.workers.dev */
+var LABEL_HELPER='https://nameless-recipe-bdf8.algeorge444.workers.dev'; /* the label reader Worker's address (tools/label-worker.js), e.g. https://fatraisin-labels.yourname.workers.dev */
 var AIL={off:false};
 function aiReadLabel(dataUrl){
   var base=String(LABEL_HELPER||'').replace(/\/+$/,'')||helperUrl();if(!base||AIL.off)return Promise.resolve(null);
