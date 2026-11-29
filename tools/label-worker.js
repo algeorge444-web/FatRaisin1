@@ -30,7 +30,7 @@ export default {
         if (req.method !== 'POST') return reply({ error: 'Send the photo with POST.' }, 405);
         if (!env.AI) return reply({ error: 'nolabelai' }, 400);
         const body = await req.json().catch(() => ({}));
-        return reply(await readLabelAI(String(body.image || ''), env));
+        return reply(await readLabelAI(String(body.image || ''), env, !!body.debug));
       }
       return reply({ error: 'Unknown request' }, 404);
     } catch (e) { return reply({ error: String((e && e.message) || e) }, 502); }
@@ -44,20 +44,37 @@ Reply with ONE JSON object and nothing else, using these keys (leave a key as ""
 {"producer":"the winery/brewery/distillery name","name":"the wine's own name or cuvee, without the producer, vintage or grape unless that IS the name",
 "vintage":"4-digit year or \"\"","type":"red|white|rose|sparkling|dessert|beer|cider|spirit|other","grapes":"grape varieties, comma separated",
 "region":"region or appellation","country":"country","abv":"alcohol % as a number like 13.5","description":"the tasting or story text printed on the label, copied word for word (back labels usually have it), at most 600 characters"}`;
-async function readLabelAI(image, env) {
+async function readLabelAI(image, env, debug) {
   if (!/^data:image\/(jpeg|png|webp);base64,/.test(image) || image.length > 2800000) return { error: 'Send a JPEG photo under 2 MB.' };
-  const ask = () => env.AI.run(LABEL_MODEL, { messages: [{ role: 'user', content: LABEL_PROMPT }], image, max_tokens: 700, temperature: 0 });
-  let r;
-  try { r = await ask(); }
-  catch (e) {
-    /* the first time, Meta's licence has to be accepted once for the account */
-    if (/agree|licen[cs]e|5016/i.test(String((e && e.message) || e))) { await env.AI.run(LABEL_MODEL, { prompt: 'agree' }).catch(() => {}); r = await ask(); }
-    else throw e;
+  /* Cloudflare has changed how this model takes a picture more than once, so try the known ways in turn */
+  const b64 = image.slice(image.indexOf(',') + 1);
+  let bytes = null; const getBytes = () => bytes || (bytes = Array.from(Uint8Array.from(atob(b64), c => c.charCodeAt(0))));
+  const ways = [
+    () => ({ messages: [{ role: 'user', content: [{ type: 'text', text: LABEL_PROMPT }, { type: 'image_url', image_url: { url: image } }] }], max_tokens: 700, temperature: 0 }),
+    () => ({ messages: [{ role: 'user', content: LABEL_PROMPT }], image: getBytes(), max_tokens: 700, temperature: 0 }),
+    () => ({ prompt: LABEL_PROMPT, image: getBytes(), max_tokens: 700, temperature: 0 }),
+    () => ({ messages: [{ role: 'user', content: LABEL_PROMPT }], image: b64, max_tokens: 700, temperature: 0 })
+  ];
+  let r = null, errs = [], agreed = false, way = 0;
+  for (let i = 0; i < ways.length && !r; i++) {
+    try { r = await env.AI.run(LABEL_MODEL, ways[i]()); way = i + 1; }
+    catch (e) {
+      const m = String((e && e.message) || e);
+      /* the first time, Meta's licence has to be accepted once for the account */
+      if (!agreed && /agree|licen[cs]e|5016/i.test(m)) { agreed = true; await env.AI.run(LABEL_MODEL, { prompt: 'agree' }).catch(() => {}); i--; continue; }
+      errs.push((i + 1) + ': ' + m.slice(0, 160));
+    }
   }
-  const text = String((r && (r.response || r.result || r.description)) || '');
-  const m = text.match(/\{[\s\S]*\}/);
-  let j = {};
-  try { j = m ? JSON.parse(m[0]) : {}; } catch (e) { return { found: false, raw: text.slice(0, 400) }; }
+  if (!r) throw new Error('The AI reader could not read the photo (' + errs.join(' | ') + ')');
+  /* the model may answer with text holding JSON, or with the JSON already turned into an object */
+  const resp = r && (r.response !== undefined ? r.response : r.result !== undefined ? r.result : r.description);
+  let j = {}, text = '';
+  if (resp && typeof resp === 'object') { j = resp; text = JSON.stringify(resp); }
+  else {
+    text = String(resp || '');
+    const m = text.match(/\{[\s\S]*\}/);
+    try { j = m ? JSON.parse(m[0]) : {}; } catch (e) { return { found: false, raw: text.slice(0, 400), _way: way }; }
+  }
   const clean = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().replace(/^(n\/a|none|unknown|not shown|null)$/i, '');
   const out = {};
   for (const k of ['producer', 'name', 'vintage', 'type', 'grapes', 'region', 'country', 'abv', 'description']) out[k] = clean(j[k]);
@@ -66,5 +83,6 @@ async function readLabelAI(image, env) {
   const a = parseFloat(String(out.abv).replace(',', '.')); out.abv = a > 0 && a < 80 ? String(a) : '';
   out.description = out.description.slice(0, 600);
   out.found = !!(out.producer || out.name);
+  if (debug) { out._way = way; out._raw = text.slice(0, 800); out._errs = errs; }
   return out;
 }
