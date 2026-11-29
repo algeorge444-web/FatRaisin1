@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/cola-fetch.py', '.github/workflows/cola-wines.yml']
+    paths: ['tools/cola-fetch.py']
 permissions:
   contents: write
 concurrency:
