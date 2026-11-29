@@ -1,7 +1,7 @@
 name: US wine label list (TTB COLA)
 # Downloads wine label approvals from the US TTB Public COLA Registry (public data, CC0), one year per job,
 # and saves the unique brand / wine name / type / origin rows to tools/cola/<year>.json.gz.
-# Used to build wine-names.js (the "Find this wine" search in the cellar). Runs by hand or when the script changes.
+# It also rebuilds wine-names.js itself (a push made by a workflow doesn't start other workflows). Used to build wine-names.js (the "Find this wine" search in the cellar). Runs by hand or when the script changes.
 on:
   workflow_dispatch:
   push:
@@ -56,5 +56,6 @@ jobs:
           cp parts/*/log-*.txt tools/cola/ 2>/dev/null || true
           ls -la tools/cola
           git config user.name "github-actions"; git config user.email "actions@github.com"
-          git add tools/cola; git commit -m "US wine label list (TTB COLA)" || exit 0
+          pip install -q openpyxl; python3 tools/build-wine-names.py
+          git add tools/cola wine-names.js; git commit -m "US wine label list (TTB COLA) and wine name list rebuilt" || exit 0
           git pull --rebase && git push
