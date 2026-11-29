@@ -1,0 +1,74 @@
+name: Places from OpenStreetMap (location check)
+# By hand (or when the script changes). Downloads the free OpenStreetMap files for every province and state
+# (Geofabrik), keeps wineries, breweries, cideries, distilleries, pubs and bars with their map position and
+# address, and saves them in tools/osm-places.json.gz so pins in the app can be checked. Changes no place data.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/osm-places-extract.mjs'
+      - '.github/workflows/osm-places.yml'
+permissions:
+  contents: write
+concurrency:
+  group: osm-places
+  cancel-in-progress: false
+jobs:
+  places:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install osmium
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+      - name: Download each province and state and keep drinks places
+        run: |
+          set +e
+          mkdir -p "$RUNNER_TEMP/osm"; cd "$RUNNER_TEMP/osm"; : > "$RUNNER_TEMP/regions.txt"
+          CA="alberta british-columbia manitoba new-brunswick newfoundland-and-labrador northwest-territories nova-scotia nunavut ontario prince-edward-island quebec saskatchewan yukon"
+          US="alabama alaska arizona arkansas california colorado connecticut delaware district-of-columbia florida georgia hawaii idaho illinois indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana nebraska nevada new-hampshire new-jersey new-mexico new-york north-carolina north-dakota ohio oklahoma oregon pennsylvania rhode-island south-carolina south-dakota tennessee texas utah vermont virginia washington west-virginia wisconsin wyoming"
+          get() {
+            for try in 1 2 3; do curl -sSfL --retry 3 -A "FatRaisin-places/1.0 (by hand, github.com/algeorge444-web/FatRaisin1)" -o in.pbf "https://download.geofabrik.de/north-america/$1-latest.osm.pbf" && return 0; sleep 30; done; return 1
+          }
+          ALL="$(for p in $CA; do echo canada/$p; done) $(for s in $US; do echo us/$s; done)"
+          one() {
+            r=$1; n=$(basename $r)
+            if ! get $r; then return 2; fi
+            if osmium tags-filter -O -o keep.pbf in.pbf nwr/craft=winery,brewery,distillery,cider,mead,winemaker,brewer nwr/industrial=brewery,winery,distillery nwr/tourism=wine_cellar nwr/microbrewery=yes nwr/brewery nwr/amenity=pub,bar,biergarten nwr/shop=wine &&
+               osmium export -O -f geojsonseq -o "$n.geojsonseq" keep.pbf; then
+              echo "$r: $(wc -l < $n.geojsonseq) places" | tee -a "$RUNNER_TEMP/regions.txt"
+            else
+              rm -f "$n.geojsonseq"; echo "$r: could not be read" | tee -a "$RUNNER_TEMP/regions.txt"
+            fi
+            rm -f in.pbf keep.pbf
+          }
+          FAILED=""
+          for r in $ALL; do one $r || FAILED="$FAILED $r"; sleep 5; done
+          for pass in 1 2; do
+            [ -z "$FAILED" ] && break
+            echo "trying again later:$FAILED"; sleep 600
+            LEFT=""; for r in $FAILED; do one $r || LEFT="$LEFT $r"; sleep 60; done; FAILED="$LEFT"
+          done
+          for r in $FAILED; do echo "$r: could not be downloaded" | tee -a "$RUNNER_TEMP/regions.txt"; done
+          node --max-old-space-size=6000 "$GITHUB_WORKSPACE/tools/osm-places-extract.mjs" "$RUNNER_TEMP/osm-places.json" *.geojsonseq 2>&1 | tee -a "$RUNNER_TEMP/regions.txt"
+          exit 0
+      - name: Save
+        run: |
+          test -s "$RUNNER_TEMP/osm-places.json" || exit 1
+          git config user.name "FatRaisin location check"
+          git config user.email "actions@users.noreply.github.com"
+          for try in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            gzip -9 -c "$RUNNER_TEMP/osm-places.json" > tools/osm-places.json.gz
+            cp "$RUNNER_TEMP/regions.txt" tools/osm-places-last-run.txt
+            git add tools/osm-places.json.gz tools/osm-places-last-run.txt
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Drinks places from OpenStreetMap (for the location check)"
+            git push -q origin HEAD:main && exit 0
+            sleep 15
+          done
+          exit 1
