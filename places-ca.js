@@ -1280,7 +1280,6 @@
 ["Wild Card Brewing Co","384 Yonge St #14, Barrie, ON L4N 6J7","Barrie, ON","705-999-9181","wildcardbrewing.com",44.36677,-79.663986,"ovt",0,"brewery","cg16sjn"],
 ["Vinoteca Winery","527 Jevlan Dr, Vaughan, ON L4L 8W1","Toronto Area, ON","905-856-5700","vinotecawinery.ca",43.806922,-79.548941,"ovt",0,"winery","c6o4aov"],
 ["Kim's Winery","852 Magnetic Dr, Toronto, ON M3J 2C4","Toronto Area, ON","416-650-1028","kimswinery.com",43.783756,-79.476088,"ovt",0,"winery","c5368dp"],
-["Macedo Wine Grape Juice","50 Caledonia Park Rd, Toronto, ON M6H 4A8","Toronto Area, ON","416-652-0416","macedowinery.ca",43.672711,-79.452689,"ovt",0,"winery","c5wwtx4"],
 ["3 Brasseurs Toronto","275 Yonge St, Toronto, ON M5B 1N8","Toronto Area, ON","647-347-6286","les3brasseurs.ca",43.65551,-79.38027,"ovt",0,"brewery","c38tbif"],
 ["C'est What Durham Brewing","91 Front St E, Toronto, ON M5E 0G2","Toronto Area, ON","437-918-9115","cestwhatdurham.com",43.64901,-79.37184,"ovt",0,"brewery","ca3bqg2"],
 ["Winexpert Beach Winery","64 Kingston Rd, Toronto, ON M4L 1S4","Toronto Area, ON","416-693-9463","beachwinery.ca",43.668979,-79.311882,"ovt",0,"winery","cy5fj89"],
