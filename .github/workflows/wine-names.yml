@@ -1,0 +1,30 @@
+name: Build wine name list
+# Rebuilds wine-names.js (the cellar's "Find this wine" search) whenever the US label list (tools/cola/),
+# the LWIN file (tools/lwin/) or the build script changes, and bumps the data version so phones fetch it fresh.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/cola/**', 'tools/lwin/**', 'tools/build-wine-names.py']
+permissions:
+  contents: write
+concurrency:
+  group: wine-names
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q openpyxl
+      - run: python3 tools/build-wine-names.py
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git pull -q --rebase || true
+          git add wine-names.js; git diff --cached --quiet && exit 0
+          V=$(( $(grep -o '"SEED_VERSION":[0-9]*' place-lists.js | grep -o '[0-9]*$') + 1 ))
+          sed -i "s/\"SEED_VERSION\":[0-9]*/\"SEED_VERSION\":$V/" place-lists.js
+          sed -i "s/FR_DV=[0-9]*/FR_DV=$V/" data-version.js
+          git add wine-names.js place-lists.js data-version.js
+          git commit -m "Wine name list rebuilt (data version $V)"
+          git push || (git pull --rebase && git push)
