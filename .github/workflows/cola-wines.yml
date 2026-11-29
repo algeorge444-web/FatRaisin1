@@ -1,0 +1,55 @@
+name: US wine label list (TTB COLA)
+# Downloads wine label approvals from the US TTB Public COLA Registry (public data, CC0), one year per job,
+# and saves the unique brand / wine name / type / origin rows to tools/cola/<year>.json.gz.
+# Used to build wine-names.js (the "Find this wine" search in the cellar). Runs by hand or when the script changes.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/cola-fetch.py', '.github/workflows/cola-wines.yml']
+permissions:
+  contents: write
+concurrency:
+  group: cola-wines
+  cancel-in-progress: true
+jobs:
+  year:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        year: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trust store with the registry's intermediate certificate
+        run: |
+          echo | openssl s_client -connect www.ttbonline.gov:443 -servername www.ttbonline.gov 2>/dev/null | openssl x509 > leaf.pem
+          AIA=$(openssl x509 -in leaf.pem -noout -text | grep -o 'CA Issuers - URI:[^ ]*' | head -1 | sed 's/CA Issuers - URI://')
+          curl -s -m 60 -o inter.bin "$AIA"
+          openssl x509 -inform DER -in inter.bin -out inter.pem 2>/dev/null || openssl pkcs7 -inform DER -print_certs -in inter.bin -out inter.pem
+          cat /etc/ssl/certs/ca-certificates.crt inter.pem > /tmp/bundle.pem
+          curl -s --cacert /tmp/bundle.pem -m 30 https://www.ttbonline.gov/robots.txt | head -20 || true
+      - run: pip install -q requests
+      - run: CABUNDLE=/tmp/bundle.pem python3 tools/cola-fetch.py ${{ matrix.year }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cola-${{ matrix.year }}
+          path: cola-raw/
+  save:
+    needs: year
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - run: |
+          mkdir -p tools/cola
+          for f in parts/*/*.json; do gzip -9c "$f" > tools/cola/$(basename $f).gz; done
+          ls -la tools/cola
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add tools/cola; git commit -m "US wine label list (TTB COLA)" || exit 0
+          git pull --rebase && git push
