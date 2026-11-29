@@ -1,0 +1,24 @@
+name: COLA registry probe
+# One-off: saves the US label registry's search page so Claude can see its form fields.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cola-probe.yml']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p tools/cola-probe; cd tools/cola-probe
+          UA="Mozilla/5.0 (FatRaisin wine list; github.com/algeorge444-web/FatRaisin1)"
+          curl -sL -c jar -b jar -A "$UA" -m 60 -o adv.html https://www.ttbonline.gov/colasonline/publicSearchColasAdvanced.do || true
+          curl -sL -A "$UA" -m 60 -o save.pdf https://www.ttb.gov/images/pdfs/labeling_colas-docs/save-search-results-in-public-cola-registry.pdf || true
+          ls -la; rm -f jar
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add tools/cola-probe; git commit -m "COLA probe" || exit 0
+          git pull --rebase && git push
