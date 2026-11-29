@@ -20,7 +20,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        year: [2026]
+        year: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
     steps:
       - uses: actions/checkout@v4
       - name: Trust store with the registry's intermediate certificate
@@ -52,7 +52,7 @@ jobs:
           path: parts
       - run: |
           mkdir -p tools/cola
-          for f in parts/*/*.json; do gzip -9c "$f" > tools/cola/$(basename $f).gz; done
+          for f in $(ls parts/*/*.json 2>/dev/null); do gzip -9c "$f" > tools/cola/$(basename $f).gz; done
           cp parts/*/log-*.txt tools/cola/ 2>/dev/null || true
           ls -la tools/cola
           git config user.name "github-actions"; git config user.email "actions@github.com"

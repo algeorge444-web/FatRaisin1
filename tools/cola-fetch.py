@@ -64,8 +64,8 @@ def grab(s, d1, d2, codes, out, depth=0):
     time.sleep(1.2)
     if not txt: print('no file', d1, d2, codes); return s
     for row in csv.DictReader(io.StringIO(txt)):
-        out.append([row.get('Brand Name', '').strip(), row.get('Fanciful Name', '').strip(), row.get('Class/Type', '').strip(),
-                    row.get('Origin Desc', '').strip(), row.get('Completed Date', '').strip()[-4:]])
+        out.append([(row.get('Brand Name') or '').strip(), (row.get('Fanciful Name') or '').strip(), (row.get('Class/Type') or '').strip(),
+                    (row.get('Origin Desc') or '').strip(), (row.get('Completed Date') or '').strip()[-4:]])
     print(d1, d2, ','.join(codes) if len(codes) < 4 else 'all', n, len(out), flush=True)
     return s
 if __name__ == '__main__' and sys.argv[1] != 'probe':
