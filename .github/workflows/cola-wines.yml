@@ -32,8 +32,12 @@ jobs:
           cat /etc/ssl/certs/ca-certificates.crt inter.pem > /tmp/bundle.pem
           curl -s --cacert /tmp/bundle.pem -m 30 https://www.ttbonline.gov/robots.txt | head -20 || true
       - run: pip install -q requests
-      - run: CABUNDLE=/tmp/bundle.pem python3 tools/cola-fetch.py ${{ matrix.year }}
-      - uses: actions/upload-artifact@v4
+      - run: |
+          mkdir -p cola-raw
+          CABUNDLE=/tmp/bundle.pem python3 -u tools/cola-fetch.py ${{ matrix.year }} > cola-raw/log-${{ matrix.year }}.txt 2>&1 || echo "failed $?" >> cola-raw/log-${{ matrix.year }}.txt
+          tail -5 cola-raw/log-${{ matrix.year }}.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: cola-${{ matrix.year }}
           path: cola-raw/
@@ -49,6 +53,7 @@ jobs:
       - run: |
           mkdir -p tools/cola
           for f in parts/*/*.json; do gzip -9c "$f" > tools/cola/$(basename $f).gz; done
+          cp parts/*/log-*.txt tools/cola/ 2>/dev/null || true
           ls -la tools/cola
           git config user.name "github-actions"; git config user.email "actions@github.com"
           git add tools/cola; git commit -m "US wine label list (TTB COLA)" || exit 0

@@ -7,8 +7,13 @@ BASE = 'https://www.ttbonline.gov/colasonline/'
 UA = 'Mozilla/5.0 (FatRaisin wine list; github.com/algeorge444-web/FatRaisin1)'
 WINE = ['80','80A','81','82','82C','83','83C','84','84C','85','85C','87','87C','88','89','89C']
 def sess():
-    s = requests.Session(); s.headers['User-Agent'] = UA; s.verify = os.environ.get('CABUNDLE', True)
-    s.get(BASE + 'publicSearchColasAdvanced.do', timeout=90); return s
+    for attempt in range(6):
+        try:
+            s = requests.Session(); s.headers['User-Agent'] = UA; s.verify = os.environ.get('CABUNDLE', True)
+            s.get(BASE + 'publicSearchColasAdvanced.do', timeout=90); return s
+        except Exception as e:
+            print('session retry', attempt, e, flush=True); time.sleep(30 * (attempt + 1))
+    raise SystemExit('registry unreachable')
 def search(s, d1, d2, codes):
     data = [('searchCriteria.dateCompletedFrom', d1), ('searchCriteria.dateCompletedTo', d2),
             ('searchCriteria.productOrFancifulName', ''), ('searchCriteria.productNameSearchType', 'E'),
@@ -39,7 +44,7 @@ def grab(s, d1, d2, codes, out, depth=0):
         try:
             r = search(s, d1.strftime('%m/%d/%Y'), d2.strftime('%m/%d/%Y'), codes); break
         except Exception as e:
-            time.sleep(20 * (attempt + 1)); s = sess()
+            print('search retry', attempt, e, flush=True); time.sleep(20 * (attempt + 1)); s = sess()
     else:
         print('gave up', d1, d2, codes); return s
     n = total(r); time.sleep(1.2)
@@ -54,7 +59,9 @@ def grab(s, d1, d2, codes, out, depth=0):
             s = grab(s, d1, d2, codes[:h], out, depth + 1)
             return grab(s, d1, d2, codes[h:], out, depth + 1)
         print('over 1000 on one day/code', d1, codes, n)
-    txt = save(s); time.sleep(1.2)
+    try: txt = save(s)
+    except Exception as e: print('save error', e, flush=True); time.sleep(30); s = sess(); return grab(s, d1, d2, codes, out, depth)
+    time.sleep(1.2)
     if not txt: print('no file', d1, d2, codes); return s
     for row in csv.DictReader(io.StringIO(txt)):
         out.append([row.get('Brand Name', '').strip(), row.get('Fanciful Name', '').strip(), row.get('Class/Type', '').strip(),
