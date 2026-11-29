@@ -20,7 +20,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        year: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+        year: [2026]
     steps:
       - uses: actions/checkout@v4
       - name: Trust store with the registry's intermediate certificate
@@ -35,7 +35,7 @@ jobs:
       - run: |
           mkdir -p cola-raw
           CABUNDLE=/tmp/bundle.pem python3 -u tools/cola-fetch.py ${{ matrix.year }} > cola-raw/log-${{ matrix.year }}.txt 2>&1 || echo "failed $?" >> cola-raw/log-${{ matrix.year }}.txt
-          tail -5 cola-raw/log-${{ matrix.year }}.txt
+          tail -8 cola-raw/log-${{ matrix.year }}.txt | while IFS= read -r l; do echo "::warning::${{ matrix.year }}: ${l:0:300}"; done
       - if: always()
         uses: actions/upload-artifact@v4
         with:
