@@ -1,5 +1,7 @@
 name: COLA registry probe
 # One-off: saves the US label registry's search page so Claude can see its form fields.
+# ttbonline.gov doesn't send its intermediate certificate, so it is fetched from the address
+# printed in the site's own certificate (AIA) and added to the normal trust store.
 on:
   workflow_dispatch:
   push:
@@ -13,14 +15,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir -p tools/cola-probe; cd tools/cola-probe
+          set +e
+          mkdir -p tools/cola-probe; cd tools/cola-probe; rm -f *
+          echo | openssl s_client -connect www.ttbonline.gov:443 -servername www.ttbonline.gov 2>/dev/null | openssl x509 > leaf.pem
+          AIA=$(openssl x509 -in leaf.pem -noout -text | grep -o 'CA Issuers - URI:[^ ]*' | head -1 | sed 's/CA Issuers - URI://')
+          echo "AIA $AIA" > log.txt
+          curl -s -m 60 -o inter.bin "$AIA"
+          (openssl x509 -inform DER -in inter.bin -out inter.pem 2>/dev/null || openssl pkcs7 -inform DER -print_certs -in inter.bin -out inter.pem 2>/dev/null || cp inter.bin inter.pem)
+          cat /etc/ssl/certs/ca-certificates.crt inter.pem > bundle.pem
           UA="Mozilla/5.0 (FatRaisin wine list; github.com/algeorge444-web/FatRaisin1)"
-          rm -f save.pdf
-          for u in https://www.ttbonline.gov/colasonline/publicSearchColasAdvanced.do https://ttbonline.gov/colasonline/publicSearchColasBasic.do; do
-            curl -svL -c jar -b jar -A "$UA" -m 90 -o adv-$(echo $u|md5sum|cut -c1-6).html "$u" 2>> log.txt && echo "ok $u" >> log.txt || echo "fail $? $u" >> log.txt
-          done
-          dig +short www.ttbonline.gov >> log.txt 2>&1 || true
-          ls -la; rm -f jar
+          curl -sL --cacert bundle.pem -c jar -b jar -A "$UA" -m 90 -o adv.html https://www.ttbonline.gov/colasonline/publicSearchColasAdvanced.do; echo "adv $?" >> log.txt
+          ls -la >> log.txt; rm -f jar leaf.pem inter.bin bundle.pem
       - if: always()
         run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"
