@@ -33,7 +33,7 @@
                               Only that site can use the helper, so nobody else spends your searches.
                               Several addresses can be separated with commas.
     SEARCH_KEY       (Secret) your Serper.dev API key (Google results)
-    SEARCH_PROVIDER  (Text)   optional: "serper" (the default) or "brave" if you use a Brave Search key
+    SEARCH_PROVIDER  (Text)   optional: "serper" (the default), "brave" for a Brave Search key, or "tavily" for a Tavily key (free 1,000 searches a month)
 */
 
 const SKIP_HOSTS = /(^|\.)(facebook|instagram|twitter|x|pinterest|youtube|tiktok|reddit|wikipedia|yelp|tripadvisor|google|linkedin|untappd)\./i;
@@ -131,6 +131,7 @@ export default {
 async function search(q, env, ctry) {
   const us = String(ctry || '').toUpperCase() === 'US';
   const provider = (env.SEARCH_PROVIDER || 'serper').toLowerCase();
+  if (provider === 'tavily') { const m = q.match(/\bsite:(\S+)/); const body = { query: m ? q.replace(m[0], '').trim() : q, max_results: 10, search_depth: 'basic' }; if (m) body.include_domains = [m[1]]; const r = await fetch('https://api.tavily.com/search', { method: 'POST', headers: { 'Authorization': 'Bearer ' + env.SEARCH_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); if (!r.ok) throw new Error('Tavily answered ' + r.status + (r.status === 401 || r.status === 403 ? ' (check the key)' : '')); const j = await r.json(); return (j.results || []).map(x => ({ title: x.title || '', url: x.url || '', snippet: x.content || '' })); }
   if (provider === 'brave') {
     const r = await fetch('https://api.search.brave.com/res/v1/web/search?count=10&country=' + (us ? 'US' : 'CA') + '&q=' + encodeURIComponent(q), {
       headers: { 'Accept': 'application/json', 'X-Subscription-Token': env.SEARCH_KEY }

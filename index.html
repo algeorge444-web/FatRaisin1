@@ -7221,7 +7221,7 @@ function webFind(s){
     if(dd.name&&s.src&&s.src.name!=='web'&&!webNameAgrees(dd.name,info.title,dd.producer)){
       s.webStatus={state:'none',results:[{url:info.url,title:info.title}].concat((info.results||[]).filter(function(r){return r.url!==info.url})).slice(0,3)};renderSheet();return}
     applyWebInfo(s,info,false);
-  }).catch(function(e){if(S.sheet!==s)return;var m=(e&&e.msg)||'';s.webStatus={state:'err',msg:m==='nohelper'?'':/(Serper|Brave Search) answered (400|402|429)/.test(m)?(isOwner()?'Web search is paused: the search service ('+m.split(' ')[0]+') has run out of searches. Top it up, then try again. Everything else here still works.':'Web search isn\u2019t available right now. The label photos and \u201cFind this wine\u201d still work.'):(m||'The web lookup didn\u2019t work.')};renderSheet()});
+  }).catch(function(e){if(S.sheet!==s)return;var m=(e&&e.msg)||'';s.webStatus={state:'err',msg:m==='nohelper'?'':/(Serper|Brave Search|Tavily) answered (400|401|402|429|432|433)/.test(m)?(isOwner()?'Web search is paused: the search service ('+m.split(' ')[0]+') has run out of searches. Top it up, then try again. Everything else here still works.':'Web search isn\u2019t available right now. The label photos and \u201cFind this wine\u201d still work.'):(m||'The web lookup didn\u2019t work.')};renderSheet()});
 }
 function autoWebLookup(s){
   if(!s||s.kind!=='wine'||!helperUrl()||!WEB_SEARCH)return;
