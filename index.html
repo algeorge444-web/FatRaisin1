@@ -8291,7 +8291,7 @@ function catBackfill(){
   catBackfill.busy=true;
   var i=0,ok=0;
   (function next(){
-    if(i>=todo.length){catBackfill.busy=false;if(ok){CAT.at=0;if(S.sheet&&S.sheet.kind==='catalog')catLoad(true)}return}
+    if(i>=todo.length){catBackfill.busy=false;if(ok){CAT.at=0;if(S.sheet&&S.sheet.kind==='catalog'&&!(CAT.list&&CAT.list.length>CAT_PAGE))catLoad(true)}return}
     catPublish(todo[i++],null,true,true).then(function(r){if(r)ok++;else{catBackfill.busy=false;return}next()});
   })();
 }
@@ -8428,7 +8428,7 @@ function catMatches(c,words){
 }
 var CAT_PAGE=100;
 /* a catalogue request that hangs (it happens on iPhones after the app sat in the background) gives up after 15 seconds */
-function catTimed(p){return Promise.race([p,new Promise(function(r,j){setTimeout(function(){j(new Error('slow'))},15000)})])}
+function catTimed(p){return Promise.race([p,new Promise(function(r,j){setTimeout(function(){j(new Error('slow'))},30000)})])}
 function catLoad(force){
   if(CAT.loading)return;
   if(!force&&CAT.list&&Date.now()-CAT.at<5*60000)return;
@@ -8444,7 +8444,9 @@ function catMore(){
   CAT.loading=true;
   catDb().then(function(db){return catTimed(db.collection('catalog').orderBy('updated','desc').startAfter(CAT.lastSnap).limit(CAT_PAGE).get({source:'server'}))})
     .then(function(snap){var n=0,seen={};CAT.list.forEach(function(x){seen[x._id]=1});snap.forEach(function(d){n++;CAT.lastSnap=d;if(seen[d.id])return;var x=d.data();x._id=d.id;CAT.list.push(x)});CAT.more=n===CAT_PAGE})
-    .then(function(){CAT.moreErr=false},function(){CAT.moreErr=true})
+    .then(function(){CAT.moreErr=false;CAT.moreTries=0},function(err){CAT.moreErr=true;CAT.moreWhy=String(err&&(err.code||err.message)||err||'').slice(0,80);
+      /* try once more by itself before asking */
+      if((CAT.moreTries=(CAT.moreTries||0)+1)<2)setTimeout(function(){CAT.moreErr=false;catMore()},1500)})
     .then(function(){CAT.loading=false;var cl=$('#catList');if(cl&&!String(S.catSearch||'').trim())cl.innerHTML=catListInner()});
 }
 /* searching asks the database for one word, then checks the rest here */
@@ -8511,7 +8513,7 @@ function catListInner2(){
   if(!searching&&list.length<24&&CAT.more&&!CAT.moreErr){setTimeout(catMore,0);if(!list.length)return skelCards(4)}
   if(!list.length)return '<p class="note">'+(searching?'No wines match \u201c'+esc(q)+'\u201d.':'The catalogue is empty so far. Wines appear here as people add them to their cellars.')+'</p>';
   var foot=searching?(list.length>=200?'<p class="note">Showing the first 200 matches. Add more words to narrow it down.</p>':'<p class="note">'+plural(list.length,'match')+'</p>'):
-    (CAT.more?'<div class="catmore"'+(CAT.moreErr?'':' id="catMoreSentinel"')+'><button class="btn" data-action="cat-more">'+(CAT.loading?'Loading\u2026':CAT.moreErr?'Couldn\u2019t load more. Try again':'Show more wines')+'</button></div>':'<p class="note">That\u2019s every wine in the catalogue ('+list.length+').</p>');
+    (CAT.more?'<div class="catmore"'+(CAT.moreErr?'':' id="catMoreSentinel"')+'><button class="btn" data-action="cat-more">'+(CAT.loading?'Loading\u2026':CAT.moreErr?'Couldn\u2019t load more. Try again':'Show more wines')+'</button>'+(CAT.moreErr&&CAT.moreWhy?'<p class="note" style="margin:6px 0 0">('+esc(CAT.moreWhy)+')</p>':'')+'</div>':'<p class="note">That\u2019s every wine in the catalogue ('+list.length+').</p>');
   setTimeout(catWatchMore,50);
   return list.map(function(c){
     var t=wtype(c.type),mine=catInMine(c),sub=[c.producer,c.vintage].filter(Boolean).join(' \u00b7 ');
@@ -8531,7 +8533,7 @@ function catWatchMore(){
   catWatchMore.obs.observe(el);
 }
 function catalogSheetHTML(){
-  catLoad(false);
+  if(!CAT.list||!S.catKeep)catLoad(false);S.catKeep=true;
   return '<div class="sheet-head"><h2 id="sheetTitle">Wine catalogue</h2><button class="btn icon" data-action="close" aria-label="Close">'+I.x+'</button></div>'+
     '<p class="note" style="margin-top:0">Every wine added to a FatRaisin cellar, shared by everyone who uses the app. Tap Add to put one in your cellar. Only the wine\u2019s details and description are shared, never anyone\u2019s bottles, prices, ratings or photos.</p>'+
     (isOwner()?'<div class="sheet-actions" style="justify-content:flex-start;margin:0 0 10px;flex-wrap:wrap"><button class="btn small" data-action="cimp-open">Add many wines from a spreadsheet</button><button class="btn small" data-action="cat-clean">Remove everything that isn\u2019t a wine</button></div>':'')+
@@ -10768,7 +10770,7 @@ document.addEventListener('click',function(ev){
     case 'cellar-label':openWineSheet(null);var li=$('#labelIn');if(li)li.click();break;
     case 'cellar-label-again':var li2=$('#labelIn');if(li2)li2.click();break;
     case 'cat-retry':CAT.err='';CAT.list=null;renderSheet();catLoad(true);break;
-    case 'cat-open':S.sheet={kind:'catalog'};renderSheet();catLoad(true);catBackfill();break;
+    case 'cat-open':S.catKeep=false;S.sheet={kind:'catalog'};renderSheet();catLoad(true);catBackfill();break;
     case 'cat-share':CAT.lastErr='';catBackfill.busy=false;(S.cellar||[]).forEach(function(w){if(!w.catAt)w.catAt=0});catBackfill();toast('Sharing your wines\u2026');setTimeout(function(){if(S.sheet&&S.sheet.kind==='catalog')renderSheet()},4000);break;
     case 'suggest-open':closeDrawer();S.sheet={kind:'suggest',draft:{type:'winery'}};renderSheet();break;
     case 'suggest-type':if(S.sheet&&S.sheet.kind==='suggest'){S.sheet.draft=Object.assign(S.sheet.draft||{},suggestRead(),{type:t.dataset.val});renderSheet()}break;
@@ -10868,7 +10870,7 @@ document.addEventListener('click',function(ev){
     case 'ig-retry':S.wineries.forEach(function(w){var g=S.ghours[w.id];if(g&&!placeIg(w))delete g.igTried});saveGHours();IGF.msg='';renderSheet();break;
     case 'about-open':S.sheet={kind:'about'};renderSheet();break;
     case 'cat-add':catAdd(id);break;
-    case 'cat-more':catMore();var cl3=$('#catMoreSentinel button');if(cl3)cl3.textContent='Loading\u2026';break;
+    case 'cat-more':CAT.moreErr=false;CAT.moreTries=0;t.textContent='Loading\u2026';t.disabled=true;catMore();break;
     case 'cimp-open':S.sheet={kind:'catimport'};renderSheet();break;
     case 'cimp-pick':var cf=$('#cimpFile');if(cf)cf.click();break;
     case 'cimp-paste':var cp=$('#cimpPaste');if(cp&&cp.value.trim()){CIMP.file='';var rr=cimpFromTable(parseDelimited(cp.value));CIMP.rows=rr.rows;CIMP.msg=rr.error||((rr.skipped?plural(rr.skipped,'row')+' without a wine name skipped. ':'')+(rr.warn||''));renderSheet()}else toast('Paste some rows first');break;
