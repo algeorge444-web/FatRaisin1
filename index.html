@@ -711,6 +711,12 @@ main{max-width:920px;margin:0 auto;padding:16px 16px 110px}
 .wvmore{background:none;border:0;padding:6px 0;min-height:36px;color:var(--wine);font:600 15px var(--sans);cursor:pointer}
 .wvabout{font-size:15px;color:var(--muted)}
 .wvsub2{font-size:14px;margin:14px 0 0;color:var(--muted);font-weight:600}
+.wvpairs,.wvaboutc{position:relative;background:linear-gradient(180deg,rgba(201,151,62,.10),rgba(201,151,62,.03)),var(--surface);border:1px solid rgba(201,151,62,.55);border-radius:16px;padding:10px 14px 12px;margin:12px 0 4px}
+.wvglab{display:block;font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--wgold)}
+.wvpairs p{margin:4px 0 0;font-size:16px;font-weight:600;color:var(--ink)}
+.wvaboutc{margin-top:16px}
+.wvaboutc .wvclamp p{margin-top:6px}
+.wvaboutc .wvmore{color:var(--wgold)}
 .wvsec{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--wine);margin:16px 0 6px;font-family:var(--sans);font-weight:700}
 .wvlist{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:2px 12px}
 .wvrow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
@@ -1147,7 +1153,7 @@ button.gtk{cursor:pointer}button.gtk[aria-pressed="true"]{background:var(--accen
 
 /* ===== cellar top, refreshed ===== */
 .ctop{padding-bottom:6px}
-.csum{display:grid;grid-template-columns:1fr 1fr 1fr auto;align-items:center;width:100%;margin:0 0 10px;padding:14px 12px;border:0;border-radius:20px;cursor:pointer;font:inherit;text-align:center;color:#F6E7C8;background:radial-gradient(120% 120% at 0% 0%,#7A1A36 0%,#5C1027 60%,#45091D 100%);box-shadow:0 12px 26px -18px rgba(60,8,24,.6);position:relative;overflow:hidden}
+.csum{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;width:100%;margin:0 0 10px;padding:14px 12px;border:0;border-radius:20px;cursor:pointer;font:inherit;text-align:center;color:#F6E7C8;background:radial-gradient(120% 120% at 0% 0%,#7A1A36 0%,#5C1027 60%,#45091D 100%);box-shadow:0 12px 26px -18px rgba(60,8,24,.6);position:relative;overflow:hidden}
 .csum::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#A47424,#E6C27A 50%,#A47424)}
 .csum>span{display:flex;flex-direction:column;gap:1px}
 .csum>span+span{border-left:1px solid rgba(230,194,122,.25)}
@@ -6044,7 +6050,7 @@ function bottleSVG(c){return '<svg viewBox="0 0 40 80" width="30" height="62" ar
 function cphList(id){var v=id?CPH[id]:null;return Array.isArray(v)?v:(v?[v]:[])}
 function wineImgHTML(w,photos){
   var list=photos||cphList(w.id);
-  var src=(w.cover==='web'&&w.img)?w.img:(list[0]||(w.cover==='mine'?'':w.img)||'');
+  var src=w.img||list[0]||'';
   return src?'<img src="'+esc(src)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">':bottleSVG(wtype(w.type)[2]);
 }
 function normPlaceName(s){
@@ -6094,9 +6100,8 @@ function cellarStatsHTML(){
   }
   var typeList=topList(st.types,9).map(function(r){return [wtype(r[0])[1],r[1],r[0]]});
   return head+
-    '<div class="pstats" style="margin-bottom:6px"><div><b>'+st.bottles+'</b><span>bottles</span></div><div><b>'+st.wines+'</b><span>wines</span></div><div><b>'+(st.value?'$'+Math.round(st.value).toLocaleString():'\u2014')+'</b><span>value</span></div></div>'+
-    (st.priced&&st.priced<st.bottles?'<p class="note" style="margin:0 0 8px">Value counts the '+st.priced+' bottles with a price.</p>':'')+
-    (st.priced?'<p class="note" style="margin:0 0 8px">Average bottle: $'+(st.value/st.priced).toFixed(2)+(st.finished?' \u00b7 '+plural(st.finished,'wine')+' finished':'')+'</p>':'')+
+    '<div class="pstats" style="margin-bottom:6px;grid-template-columns:repeat(2,1fr)"><div><b>'+st.bottles+'</b><span>bottles</span></div><div><b>'+st.wines+'</b><span>wines</span></div></div>'+
+    (st.finished?'<p class="note" style="margin:0 0 8px">'+plural(st.finished,'wine')+' finished</p>':'')+
     '<h3 class="wvh">By type</h3>'+typeList.map(function(r){var pct=Math.round(r[1]*100/st.bottles);
       return '<div class="sbar"><span class="sbl">'+esc(r[0])+'</span><span class="sbt"><i style="width:'+Math.max(pct,3)+'%;background:'+wtype(r[2])[2]+'"></i></span><span class="sbn">'+r[1]+'</span></div>'}).join('')+
     (Object.keys(st.grapes).length?'<h3 class="wvh">Top grapes</h3>'+bars(topList(st.grapes,5),st.bottles):'')+
@@ -6113,7 +6118,7 @@ function cellarHTML(){
   var bottles=0,value=0;all.forEach(function(w){var n=+w.qty||0;bottles+=n;if(+w.price)value+=n*(+w.price)});
   var needN=all.filter(wineNeeds).length;
   var h='<div class="hero ctop"><h2>My cellar</h2>'+(all.length?'':'<p>Keep track of the bottles you own. Scan the barcode on the label to add one.</p>')+'</div>'+
-    (all.length?'<button class="csum" data-action="cstats-open" aria-label="See cellar stats"><span><b>'+bottles.toLocaleString()+'</b><small>bottle'+(bottles===1?'':'s')+'</small></span><span><b>'+all.length.toLocaleString()+'</b><small>wine'+(all.length===1?'':'s')+'</small></span><span><b>'+(value?'$'+Math.round(value).toLocaleString():'—')+'</b><small>value</small></span><span class="csumgo">Stats'+I.r+'</span></button>'+
+    (all.length?'<button class="csum" data-action="cstats-open" aria-label="See cellar stats"><span><b>'+bottles.toLocaleString()+'</b><small>bottle'+(bottles===1?'':'s')+'</small></span><span><b>'+all.length.toLocaleString()+'</b><small>wine'+(all.length===1?'':'s')+'</small></span><span class="csumgo">Stats'+I.r+'</span></button>'+
       (needN?'<button class="cfillbar" data-action="cfill-all">✨<span>'+plural(needN,'wine')+' could use more details</span><b>Fill in</b></button>':''):'')+
     '<div class="cactions"><button class="btn primary" data-action="cellar-label">'+CAM_ICON+'<span>Snap the label</span></button><button class="btn primary" data-action="cellar-scan">'+BARCODE_ICON+'<span>Scan barcode</span></button></div>'+
     '<div class="csub"><button class="btn" data-action="cellar-add">'+I.plus+'<span>Add by hand</span></button><button class="btn" data-action="cat-open">'+BOOK_ICON+'<span>Browse catalogue</span></button></div>';
@@ -6150,7 +6155,7 @@ function cellarListInner(){
       '<button class="wthumb" data-action="cellar-view" data-id="'+w.id+'" aria-label="See '+esc(w.name)+'">'+wineImgHTML(w)+'</button>'+
       '<div class="wmain" data-action="cellar-view" data-id="'+w.id+'"><b>'+esc(w.name)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+
         '<span class="wline"><i style="background:'+t[2]+'"></i>'+esc(t[1])+(line?' · '+esc(line):'')+(+w.rating?' <em aria-label="'+w.rating+' out of 5">'+'★★★★★'.slice(0,+w.rating)+'</em>':'')+(qty?'':' · Finished')+'</span>'+
-      '<div class="wside">'+(price?'<span class="wprice">'+price+'</span>':'<span></span>')+
+      '<div class="wside"><span></span>'+
         '<div class="wqty"><button data-action="cellar-dec" data-id="'+w.id+'" aria-label="Remove a bottle"'+(qty?'':' disabled')+'>−</button><span aria-label="'+plural(qty,'bottle')+'">'+qty+'</span><button data-action="cellar-inc" data-id="'+w.id+'" aria-label="Add a bottle">+</button></div></div></div>'+
     '</div>';
   }).join('')+'</div>';
@@ -6166,7 +6171,8 @@ function cellarStep(id,d){
 /* ----- full details for one wine, with Edit beside the title ----- */
 function wineViewImgs(w){
   var mine=cphList(w.id),out=[];
-  if(w.cover==='web'&&w.img)out.push(w.img);
+  /* a professional photo from a website is the only one shown; your own photos are used when there's none (owner, Nov 29) */
+  if(w.img)return [w.img];
   if(w.cover==='mine'){mine.forEach(function(u){if(out.indexOf(u)<0)out.push(u)});return out}
   mine.forEach(function(u){if(out.indexOf(u)<0)out.push(u)});
   if(w.img&&out.indexOf(w.img)<0)out.push(w.img);
@@ -6305,7 +6311,7 @@ function wineViewHTML(s){
   var facts=wvFact('Winery',w.producer||sp.brand||sp.producer||sp.winery)+wvFact('Region / Style',region)+wvFact('Vintage',w.vintage||sp.vintage)+
     wvFact('Category',(sp.type&&/wine|beer|cider|spirit/i.test(sp.type)?sp.type:/^(red|white|ros|sparkling|dessert|orange)/i.test(t[1])?t[1]+' Wine':t[1]||'').replace(/^./,function(c){return c.toUpperCase()}))+
     wvFact('Grapes',w.grapes||sp.varietals||sp.varietal||sp.grapes||sp.grape,true);
-  var cellarRows=wvRow('price','Price per bottle',price)+wvRow('value','Value in cellar',value)+wvRow('stored','Stored',w.location)+wvRow('drink','Drink by',w.drinkBy);
+  var cellarRows=wvRow('stored','Stored',w.location)+wvRow('drink','Drink by',w.drinkBy);
   var title=(w.vintage&&String(w.name).indexOf(String(w.vintage))<0?w.vintage+' ':'')+w.name;
   var where=[w.producer&&normPlaceName(w.name).indexOf(normPlaceName(w.producer))<0?w.producer:'',w.region].filter(Boolean).join(' · ')||t[1];
   return '<div class="wvd">'+
@@ -6320,19 +6326,19 @@ function wineViewHTML(s){
     '<div class="wvstats"><div class="wvstat">'+(+w.abv?'<b>'+esc(String(+w.abv))+'%</b>ABV':'<b>\u2014</b>ABV')+'</div>'+
       (+w.rating?'<div class="wvcirc" aria-label="Your rating '+w.rating+' out of 5"><b>'+(+w.rating)+'</b><small>of 5</small></div>':'<div class="wvcirc t"><b>'+esc(String(t[1]).split(' & ')[0])+'</b></div>')+
       '<div class="wvstat"><b>'+qty+'</b>'+(qty===1?'Bottle':'Bottles')+'</div></div>'+
-    '<div class="wvqtyrow"><div><span>'+(qty?'In your cellar':'Finished')+'</span>'+(price?'<b>'+price+' a bottle</b>':'')+'</div>'+
+    '<div class="wvqtyrow"><div><span>'+(qty?'In your cellar':'Finished')+'</span></div>'+
       '<div class="wvqbtns"><button class="btn small" data-action="cellar-dec" data-id="'+w.id+'"'+(qty?'':' disabled')+' aria-label="Remove a bottle">\u2212 Opened one</button>'+
       '<button class="btn small" data-action="cellar-inc" data-id="'+w.id+'" aria-label="Add a bottle">+ Add</button></div></div>'+
     (hasTN||ws.other.length||pairs?'<h3 class="wvnh">Tasting Notes</h3>'+
       (ws.look||ws.nose||ws.palate?'<div class="wvtn">'+wvTN('look','Appearance',ws.look)+wvTN('nose','Nose',ws.nose)+wvTN('palate','Palate',ws.palate)+'</div>':'')+
       (ws.sense.length?wvClamp('wvnp',ws.sense.join(' '),300):'')+
       (flav.length?'<div class="wvflav">'+flav.map(function(f){return '<span>'+esc(f)+'</span>'}).join('')+'</div>':'')+
-      (pairs?'<p class="wvpair"><b>Pairs with:</b> '+esc(pairs)+'</p>':'')+
+      (pairs?'<div class="wvpairs"><span class="wvglab">Pairs with</span><p>'+esc(pairs)+'</p></div>':'')+
       (ws.other.length?'<h4 class="wvsub2">Your notes</h4>'+wvClamp('wvnp',ws.other.join(' '),260):''):'')+
     (facts?'<h3 class="wvsec">Wine Details</h3><div class="wvfacts">'+facts+'</div>':'')+
     (cellarRows?'<h3 class="wvsec">In your cellar</h3><div class="wvlist">'+cellarRows+'</div>':'')+
     (!facts&&!cellarRows?'<div class="wvlist"><div class="wvrow"><span class="wvlab">Tap Edit to add grapes, region, price and more.</span></div></div>':'')+
-    (ws.about.length?'<h3 class="wvsec">About this wine</h3>'+wvClamp('wvabout',ws.about.join(' '),200):'')+
+    (ws.about.length?'<div class="wvaboutc"><span class="wvglab">About this wine</span>'+wvClamp('wvabout',ws.about.join(' '),200)+'</div>':'')+
     '<div class="sheet-actions" style="justify-content:flex-start;flex-wrap:wrap;margin-top:12px">'+
       (link?'<a class="btn" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+I.globe+'<span>'+esc(hostOfUrl(link)||'Web page')+'</span></a>':'')+
       (pl?'<button class="btn" data-action="cellar-visit" data-id="'+pl.id+'">'+I.pin+'<span>Visit '+esc(pl.name)+'</span></button>':'')+
@@ -6348,7 +6354,7 @@ function shopWines(){
     sc.onload=function(){res(window.FR_SHOP||[])};sc.onerror=function(){SHOPW.p=null;res([])};document.head.appendChild(sc)});
   return SHOPW.p;
 }
-function wineNeeds(w){return !w.notes||!w.grapes||!w.region||!(+w.abv)||!(+w.price)||(!w.img&&!cphList(w.id).length)}
+function wineNeeds(w){return !w.notes||!w.grapes||!w.region||!(+w.abv)||(!w.img&&!cphList(w.id).length)}
 function sameProducer(a,b){var x=normPlaceName(a),y=normPlaceName(b);return !!(x&&y&&(x===y||wordHas(x,y)||wordHas(y,x)))}
 function fillFrom(w,o,src){
   var got=[];
@@ -6470,7 +6476,7 @@ function wineSheetHTML(s){
     field('cProducer','Winery or producer',d.producer||'',{ph:'e.g. Peller Estates'})+
     '<div class="fieldrow">'+field('cVintage','Vintage',d.vintage||'',{type:'number',ph:'2021'})+
       '<div class="field"><label for="cType">Type</label><select id="cType">'+typeOpts+'</select></div></div>'+
-    '<div class="fieldrow">'+field('cQty','Bottles',d.qty!==undefined&&d.qty!==''?d.qty:1,{type:'number'})+field('cPrice','Price per bottle ($)',d.price||'',{type:'number',ph:'25'})+'</div>'+
+    '<div class="fieldrow">'+field('cQty','Bottles',d.qty!==undefined&&d.qty!==''?d.qty:1,{type:'number'})+'</div>'+
     '<div class="fieldrow">'+field('cLoc','Where it\u2019s stored',d.location||'',{ph:'e.g. Rack B, top shelf'})+field('cDrinkBy','Drink by (year)',d.drinkBy||'',{type:'number',ph:'2028'})+'</div>'+
     '<div class="fieldrow">'+field('cGrapes','Grapes',d.grapes||'',{ph:'e.g. Cabernet Franc, Merlot'})+field('cRegion','Region',d.region||'',{ph:'e.g. Niagara Peninsula'})+'</div>'+
     '<div class="fieldrow">'+field('cAbv','Alcohol (%)',d.abv||'',{type:'number',ph:'12.5'})+'<div class="field"><label for="cRating">Your rating</label><select id="cRating">'+rateOpts+'</select></div></div>'+
@@ -6490,7 +6496,7 @@ function readWineForm(){
   var num=function(id,int){var x=v(id);if(x==='')return '';var n=int?parseInt(x,10):parseFloat(x);return isFinite(n)?n:''};
   if(!$('#cName'))return null;
   return {name:v('cName'),producer:v('cProducer'),vintage:num('cVintage',true),type:v('cType')||'red',qty:Math.max(0,num('cQty',true)===''?1:num('cQty',true)),
-    price:num('cPrice'),location:v('cLoc'),drinkBy:num('cDrinkBy',true),rating:+v('cRating')||0,notes:v('cNotes'),barcode:v('cBarcode'),grapes:v('cGrapes'),region:v('cRegion'),abv:num('cAbv'),link:v('cLink')};
+    price:(document.getElementById('cPrice')?num('cPrice'):(S.sheet&&S.sheet.draft&&S.sheet.draft.price)||''),location:v('cLoc'),drinkBy:num('cDrinkBy',true),rating:+v('cRating')||0,notes:v('cNotes'),barcode:v('cBarcode'),grapes:v('cGrapes'),region:v('cRegion'),abv:num('cAbv'),link:v('cLink')};
 }
 function keepWineForm(){var s=S.sheet;if(!s||s.kind!=='wine')return;var f=readWineForm();if(f)s.draft=Object.assign({},s.draft,f)}
 function openWineSheet(id){
@@ -7179,7 +7185,7 @@ function readLabelPhotos(files){
       s.labelResps.push(resp);
       /* the whole bottle on white when it's all in the photo; otherwise the photo stays as you took it */
       return Promise.all([thumbP,bigP]).then(function(a){
-        var th=a[0],big=a[1];if(!th||S.cropOff)return;
+        var th=a[0],big=a[1];if(!th||S.cropOff||!S.autoCutout)return; /* photos stay as taken (owner, Nov 29): no automatic bottle cut-out on a blurred background */
         var box=bottleBox(resp);
         var tryBox=box||{x0:0.14,x1:0.86,y0:0.02,y1:0.98,guess:true};
         var make=bottleOnWhite(big,tryBox).then(function(cut){return cut?{img:cut,bottle:true}:null});
