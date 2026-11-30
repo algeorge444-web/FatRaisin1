@@ -699,6 +699,18 @@ main{max-width:920px;margin:0 auto;padding:16px 16px 110px}
 .wvchip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
 .wvchip i{width:9px;height:9px;border-radius:50%}.wvchip.price{color:var(--wine)}.wvchip.stars{color:#E8A317;letter-spacing:1px}
 .wvd .wvqtyrow b{font-size:18px}
+.wvtn{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 14px;margin:2px 0 4px}
+.wvtnrow{display:grid;grid-template-columns:22px 92px 1fr;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.4}
+.wvtnrow:last-child{border-bottom:0}
+.wvtnrow .wvic{width:22px;height:22px;color:var(--wine)}
+.wvtnrow .wvic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wvtnrow b{font-weight:600}
+.wvtnrow span:last-child{color:var(--ink)}
+.wvclamp p{margin:8px 0 0;line-height:1.55}
+.wvclamp.cut:not(.open) p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.wvmore{background:none;border:0;padding:6px 0;min-height:36px;color:var(--wine);font:600 15px var(--sans);cursor:pointer}
+.wvabout{font-size:15px;color:var(--muted)}
+.wvsub2{font-size:14px;margin:14px 0 0;color:var(--muted);font-weight:600}
 .wvsec{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--wine);margin:16px 0 6px;font-family:var(--sans);font-weight:700}
 .wvlist{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:2px 12px}
 .wvrow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
@@ -6182,7 +6194,68 @@ function tastingParts(notes){
   });
   out.rest=rest.join(' ');return out;
 }
+/* sort a wine's free-text notes (often a shop's product description) into: what it looks, smells and tastes like;
+   food pairings; facts for the details card; and the shop's story/marketing text, which goes under "About this wine" */
+var WN_MKT=/\b(indulge|exquisite|testament|tradition(al)?|heritage|experience|sophisticated|connoisseurs?|enthusiasts?|why choose|premium|hailing|sun-?drenched|delight(ful)?|renowned|captures? the essence|authentic|ideal (companion|choice|gift)|perfect (gift|choice|for)|whether you|treat yourself|occasions?|crafted|discover|elevate|unforgettable|celebrat|legacy|generations?|family-owned|founded|estate was|winemak(er|ing))\b/i;
+var WN_LOOK=/\b(ruby|garnet|purple|violet|crimson|brick|straw|golden|gold|lemon-?yellow|pale|amber|copper|salmon|pink|yellow|inky|opaque|colou?r|hue|appearance)\b/i;
+var WN_NOSE=/\b(nose|aromas?|aromatics?|bouquet|scents?|smells?)\b/i;
+var WN_PAL=/\b(palate|flavou?rs?|tastes?|mouth|tannins?|acidity|bodied|finish(es)?|aftertaste|lingers?|lingering)\b/i;
+var WN_FOOD='italian dishes,pasta,pizza,risotto,grilled meats,roast meats,roasted meats,red meats,red meat,barbecue,bbq,burgers,steak,beef,lamb,pork,veal,venison,game,duck,poultry,chicken,turkey,seafood,shellfish,oysters,fish,salmon,tuna,sushi,charcuterie,cured meats,aged cheeses,hard cheeses,soft cheeses,cheeses,cheese,mushrooms,stews,curry,spicy food,tomato sauces,salads,vegetables,desserts,chocolate,fruit tarts'.split(',');
+function wineSections(w){
+  var t=String(w.notes||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(),specs={},out={look:'',nose:'',palate:'',sense:[],pairs:[],pairText:'',about:[],other:[],specs:specs};
+  if(!t)return out;
+  var sp=t.match(/\b(?:Product|Wine) (?:Specifications|Details|Specs)\b:?(.*)$/i);
+  if(sp){t=t.slice(0,sp.index).trim();
+    var KEYS=['Brand','Producer','Winery','Category','Type','Style','Region','Appellation','Country','Vintage','Varietals?','Grapes?','Alcohol','ABV','Size','Volume','Bottle Size','Colou?r'],re=new RegExp('\\b('+KEYS.join('|')+')\\b:?\\s*','gi'),m,last=null,body=sp[1];
+    while((m=re.exec(body))){if(last)specs[last.k]=body.slice(last.e,m.index).trim();last={k:m[1].toLowerCase(),e:re.lastIndex}}
+    if(last)specs[last.k]=body.slice(last.e).trim();
+  }
+  /* the shop's title line ("Wine name 2022 – Authentic Tuscan Red Wine") glued to the first sentence */
+  var TITLE=/^[^.!?]{0,160}?\s[–—-]\s[^.!?]{0,40}\b(Wine|Red|White|Ros[eé]|Sparkling|Blend)\b\s+(?=[A-Z][a-z])/;
+  var grapes=String(w.grapes||'').toLowerCase().split(/\s*,\s*/).filter(Boolean);
+  var parts=t.replace(/\s(Why Choose\b)/g,'\n$1').replace(/\s([A-Z][\w'’-]*(?: [A-Z][\w'’-]*){0,4}):\s/g,'\n$1: ').split(/\n|(?<=[.!?])\s+/);
+  parts.forEach(function(p){
+    p=p.trim().replace(TITLE,'');if(!p)return;
+    var head=(p.match(/^([A-Z][\w'’ -]{2,40}):\s/)||[])[1]||'';
+    if(head)p=p.slice(head.length+2).trim();
+    if(/^why choose\b/i.test(p)&&p.length<90)return;
+    var low=p.toLowerCase(),gr=grapes.length&&grapes.every(function(g){return low.indexOf(g)>=0});
+    var isPair=/\b(pair(s|ing)?|companion|serve (it )?with|enjoy (it )?with|match(es)? (well )?with|alongside)\b/i.test(p)||/pairing/i.test(head);
+    var strong=WN_LOOK.test(p)||WN_NOSE.test(p)||/\b(palate|tannins?|acidity|finish(es)?|aftertaste|lingering)\b/i.test(p);
+    var isSense=strong||(WN_PAL.test(p)&&!WN_MKT.test(p));
+    if(isPair){
+      var foods=[];WN_FOOD.forEach(function(f){if(low.indexOf(f)>=0&&!foods.some(function(x){return x.indexOf(f)>=0}))foods.push(f)});
+      if(foods.length)foods.forEach(function(f){if(out.pairs.indexOf(f)<0)out.pairs.push(f)});
+      else out.pairText=out.pairText||p.replace(/^(it |this wine |this )?(pairs?|goes|is great|is perfect|enjoy( it)?|serve( it)?)( \w+ly)? (beautifully |nicely |well |perfectly )?(with|alongside)\s+/i,'');
+      return;
+    }
+    if(gr&&!strong)return;              /* only repeats the grapes, which are in the details card */
+    if(isSense&&!/grape|blend|flavou?r profile/i.test(head)){
+      /* keep only the sensory part of the sentence: drop "Crafted from a blend of …, this wine presents" */
+      var s=p.replace(/^[^,]*\b(blend|made|crafted|produced|composed)\b[^,]*,\s*(this wine|it)\s+(presents|offers|shows|has|displays|boasts)\s+/i,'').replace(/^(this wine|it)\s+(presents|offers|shows|has|displays|boasts)\s+/i,'');
+      var lk=s.match(/((?:[a-z-]+\s){0,2}(?:ruby|garnet|purple|violet|crimson|brick|straw|golden|gold|lemon|pale|amber|copper|salmon|pink|yellow|inky)(?:[\s-](?:red|purple|yellow|gold|hues?|tints?))?)/i);
+      if(lk&&!out.look)out.look=lk[1].replace(/^(a|an|the|with)\s+/i,'');
+      var ni=s.search(WN_NOSE);
+      if(ni>=0&&!out.nose){var nf=wineFlavours(s.slice(ni));out.nose=nf.length?nf.join(', ').toLowerCase():s.slice(ni).replace(WN_NOSE,'').replace(/^\s*(of|with|showing|reveals?)\s+/i,'').replace(/[.]$/,'')}
+      var pi=s.search(WN_PAL);
+      if(pi>=0&&(ni<0||pi>ni)&&!out.palate){
+        while(pi>0&&/\S/.test(s[pi-1]))pi--;
+        var lead=s.slice(Math.max(ni,0),pi).match(/^[\s\S]*\b(leads? (in)?to|followed by|then|while|and)\s+/i);
+        if(ni>=0&&lead)pi=ni+lead[0].length;
+        var pal=s.slice(pi).replace(/^(a|an|the)\s+/i,'').replace(/^(on the )?palate[,:]?\s*/i,'').replace(/^(it'?s|it is|it offers|it shows)\s+/i,'').split(/\s(that|which|truly|making)\b/)[0]
+          .replace(/,?\s*(culminating|ending|leading|finishing)\s+(in|with)\s+(a|an)?\s*/i,'; ').replace(/\b(and)\s+(?=[a-z]+[,;.]|[a-z]+$)/gi,'').replace(/\s+,/g,',').replace(/[.]$/,'').trim();
+        out.palate=pal;
+      }
+      if(!lk&&ni<0&&(pi<0||out.palate===''))out.sense.push(s);
+      return;
+    }
+    if(WN_MKT.test(p)||head)out.about.push(p);else out.other.push(p);
+  });
+  out.palate=out.palate.replace(/^./,function(c){return c.toUpperCase()});out.look=out.look.replace(/^./,function(c){return c.toUpperCase()});out.nose=out.nose.replace(/^./,function(c){return c.toUpperCase()});
+  return out;
+}
 var WV_ICON={
+  look:'<circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>',
   nose:'<path d="M12 3c2 3 2 6 0 9-2-3-2-6 0-9z"/><path d="M6 9c2 1.5 3 4 2.5 7M18 9c-2 1.5-3 4-2.5 7"/><path d="M5 19h14"/>',
   palate:'<path d="M7 3h10c.5 5 0 8-2 10a4.3 4.3 0 0 1-6 0C7 11 6.5 8 7 3z"/><path d="M12 14v6M8.5 21h7"/>',
   finish:'<path d="M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9"/>',
@@ -6203,6 +6276,20 @@ function wvNote(icon,label,val){
   if(!val)return '';
   return '<div class="wvrow tall"><span class="wvic"><svg viewBox="0 0 24 24" aria-hidden="true">'+WV_ICON[icon]+'</svg></span><div class="wvtext"><span class="wvlab">'+label+'</span><p>'+esc(val)+'</p></div></div>';
 }
+function wvTN(icon,label,val){
+  if(!val)return '';
+  return '<div class="wvtnrow"><span class="wvic"><svg viewBox="0 0 24 24" aria-hidden="true">'+WV_ICON[icon]+'</svg></span><b>'+label+'</b><span>'+esc(val)+'</span></div>';
+}
+function wvFact(label,val,wide){
+  if(!val)return '';
+  return '<div class="wvfact'+(wide?' wide':'')+'"><span>'+label+'</span><b>'+esc(String(val))+'</b></div>';
+}
+/* long text is cut to a few lines with a "Read more" button */
+function wvClamp(cls,text,lim){
+  if(!text)return '';
+  var long=text.length>lim;
+  return '<div class="wvclamp'+(long?' cut':'')+'"><p class="'+cls+'">'+esc(text)+'</p>'+(long?'<button type="button" class="wvmore" data-action="wv-more">Read more</button>':'')+'</div>';
+}
 function wineViewHTML(s){
   var w=cellarWine(s.id);
   if(!w)return '<div class="sheet-head"><h2 id="sheetTitle">Wine not found</h2><button class="btn icon" data-action="close" aria-label="Close">'+I.x+'</button></div>';
@@ -6210,9 +6297,15 @@ function wineViewHTML(s){
   var sub=[w.producer,w.vintage].filter(Boolean).join(' · ');
   var price=+w.price?'$'+(+w.price).toFixed(2).replace(/\.00$/,''):'';
   var value=+w.price&&qty>1?'$'+Math.round(+w.price*qty).toLocaleString():'';
-  var tp=tastingParts(w.notes);
-  var noteText=[tp.nose,tp.palate,tp.finish,tp.rest].filter(Boolean).join(' ');
-  var flav=wineFlavours(w.notes);
+  var ws=wineSections(w),sp=ws.specs;
+  var hasTN=ws.look||ws.nose||ws.palate||ws.sense.length;
+  var flav=wineFlavours([ws.look,ws.nose,ws.palate].concat(ws.sense).join('. '));
+  var pairs=ws.pairs.length?ws.pairs.join(', ').replace(/^./,function(c){return c.toUpperCase()}):ws.pairText;
+  var region=w.region||sp.region||sp.appellation||sp.style||'';if(sp.country&&region&&region.indexOf(sp.country)<0)region+=' ('+sp.country+')';
+  var facts=wvFact('Winery',w.producer||sp.brand||sp.producer||sp.winery)+wvFact('Region / Style',region)+wvFact('Vintage',w.vintage||sp.vintage)+
+    wvFact('Category',(sp.type&&/wine|beer|cider|spirit/i.test(sp.type)?sp.type:/^(red|white|ros|sparkling|dessert|orange)/i.test(t[1])?t[1]+' Wine':t[1]||'').replace(/^./,function(c){return c.toUpperCase()}))+
+    wvFact('Grapes',w.grapes||sp.varietals||sp.varietal||sp.grapes||sp.grape,true);
+  var cellarRows=wvRow('price','Price per bottle',price)+wvRow('value','Value in cellar',value)+wvRow('stored','Stored',w.location)+wvRow('drink','Drink by',w.drinkBy);
   var title=(w.vintage&&String(w.name).indexOf(String(w.vintage))<0?w.vintage+' ':'')+w.name;
   var where=[w.producer&&normPlaceName(w.name).indexOf(normPlaceName(w.producer))<0?w.producer:'',w.region].filter(Boolean).join(' · ')||t[1];
   return '<div class="wvd">'+
@@ -6230,15 +6323,16 @@ function wineViewHTML(s){
     '<div class="wvqtyrow"><div><span>'+(qty?'In your cellar':'Finished')+'</span>'+(price?'<b>'+price+' a bottle</b>':'')+'</div>'+
       '<div class="wvqbtns"><button class="btn small" data-action="cellar-dec" data-id="'+w.id+'"'+(qty?'':' disabled')+' aria-label="Remove a bottle">\u2212 Opened one</button>'+
       '<button class="btn small" data-action="cellar-inc" data-id="'+w.id+'" aria-label="Add a bottle">+ Add</button></div></div>'+
-    (noteText||tp.pair?'<h3 class="wvnh">Tasting Notes</h3>'+(noteText?'<p class="wvnp">'+esc(noteText)+'</p>':'')+
-      (tp.pair?'<p class="wvpair"><b>Pairs with:</b> '+esc(tp.pair.replace(/^(it |this wine |this )?(pairs?|goes|is great|is perfect|enjoy( it)?|serve( it)?)( \w+ly)? (beautifully |nicely |well |perfectly )?(with|alongside)\s+/i,'').replace(/^./,function(c){return c.toUpperCase()}))+'</p>':'')+
-      (flav.length?'<div class="wvflav">'+flav.map(function(f){return '<span>'+esc(f)+'</span>'}).join('')+'</div>':''):'')+
-    '<h3 class="wvsec">Details</h3><div class="wvlist">'+
-      wvRow('grapes','Grapes',w.grapes)+wvRow('region','Region',w.region)+wvRow('abv','Alcohol',w.abv?w.abv+'%':'')+
-      wvRow('price','Price per bottle',price)+wvRow('value','Value in cellar',value)+
-      wvRow('stored','Stored',w.location)+wvRow('drink','Drink by',w.drinkBy)+
-      (!w.grapes&&!w.region&&!w.abv&&!price&&!w.location&&!w.drinkBy?'<div class="wvrow"><span class="wvlab">Tap Edit to add grapes, region, price and more.</span></div>':'')+
-    '</div>'+
+    (hasTN||ws.other.length||pairs?'<h3 class="wvnh">Tasting Notes</h3>'+
+      (ws.look||ws.nose||ws.palate?'<div class="wvtn">'+wvTN('look','Appearance',ws.look)+wvTN('nose','Nose',ws.nose)+wvTN('palate','Palate',ws.palate)+'</div>':'')+
+      (ws.sense.length?wvClamp('wvnp',ws.sense.join(' '),300):'')+
+      (flav.length?'<div class="wvflav">'+flav.map(function(f){return '<span>'+esc(f)+'</span>'}).join('')+'</div>':'')+
+      (pairs?'<p class="wvpair"><b>Pairs with:</b> '+esc(pairs)+'</p>':'')+
+      (ws.other.length?'<h4 class="wvsub2">Your notes</h4>'+wvClamp('wvnp',ws.other.join(' '),260):''):'')+
+    (facts?'<h3 class="wvsec">Wine Details</h3><div class="wvfacts">'+facts+'</div>':'')+
+    (cellarRows?'<h3 class="wvsec">In your cellar</h3><div class="wvlist">'+cellarRows+'</div>':'')+
+    (!facts&&!cellarRows?'<div class="wvlist"><div class="wvrow"><span class="wvlab">Tap Edit to add grapes, region, price and more.</span></div></div>':'')+
+    (ws.about.length?'<h3 class="wvsec">About this wine</h3>'+wvClamp('wvabout',ws.about.join(' '),200):'')+
     '<div class="sheet-actions" style="justify-content:flex-start;flex-wrap:wrap;margin-top:12px">'+
       (link?'<a class="btn" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+I.globe+'<span>'+esc(hostOfUrl(link)||'Web page')+'</span></a>':'')+
       (pl?'<button class="btn" data-action="cellar-visit" data-id="'+pl.id+'">'+I.pin+'<span>Visit '+esc(pl.name)+'</span></button>':'')+
@@ -10720,6 +10814,7 @@ document.addEventListener('click',function(ev){
     case 'cfill-stop':CFILL.stop=true;break;
     case 'cellar-edit':openWineSheet(id);break;
     case 'cellar-visit':S.sheet=null;renderSheet();S.detailEventId=null;S.detailId=id;S.detailBack=S.tab;render();window.scrollTo(0,0);break;
+    case 'wv-more':var cb=t.closest('.wvclamp');if(cb){var op=cb.classList.toggle('open');t.textContent=op?'Show less':'Read more'}break;
     case 'cellar-inc':cellarStep(id,1);break;
     case 'cellar-dec':cellarStep(id,-1);break;
     case 'cellar-filter':S.cFilter=t.dataset.val;render();break;
