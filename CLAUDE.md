@@ -22,7 +22,7 @@ The owner is not a programmer: explain changes in plain language, and push finis
 - Flight Challenge votes are saved in the `reviews` collection as `place: "flight-<category>"`, `text: <place id>`, doc id `flight-<category>_<uid>` (chosen so it should fit the existing reviews rules; not yet confirmed with a real signed-in vote). Review lists and counts skip `flight-` entries.
 - `privacy.html` and `terms.html` copy the text of `LEGAL_PRIVACY` / `LEGAL_TERMS` and `LEGAL_DATE` in index.html. When the policy changes, update index.html first, then rebuild those two pages from it.
 - Side menu style: `var MENU_STYLE='solid'` in index.html. The owner chose solid but wants the see-through frosted-glass version kept; set it to `'glass'` to switch.
-- The wine catalogue (Firestore `catalog`) is wines only (owner, Nov 29): `catIsWine()` in index.html hides non-wines, blocks them from being shared/imported, and the owner's "Remove everything that isn't a wine" button deletes them. Backup of the 2,602 non-wine items removed: `tools/catalog-nonwine-backup.json.gz`.
+- The wine catalogue (Firestore `catalog`) is wines only (owner, Nov 29): `catIsWine()` in index.html hides non-wines, blocks them from being shared/imported, and the owner's "Remove everything that isn't a wine" button deletes them. Backup of the non-wine items (about 2,700): `tools/catalog-nonwine-backup.json.gz`.
 - Badges, the Secret Sip and the passport are worked out on the phone from the visitor's stamps; nothing extra is stored online.
 
 
