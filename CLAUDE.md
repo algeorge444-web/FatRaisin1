@@ -31,6 +31,7 @@ The owner is not a programmer: explain changes in plain language, and push finis
 - Code run at start-up (the boot block calling loadVisited/loadPlay…) must not use a `var` constant defined later in the file (it's still undefined then); `loadPlay` names its key itself for this reason.
 - Route planner (`routePlanHTML`): day + start time, per-leg OSRM times, opening-hours check (`dayHours`), 'Fix it for me' (`bestOrderHours`, all orders up to 7 stops), swap, stays, events, along-the-way, .ics, saved routes.
 - Wine pictures from the web: many sites block hotlinking, so wine `<img>`s use `IMGERR`/`frImgErr` (index.html): retry through wsrv.nl (free image relay, noted in the privacy policy), then the wine's own photo (`data-alt`), then hide.
+- LCBO bottle pictures: `lcbo-wines.js` (`window.FR_LCBO`, wine page names + item numbers from LCBO's public sitemap; `tools/lcbo-index.mjs`, weekly `lcbo-index.yml`), loaded only in the add-wine sheet. `lcboMatch()` offers up to 3 pictures (all name words must match); a pasted LCBO link gives its picture directly. Picture URL by item number: `lcboImg()`. Offered only; used if tapped.
 - Badges, the Secret Sip and the passport are worked out on the phone from the visitor's stamps; nothing extra is stored online.
 
 

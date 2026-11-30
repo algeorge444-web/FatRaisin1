@@ -1,0 +1,29 @@
+name: LCBO wine list
+# Rebuilds lcbo-wines.js from LCBO's public sitemap (wine page names + item numbers), so the cellar can offer
+# a wine's LCBO bottle picture. Weekly; if LCBO can't be reached, the old list stays.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 * * 3'
+  push:
+    branches: [main]
+    paths: ['tools/lcbo-index.mjs']
+permissions:
+  contents: write
+concurrency:
+  group: lcbo-index
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/lcbo-index.mjs
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add lcbo-wines.js; git diff --cached --quiet && exit 0
+          git commit -m "LCBO wine list rebuilt"
+          git pull -q --rebase || true
+          git push || (git pull --rebase && git push)
