@@ -6638,7 +6638,7 @@ function wineViewHTML(s){
       (ws.other.length&&w.notesSrc==='me'?'<h4 class="wvsub2">Your notes</h4>'+wvClamp('wvnp',ws.other.join(' '),260):''):'')+
     (facts?'<h3 class="wvsec">Wine Details</h3><div class="wvfacts">'+facts+'</div>':'')+
     (w.lcbo?'<div class="wvlcbo"><div class="wvlcbo-t"><span class="wvglab">At the LCBO</span>'+
-      (+w.lcboPrice?'<b>$'+(+w.lcboPrice).toFixed(2)+'</b>':'')+'<small>LCBO# '+esc(String(w.lcbo))+(w.size?' \u00b7 '+esc(w.size):'')+'</small></div>'+
+      (+w.lcboPrice?'<b>$'+(+w.lcboPrice).toFixed(2)+'</b>':'')+'<small>'+(+w.lcboYear&&+w.vintage&&+w.lcboYear!==+w.vintage?'Price for the '+esc(String(w.lcboYear))+' vintage \u00b7 ':'')+'LCBO# '+esc(String(w.lcbo))+(w.size?' \u00b7 '+esc(w.size):'')+'</small></div>'+
       '<a class="btn small" href="'+esc(lcboPageUrl(w.lcbo))+'" target="_blank" rel="noopener noreferrer">'+I.globe+'<span>View at LCBO</span></a></div>':'')+
     (cellarRows?'<h3 class="wvsec">In your cellar</h3><div class="wvlist">'+cellarRows+'</div>':'')+
     (!facts&&!cellarRows?'<div class="wvlist"><div class="wvrow"><span class="wvlab">Tap Edit to add grapes, region, price and more.</span></div></div>':'')+
@@ -6797,13 +6797,16 @@ function lcboPageUrl(sku){
   return 'https://www.lcbo.com/en/'+(sl||String(sku));
 }
 /* what an LCBO page says, as wine fields (only the ones worth keeping) */
-function lcboFields(o,sku){
+function lcboYear(o){var m=String(o&&o.n||'').match(/\b(19[5-9]\d|20[0-4]\d)\b/g);return m?+m[m.length-1]:0}
+/* vintage: the wine's own year. When LCBO sells a different year, only what stays the same from year to year is used
+   (grapes, region, appellation, bottle size, winery); tasting notes, flavours, style, sugar, alcohol and price are left out. */
+function lcboFields(o,sku,vintage){
   if(!o)return {};
-  var f={},k=String(o.k||'').toLowerCase();
+  var f={},k=String(o.k||'').toLowerCase(),ly=lcboYear(o),other=!!(+vintage&&ly&&+vintage!==ly);
   var notes=String(o.d||'').trim();if(notes.length>=20)f.notes=notes;
   if(o.f)f.flavours=o.f;if(o.st)f.style=o.st;if(o.s&&/\d/.test(o.s))f.sugar=o.s.replace(/\s+/g,' ');
   if(o.ap)f.appellation=o.ap;if(o.sz)f.size=String(o.sz).replace(/\s*bottle$/i,'');
-  f.lcbo=String(sku);if(+o.p>0)f.lcboPrice=+o.p;
+  f.lcbo=String(sku);if(+o.p>0)f.lcboPrice=+o.p;f.lcboYear=ly||'';
   if(o.v&&!/blend|^other/i.test(o.v))f.grapes=o.v;
   if(o.r)f.region=o.r;
   if(+o.a>0)f.abv=+o.a;
@@ -6812,6 +6815,7 @@ function lcboFields(o,sku){
   if(!f.type)delete f.type;
   if(o.b&&!/private stock/i.test(o.b))f.producer=o.b.replace(/\b(\w)(\w*)'S\b/g,function(m,a,b){return a+b+"'s"});
   f.link=lcboPageUrl(sku);
+  if(other){['notes','flavours','style','sugar','abv','price'].forEach(function(x){delete f[x]});f.lcboOther=ly}
   return f;
 }
 var LCBO_LABELS={notes:'description',grapes:'grapes',region:'region',abv:'alcohol',price:'price',type:'type',producer:'winery',link:'web page',flavours:'flavours',style:'style',sugar:'sugar',appellation:'appellation',size:'bottle size'};
@@ -6823,13 +6827,14 @@ function lcboFillDraft(s,sku){
     if(S.sheet!==s||s.kind!=='wine')return;
     if(!o){s.lookup='lcbo';s.note='LCBO details for this wine aren\u2019t in the app yet; the picture is set.';renderSheet();return}
     keepWineForm();
-    var d=s.draft||(s.draft={}),f=lcboFields(o,sku),got=[];s.auto=s.auto||{};
-    d.lcbo=f.lcbo;if(f.lcboPrice)d.lcboPrice=f.lcboPrice;delete f.lcbo;delete f.lcboPrice;
+    var d=s.draft||(s.draft={}),f=lcboFields(o,sku,d.vintage),got=[],oth=f.lcboOther;s.auto=s.auto||{};
+    d.lcbo=f.lcbo;d.lcboPrice=f.lcboPrice||'';d.lcboYear=f.lcboYear||'';delete f.lcbo;delete f.lcboPrice;delete f.lcboYear;delete f.lcboOther;
     Object.keys(f).forEach(function(k){
       var cur=d[k];
       if(cur===undefined||cur===null||cur===''||(k==='type'&&!s.typeTouched&&String(cur)===String(s.auto.type))){if(String(cur)!==String(f[k]))got.push(LCBO_LABELS[k]);d[k]=f[k];s.auto[k]=f[k]}
     });
-    s.lookup='lcbo';s.note=got.length?'Filled in from LCBO: '+got.join(', ')+'. Check it over.':'Picture from LCBO set. Your other details were already filled in.';
+    s.lookup='lcbo';s.note=(got.length?'Filled in from LCBO: '+got.join(', ')+'. Check it over.':'Picture from LCBO set. Your other details were already filled in.')+
+      (oth?' The LCBO sells the '+oth+', not your '+d.vintage+', so its tasting notes, flavours, sugar, alcohol and price weren\u2019t added.':'');
     renderSheet();
   });
 }
@@ -6842,10 +6847,10 @@ function lcboInfoCellar(){
   lcboLoad().catch(function(){}).then(function(){
     return todo.reduce(function(p,w){return p.then(function(){var sku=w.lcbo||lcboSkuOfImg(w.img);return lcboDetails(sku).then(function(o){
       if(!o)return; /* not read yet: try again another time */
-      var f=lcboFields(o,sku),got=0;
+      var f=lcboFields(o,sku,w.vintage),got=0;
       /* an earlier version added the flavours and style to the end of the description */
       if(w.lcboInfo===1&&w.notes)w.notes=String(w.notes).replace(/\s*Flavours: [^.]*\.\s*/,' ').replace(/\s*Style: [^.]*\.\s*$/,'').trim();
-      w.lcboInfo=2;w.lcbo=f.lcbo;if(f.lcboPrice)w.lcboPrice=f.lcboPrice;delete f.lcbo;delete f.lcboPrice;got=1;
+      w.lcboInfo=2;w.lcbo=f.lcbo;w.lcboPrice=f.lcboPrice||'';w.lcboYear=f.lcboYear||'';delete f.lcbo;delete f.lcboPrice;delete f.lcboYear;delete f.lcboOther;got=1;
       Object.keys(f).forEach(function(k){if(k==='type')return;var cur=w[k];if(cur===undefined||cur===null||cur===''||(k==='abv'&&!(+cur))||(k==='price'&&!(+cur))){w[k]=f[k];got++}});
       if(got){w.updated=Date.now();n++}
     })})},Promise.resolve());
@@ -6950,7 +6955,7 @@ function saveWine(){
   /* whose words are the notes: the label's / web page's description, or your own */
   if(d.notes&&s.auto&&s.auto.notes&&String(d.notes)===String(s.auto.notes))w.notesSrc='auto';else if(d.notes&&(!w.notesSrc||(s.draft&&s.draft.notes!==d.notes)))w.notesSrc=s.auto&&s.auto.notes?'me':(w.notesSrc||'me');
   w.img=(s.draft&&s.draft.img)||w.img||'';
-  if(s.draft&&s.draft.lcbo){w.lcbo=s.draft.lcbo;if(s.draft.lcboPrice)w.lcboPrice=s.draft.lcboPrice;w.lcboInfo=2}
+  if(s.draft&&s.draft.lcbo){w.lcbo=s.draft.lcbo;w.lcboPrice=s.draft.lcboPrice||'';w.lcboYear=s.draft.lcboYear||'';w.lcboInfo=2}
   w.cover=(s.draft&&s.draft.cover==='web'&&w.img)?'web':((s.draft&&s.draft.cover==='mine')?'mine':'');
   /* a web picture you didn't pick isn't kept with the wine */
   if(w.cover!=='web'&&s.draft&&s.draft.img&&s.draft.img===s.officialImg&&!s.fromCat&&!(s.draft.barcode&&s.lookup==='hit'))w.img='';
