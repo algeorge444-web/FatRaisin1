@@ -4741,7 +4741,12 @@ function fbApplyCloud(data){
     S.cellar=Object.keys(cb).map(function(k){return cb[k]}).sort(function(a,b){return (b.added||0)-(a.added||0)});
     saveCellarLocal();
   }
-  if(data.ghours){Object.keys(data.ghours).forEach(function(k){S.ghours[k]=data.ghours[k]});try{localStorage.setItem(GHKEY,JSON.stringify(S.ghours))}catch(e){}}
+  if(data.ghours){Object.keys(data.ghours).forEach(function(k){
+    var c=data.ghours[k]||{},l=S.ghours[k]||{},m=Object.assign({},l,c);
+    /* an older copy from the account mustn't undo checks done on this phone */
+    ['igTried','siteTried','imgTried'].forEach(function(f){if(l[f]&&(!c[f]||l[f]>c[f]))m[f]=l[f]});
+    ['ig','igsrc','site','img'].forEach(function(f){if(l[f]&&!c[f])m[f]=l[f]});
+    S.ghours[k]=m});try{localStorage.setItem(GHKEY,JSON.stringify(S.ghours))}catch(e){}}
   if(data.pins){Object.keys(data.pins).forEach(function(k){if(data.pins[k]&&data.pins[k].src==='manual')S.pins[k]=data.pins[k]});try{localStorage.setItem(PNKEY,JSON.stringify(S.pins))}catch(e){}applyPins()}
   try{purgeStoredGoogleData()}catch(e){}
   saveLocal();
@@ -7396,25 +7401,27 @@ function helperSave(){
 /* ----- owner: find Instagram handles for every place (website first, then a web search, through the helper) ----- */
 var IGF={running:false,stop:false,done:0,total:0,found:0,unsure:0,msg:''};
 function placeIg(w){var g=S.ghours[w.id]||{},q=SHARED[w.id]||{};return w.instagram||g.ig||q.ig||''}
-function igTodo(){return S.wineries.filter(function(w){var g=S.ghours[w.id]||{};return !placeIg(w)&&!g.igTried})}
+var IG_CHECKED=FRL.IG_CHECKED||{};   /* places whose own website was already read for an Instagram link (tools/ig-crawl.mjs) */
+var IG_RUN=150;   /* each run uses web searches (1,000 a month, shared with wine lookups), so it does a batch at a time */
+function igTodo(){return S.wineries.filter(function(w){var g=S.ghours[w.id]||{};return !placeIg(w)&&!g.igTried&&!IG_CHECKED[w.name]})}
 function placeTown(w){
   var parts=String(w.address||'').split(',').map(function(x){return x.trim()}).filter(Boolean);
   if(parts.length>=3)return parts[parts.length-2];
   if(parts.length)return parts[0].replace(/\d.*$/,'').trim()||String(w.area||'').split(',')[0];
   return String(w.area||'').split(',')[0];
 }
-function igMsg(){return IGF.done+' of '+IGF.total+' checked \u00b7 '+IGF.found+' handles found'+(IGF.unsure?' \u00b7 '+IGF.unsure+' skipped (not sure)':'')}
+function igMsg(){return IGF.done+' of '+IGF.total+' checked \u00b7 '+IGF.found+' handles found'+(IGF.unsure?' \u00b7 '+IGF.unsure+' skipped (not sure)':'')+(IGF.errs?' \u00b7 '+IGF.errs+' couldn\u2019t be checked':'')}
 function findAllInstagram(){
   if(IGF.running)return;
   if(!helperUrl()){toast('Set up web lookup first');return}
-  var list=igTodo();
+  var list=igTodo().slice(0,IG_RUN);
   if(!list.length){toast('Every place already has a handle or has been checked');return}
-  IGF={running:true,stop:false,done:0,total:list.length,found:0,unsure:0,msg:''};
+  IGF={running:true,stop:false,done:0,total:list.length,found:0,unsure:0,errs:0,inRow:0,msg:''};
   if(S.sheet)renderSheet();
   var i=0;
   (function step(){
     if(IGF.stop||i>=list.length){
-      IGF.running=false;IGF.msg=(IGF.stop?'Stopped. ':'Done. ')+igMsg()+'. They\u2019re shared with everyone automatically.';
+      IGF.running=false;IGF.msg=(IGF.stop?'Stopped. ':'Done. ')+igMsg()+'. They\u2019re shared with everyone automatically.'+(IGF.why?' The web search stopped answering ('+IGF.why.slice(0,90)+'), probably because this month\u2019s free searches are used up. Places it couldn\u2019t check stay on the list for next time.':'');
       saveGHours();render();if(S.sheet)renderSheet();toast(plural(IGF.found,'Instagram handle')+' found');return;
     }
     var w=list[i++],L=placeLinks(w);
@@ -7425,11 +7432,14 @@ function findAllInstagram(){
         if(r.confident){g.ig=r.handle;g.igsrc=r.source;IGF.found++}
         else IGF.unsure++;
       }
+      IGF.inRow=0;
     },function(e){
-      if(e&&e.msg&&/key|refused|403|401/i.test(e.msg)){IGF.stop=true;IGF.msg=e.msg}
+      IGF.errs++;IGF.inRow++;
+      var why=String(e&&e.msg||'');
+      if(/key|refused|403|401|limit|quota|credits|429|usage/i.test(why)||IGF.inRow>=5){IGF.stop=true;IGF.why=why}
     }).then(function(){
       IGF.done++;
-      if(IGF.done%10===0)saveGHours();
+      if(IGF.done%5===0)saveGHours();
       var el=$('#igProg');if(el)el.textContent=igMsg();
       step();
     });
@@ -7441,7 +7451,7 @@ function igBlockHTML(){
     '<p class="note" style="margin-top:0">'+have+' of '+S.wineries.length+' places have a handle. This looks on each place\u2019s own website for its Instagram link, and searches the web when there\u2019s no link. Only handles that clearly match the place are saved; handles you\u2019ve typed in are never changed.</p>'+
     (IGF.running?'<p class="note" id="igProg">'+igMsg()+'</p><div class="sheet-actions" style="justify-content:flex-start;margin-bottom:10px"><button class="btn" data-action="ig-stop">Stop</button></div>':
      (IGF.msg?'<p class="note">'+esc(IGF.msg)+'</p>':'')+
-     (n?'<div class="sheet-actions" style="justify-content:flex-start;flex-wrap:wrap;margin-bottom:10px"><button class="btn primary" data-action="ig-find">Find Instagram handles ('+n+')</button></div>':
+     (n?'<p class="note" style="margin:0 0 6px">'+n.toLocaleString()+' places left to check. Each tap checks the next '+Math.min(n,IG_RUN)+'; places on the list are remembered once checked. Web searches are limited to 1,000 a month and are shared with wine lookups.</p><div class="sheet-actions" style="justify-content:flex-start;flex-wrap:wrap;margin-bottom:10px"><button class="btn primary" data-action="ig-find">Check the next '+Math.min(n,IG_RUN)+'</button></div>':
        '<p class="note">Every place has been checked.'+(have<S.wineries.length?' <button class="link" data-action="ig-retry">Check the rest again</button>':'')+'</p>'));
 }
 /* ----- owner: fill the shared wine catalogue automatically ----- */
@@ -10890,7 +10900,7 @@ document.addEventListener('click',function(ev){
     case 'off-stop':OFFI.stop=true;break;
     case 'ig-find':findAllInstagram();break;
     case 'ig-stop':IGF.stop=true;break;
-    case 'ig-retry':S.wineries.forEach(function(w){var g=S.ghours[w.id];if(g&&!placeIg(w))delete g.igTried});saveGHours();IGF.msg='';renderSheet();break;
+    case 'ig-retry':IG_CHECKED={};S.wineries.forEach(function(w){var g=S.ghours[w.id];if(g&&!placeIg(w))delete g.igTried});saveGHours();IGF.msg='';renderSheet();break;
     case 'about-open':S.sheet={kind:'about'};renderSheet();break;
     case 'cat-add':catAdd(id);break;
     case 'cat-more':catMore();break;
