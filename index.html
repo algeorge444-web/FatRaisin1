@@ -1275,6 +1275,27 @@ div.eirow{cursor:default}
 .lbt{width:100%;border-collapse:collapse;font-size:15px}.lbt td{padding:8px 4px;border-top:1px solid var(--line)}.lbt td:last-child{text-align:right;font-weight:700}.lbt tr.me td{background:rgba(201,151,62,.15);font-weight:700}
 .sphgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sph{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);color:inherit;text-decoration:none}.sph img{display:block;width:100%;height:120px;object-fit:cover}.sph span{display:block;padding:6px 8px;font-size:12px;font-weight:600}.sphb{display:flex;gap:6px;align-items:center;padding:0 8px 8px;flex-wrap:wrap}.sph small{display:block;font-weight:400;color:var(--muted)}
 .toolprog{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0 10px;font-size:14px}.toolprog .pbar{margin-top:6px}
+
+.rwhen{display:flex;gap:8px;margin:0 0 10px}.rwhen label{flex:1;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:12px;color:var(--muted)}
+.rwhen select{border:0;background:none;font:600 15px var(--sans);color:var(--ink);padding:2px 0;margin:0;-webkit-appearance:none;appearance:none}
+.rstop{align-items:stretch!important;padding:8px!important;gap:10px!important}
+.rstop .rphoto{flex:none;width:74px;min-height:74px;border-radius:10px;border:0;background-size:var(--bs,cover);background-position:var(--bp,center);background-color:var(--bgc,var(--soft));position:relative;cursor:pointer;filter:hue-rotate(var(--hue,0deg));padding:0}
+.rstop .rnum{position:absolute;top:-6px;left:-6px;width:24px!important;height:24px!important;border-radius:50%;background:var(--accent)!important;color:#fff!important;font:700 12px var(--sans)!important;display:grid!important;place-items:center;border:2px solid var(--surface)}
+.rstop .rbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.rstop .rtop{display:flex;align-items:flex-start;gap:4px}.rstop .rtop .nm{flex:1;min-width:0}.rstop .rtop .nm b{font-size:15px}
+.rarr{font-size:13px;color:var(--muted)}
+.rpills{display:flex;flex-wrap:wrap;gap:5px}
+.rpill{font-size:12px;border-radius:99px;padding:3px 8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;line-height:1.35}
+.rpill.ok{background:#e5f3ea;border-color:#bfe0c9;color:#1f6b3a}.rpill.warn{background:#fdebec;border-color:#f3c2c6;color:#a3262f}.rpill.unk{color:var(--muted)}
+.rpill.ev{background:#fff6dd;border-color:#ecd8a0;color:#7a5513}.rpill.lnk{color:var(--accent-text);cursor:pointer;font-weight:600}
+.rstay{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}.rstay button{border:1px solid var(--line);background:var(--surface);border-radius:8px;width:28px;height:24px;cursor:pointer;color:var(--ink)}.rstay b{color:var(--ink);font-weight:600}
+.rleg{font-size:12px;color:var(--muted);margin:-2px 0 6px 36px;padding-left:8px;border-left:2px dashed var(--line)}
+.rstart{display:flex;align-items:center;gap:10px;font-size:14px;margin:0 0 6px 4px}.rnum.me{width:16px;height:16px;border-radius:50%;background:#2f6fd0;box-shadow:0 0 0 4px rgba(47,111,208,.2);display:inline-block;flex:none}
+.rcall{background:var(--surface);border-left:4px solid var(--gold);border-radius:10px;padding:8px 10px;font-size:13px;margin:8px 0}
+.rsub{font:700 17px var(--serif);margin:16px 0 6px}
+.ralong{display:flex;flex-wrap:wrap;gap:6px}.chipbtn{background:var(--surface);border:1px dashed var(--gold);border-radius:99px;padding:6px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
+.rgrid .rwide{grid-column:1/-1}
+.rsaved .rsv{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0}.rsv div{flex:1;min-width:0}.rsv small{display:block;color:var(--muted)}.rsv .rm{background:none;border:0;color:var(--danger);cursor:pointer;padding:6px}
 </style>
 </head>
 <body>
@@ -2532,7 +2553,7 @@ function googleRoute(pts){
   if(pts.length>25)return Promise.reject(new Error('too many stops'));
   return fetch('https://router.project-osrm.org/route/v1/driving/'+pts.map(function(p){return p.lng.toFixed(5)+','+p.lat.toFixed(5)}).join(';')+'?overview=simplified&geometries=geojson')
     .then(function(r){return r.json()}).then(function(j){var rt=j&&j.routes&&j.routes[0];if(!rt||!rt.geometry)throw new Error('no route');
-      var r={path:rt.geometry.coordinates.map(function(c){return {lat:c[1],lng:c[0]}}),km:Math.round((rt.distance||0)/1000),min:Math.round((rt.duration||0)/60)};GROUTE.cache[key]=r;return r});
+      var r={path:rt.geometry.coordinates.map(function(c){return {lat:c[1],lng:c[0]}}),km:Math.round((rt.distance||0)/1000),min:Math.round((rt.duration||0)/60),legs:(rt.legs||[]).map(function(l){return {km:(l.distance||0)/1000,min:(l.duration||0)/60}})};GROUTE.cache[key]=r;return r});
 }
 function googleRouteOld(pts){
   var key=pts.map(function(p){return p.lat.toFixed(5)+','+p.lng.toFixed(5)}).join(';');
@@ -3050,6 +3071,172 @@ function updateRouteInfoEls(){
   var el=$('#routeInfo');if(el)el.textContent=routeInfoText()||(RT.fail?'Straight-line path shown':'Working out the distance\u2026');
   if(LM.ready)renderMapBottom();
 }
+/* ===== Route planner: a day, a time to leave, arrival times, opening hours, stays, events, places along the way,
+   saved routes and calendar export. Driving times per leg come from OSRM (free), hours from HOURS / live hours. ===== */
+var RPKEY='cellardoor:routeplan:v1',RSKEY='cellardoor:routes:v1';
+function rplan(){if(!S.rplan){try{S.rplan=JSON.parse(localStorage.getItem(RPKEY))||{}}catch(e){S.rplan={}}}var p=S.rplan;p.stay=p.stay||{};if(!p.leave)p.leave='11:00';if(!p.day||p.day<todayStr())p.day=todayStr();return p}
+function saveRplan(){try{localStorage.setItem(RPKEY,JSON.stringify(S.rplan))}catch(e){}}
+function savedRoutes(){if(!S.savedRoutes){try{S.savedRoutes=JSON.parse(localStorage.getItem(RSKEY))||[]}catch(e){S.savedRoutes=[]}}return S.savedRoutes}
+function saveSavedRoutes(){try{localStorage.setItem(RSKEY,JSON.stringify(S.savedRoutes||[]))}catch(e){}try{fbPushDebounced()}catch(e){}}
+function mergeSavedRoutes(list){var mine=savedRoutes(),have={};mine.forEach(function(r){have[r.id]=1});(list||[]).forEach(function(r){if(r&&r.id&&!have[r.id])mine.push(r)});S.savedRoutes=mine;try{localStorage.setItem(RSKEY,JSON.stringify(mine))}catch(e){}}
+function hm(m){m=Math.round(m);var h=Math.floor(m/60)%24,mm=m%60,ap=h>=12?'PM':'AM',h12=h%12||12;return h12+':'+(mm<10?'0':'')+mm+' '+ap}
+function durTxt(m){m=Math.round(m);return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+(m%60<10?'0':'')+(m%60):'')}
+/* the opening hours on a given day: {closed} or {ranges:[[open,close] in minutes], txt}, or null when not listed */
+function dayHours(w,ymd){
+  var h=hoursFor(w);if(!h)return null;if(h.closed)return {closed:true,perm:true,txt:'Permanently closed'};
+  var wk=h.week;if(!wk||wk.length!==7)return null;
+  var d=parseYmd(ymd),name=d.toLocaleDateString('en-US',{weekday:'long'}).toLowerCase();
+  var line=String(wk.filter(function(x){return String(x).toLowerCase().indexOf(name)===0})[0]||wk[(d.getDay()+6)%7]).replace(/^[^:]+:\s*/,'');
+  if(/closed/i.test(line))return {closed:true,txt:'Closed '+d.toLocaleDateString('en-US',{weekday:'long'})+'s'};
+  if(/24 hours/i.test(line))return {ranges:[[0,1440]],txt:'Open 24 hours'};
+  var ranges=[];line.split(/,\s*/).forEach(function(r){
+    var m=r.match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?\s*[–—-]\s*(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i);if(!m)return;
+    var toM=function(h,mm,ap){h=+h%12;if(/pm/i.test(ap))h+=12;return h*60+(+mm||0)};
+    var a=toM(m[1],m[2],m[3]||m[6]),b=toM(m[4],m[5],m[6]);if(b<=a)b+=1440;ranges.push([a,b]);
+  });
+  if(!ranges.length)return null;
+  var short=function(m){var h=Math.floor(m/60)%24,mm=m%60;return (h%12||12)+(mm?':'+(mm<10?'0':'')+mm:'')};
+  return {ranges:ranges,txt:'Open '+ranges.map(function(r){return short(r[0])+'–'+short(r[1])}).join(', ')};
+}
+function stayOf(w){var p=rplan();return +p.stay[w.id]||(isWineType(w)?45:40)}
+/* driving legs between the stops (and from you, when the route starts at your location) */
+var RLEGS={key:'',res:null,busy:false};
+function routeLegPts(){var r=routeOriginDestMid();if(!r)return null;var stops=routeStops();return {fromMe:r.fromMe,pts:(r.fromMe?[S.me]:[]).concat(stops),stops:stops}}
+function routeLegs(cb){
+  var o=routeLegPts();if(!o||o.pts.length<2){RLEGS.res=null;return null}
+  var key=o.pts.map(function(p){return p.lat.toFixed(4)+','+p.lng.toFixed(4)}).join(';');
+  if(RLEGS.key===key)return RLEGS.res;
+  if(RLEGS.busy===key)return null;
+  RLEGS.busy=key;
+  googleRoute(o.pts).then(function(g){RLEGS.key=key;RLEGS.res=g;RLEGS.busy=false;if(cb)cb()}).catch(function(){
+    /* no driving directions right now: estimate from straight-line distance */
+    var legs=[];for(var i=1;i<o.pts.length;i++){var km=haversineKm(o.pts[i-1],o.pts[i])*1.3;legs.push({km:km,min:km/60*60+3})}
+    RLEGS.key=key;RLEGS.res={legs:legs,est:true,km:legs.reduce(function(a,l){return a+l.km},0),min:legs.reduce(function(a,l){return a+l.min},0)};RLEGS.busy=false;if(cb)cb()});
+  return null;
+}
+/* the day's timeline: arrive, wait for opening, stay, leave; with a check of each stop's hours */
+function routeTimeline(stops,legsMin,fromMe,day,leaveMin){
+  var t=leaveMin,out=[],issues=0,drive=0;
+  stops.forEach(function(w,i){
+    var leg=fromMe?legsMin[i]:(i?legsMin[i-1]:0);leg=leg||0;drive+=leg;t+=leg;
+    var arrive=t,hrs=dayHours(w,day),st='unknown',note='Hours not listed: check before you go',stay=stayOf(w),wait=0;
+    if(hrs&&hrs.closed){st='closed';note=hrs.txt;issues+=3}
+    else if(hrs){
+      var r=hrs.ranges.filter(function(x){return arrive<x[1]})[0];
+      if(!r){st='shut';note='Closed by the time you arrive ('+hrs.txt.replace(/^Open /,'open ')+')';issues+=3}
+      else{
+        if(arrive<r[0]){wait=r[0]-arrive;t=r[0]}
+        var left=r[1]-t;
+        if(left<stay){st='short';note='Closes '+hm(r[1])+': you’d have '+durTxt(Math.max(0,left));issues+=1}
+        else{st='ok';note=hrs.txt+(wait?' · opens '+hm(r[0])+', '+durTxt(wait)+' wait':'')}
+      }
+    }
+    out.push({w:w,leg:leg,arrive:arrive,start:t,stay:stay,st:st,note:note,wait:wait});
+    t+=(st==='closed'||st==='shut')?0:stay;
+  });
+  return {rows:out,end:t,issues:issues,drive:drive};
+}
+function leaveMin(){var p=rplan(),m=String(p.leave).split(':');return (+m[0])*60+(+m[1]||0)}
+/* best order that works with opening hours: tries every order for up to 7 stops, otherwise distance order */
+function bestOrderHours(stops){
+  var p=rplan(),start=S.routeFromMe&&S.me?S.me:null;
+  if(stops.length>7||stops.length<2)return bestOrder(stops,start);
+  var best=null,bestScore=Infinity;
+  (function perm(a,k){
+    if(k===a.length){
+      var pts=(start?[start]:[]).concat(a),legs=[];for(var i=1;i<pts.length;i++)legs.push(haversineKm(pts[i-1],pts[i])*1.3+3);
+      var tl=routeTimeline(a,legs,!!start,p.day,leaveMin()),sc=tl.issues*1000+tl.drive;
+      if(sc<bestScore){bestScore=sc;best=a.slice()}return;
+    }
+    for(var i=k;i<a.length;i++){var x=a[k];a[k]=a[i];a[i]=x;perm(a,k+1);x=a[k];a[k]=a[i];a[i]=x}
+  })(stops.slice(),0);
+  return best;
+}
+function routeFixHours(){
+  var stops=routeStops();if(stops.length<2){toast('Add at least two stops first.');return}
+  var order=bestOrderHours(stops),shown={};order.forEach(function(w){shown[w.id]=1});
+  S.route=order.map(function(w){return w.id}).concat(S.route.filter(function(id){return !shown[id]}));
+  saveRoute();RLEGS.key='';renderSheet();routeChanged({fit:true});toast('Best order for '+parseYmd(rplan().day).toLocaleDateString(undefined,{weekday:'long'})+', with opening hours');
+}
+/* a nearby place of the same kind that's open when you'd get there */
+function swapFor(row,day){
+  var w=row.w,inRoute={};S.route.forEach(function(id){inRoute[id]=1});
+  return S.wineries.filter(function(x){return !inRoute[x.id]&&hasCoord(x)&&(x.type||'winery')===(w.type||'winery')&&haversineKm(w,x)<12})
+    .map(function(x){var h=dayHours(x,day),r=h&&h.ranges&&h.ranges.filter(function(q){return row.arrive>=q[0]-30&&row.arrive+40<=q[1]})[0];return r?{x:x,d:haversineKm(w,x)}:null})
+    .filter(Boolean).sort(function(a,b){return a.d-b.d})[0];
+}
+/* places within about 3 km of the route that are open when you'd pass */
+function alongTheWay(tl,day){
+  var inRoute={};S.route.forEach(function(id){inRoute[id]=1});
+  var o=routeLegPts();if(!o||o.pts.length<2)return [];
+  var segs=[];for(var i=1;i<o.pts.length;i++)segs.push([o.pts[i-1],o.pts[i],tl.rows[o.fromMe?i-1:i]?tl.rows[o.fromMe?i-1:i].arrive:0]);
+  function segDist(p,a,b){var kx=111*Math.cos(p.lat*Math.PI/180),ky=111,ax=(a.lng-p.lng)*kx,ay=(a.lat-p.lat)*ky,bx=(b.lng-p.lng)*kx,by=(b.lat-p.lat)*ky,dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/l)):0;return Math.hypot(ax+t*dx,ay+t*dy)}
+  var mode=trailMode();
+  return S.wineries.filter(function(x){return !inRoute[x.id]&&hasCoord(x)&&inCountry(x)&&(mode!=='wine'||isWineType(x))}).map(function(x){
+    var best=null;segs.forEach(function(s){var d=segDist(x,s[0],s[1]);if(d<3&&(!best||d<best.d))best={d:d,t:s[2]}});if(!best)return null;
+    var h=dayHours(x,day);if(!h||h.closed||!h.ranges.some(function(r){return best.t>=r[0]&&best.t+30<=r[1]}))return null;
+    return {x:x,d:best.d};
+  }).filter(Boolean).sort(function(a,b){return a.d-b.d}).slice(0,5);
+}
+function eventsAt(w,day){return (S.events||[]).filter(function(e){return e&&e.date===day&&placeAlias(e.wid)===w.id}).slice(0,2)}
+function bookLink(w){var L=placeLinks(w);for(var i=0;i<BOOK_SITES.length;i++){var b=BOOK_SITES[i];if(L[b[0]])return {url:L[b[0]],label:b[3]}}return null}
+function routePlanHTML(stops,selId){
+  var p=rplan(),res=routeLegs(function(){if(S.sheet&&S.sheet.kind==='route')renderSheet()}),o=routeLegPts();
+  var legs=res&&res.legs?res.legs.map(function(l){return l.min}):null;
+  var days='';for(var i=0;i<21;i++){var d=new Date();d.setDate(d.getDate()+i);var ys=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());days+='<option value="'+ys+'"'+(ys===p.day?' selected':'')+'>'+(i===0?'Today':i===1?'Tomorrow':d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))+'</option>'}
+  var times='';for(var m=7*60;m<=20*60;m+=30){var v=pad(Math.floor(m/60))+':'+pad(m%60);times+='<option value="'+v+'"'+(v===p.leave?' selected':'')+'>'+hm(m)+'</option>'}
+  var head='<div class="rwhen"><label>Day<select id="rDay">'+days+'</select></label><label>'+(o&&o.fromMe?'Leave at':'First stop at')+'<select id="rLeave">'+times+'</select></label></div>';
+  if(!legs)return {head:head,sum:'<span class="chip">'+plural(stops.length,'stop')+'</span><span class="chip">Working out driving times…</span>',list:stops.map(function(w,i){return stopCardHTML({w:w,leg:0,arrive:0,stay:stayOf(w),st:'wait',note:''},i,selId,p.day,null,true)}).join(''),fix:'',along:''};
+  var tl=routeTimeline(stops,legs,o.fromMe,p.day,leaveMin()),km=res.legs.reduce(function(a,l){return a+l.km},0);
+  var sum='<span class="chip">'+plural(stops.length,'stop')+'</span><span class="chip">'+Math.round(km)+' km · '+durTxt(tl.drive)+' driving'+(res.est?' (estimate)':'')+'</span><span class="chip">Done about '+hm(tl.end)+'</span>';
+  var list=(o.fromMe?'<div class="rstart"><span class="rnum me"></span><div><b>Your location</b> · leave '+hm(leaveMin())+'</div></div>':'')+
+    tl.rows.map(function(r,i){return (r.leg?'<div class="rleg">🚗 '+durTxt(r.leg)+' · '+(Math.round(res.legs[o.fromMe?i:i-1].km*10)/10)+' km</div>':'')+stopCardHTML(r,i,selId,p.day,tl,false)}).join('');
+  var bad=tl.rows.filter(function(r){return r.st==='closed'||r.st==='shut'||r.st==='short'}).length;
+  var fix=bad&&stops.length>1?'<div class="rcall">⚠️ '+plural(bad,'stop')+' won’t work with opening hours that day. <button class="link" data-action="route-fixhours">Fix it for me</button> tries every order and picks the one that works best.</div>':'';
+  var al=alongTheWay(tl,p.day);
+  var along=al.length?'<h3 class="rsub">Along the way</h3><p class="note" style="margin-top:0">Within about 3 km of your route and open when you’d pass:</p><div class="ralong">'+al.map(function(a){return '<button class="chipbtn" data-action="route-addstop" data-id="'+a.x.id+'">+ '+esc(a.x.name)+' · '+(Math.round(a.d*10)/10)+' km</button>'}).join('')+'</div>':'';
+  return {head:head,sum:sum,list:list,fix:fix,along:along,tl:tl};
+}
+function stopCardHTML(r,i,selId,day,tl,loading){
+  var w=r.w,img=placeImg(w),ev=eventsAt(w,day),bk=bookLink(w),sw=(r.st==='closed'||r.st==='shut')&&!loading?swapFor(r,day):null;
+  var cls={ok:'ok',short:'warn',closed:'warn',shut:'warn',unknown:'unk',wait:'unk'}[r.st]||'unk';
+  return '<div class="stop rstop'+(w.id===selId?' sel':'')+'" data-id="'+w.id+'">'+
+    '<button class="rphoto" data-action="viewplace" data-id="'+w.id+'" style="background-image:url(&quot;'+esc(img)+'&quot;)'+photoFrame(w)+'" aria-label="See '+esc(w.name)+'"><span class="num rnum">'+(i+1)+'</span></button>'+
+    '<div class="rbody"><div class="rtop"><span class="nm" data-action="route-select" data-id="'+w.id+'"><b>'+esc(w.name)+'</b></span>'+
+      '<button type="button" class="handle" aria-label="Reorder '+esc(w.name)+'. Drag, or use the up and down arrow keys." data-id="'+w.id+'">'+I.grip+'</button>'+
+      '<button class="rm" data-action="route-remove" data-id="'+w.id+'" aria-label="Remove">'+I.x+'</button></div>'+
+      (loading?'<small class="note">'+esc(w.area||'')+'</small>':'<small class="rarr">Arrive '+hm(r.arrive)+(r.wait?' · opens '+hm(r.start):'')+'</small>')+
+      '<div class="rpills">'+(loading?'':'<span class="rpill '+cls+'">'+esc(r.note)+'</span>')+
+        ev.map(function(e){return '<span class="rpill ev">🎟️ '+esc(e.title)+(e.time?' · '+esc(e.time):'')+'</span>'}).join('')+
+        (bk?'<a class="rpill lnk" href="'+esc(bk.url)+'" target="_blank" rel="noopener noreferrer">'+esc(bk.label)+'</a>':'')+
+        (sw?'<button class="rpill lnk" data-action="route-swap" data-id="'+w.id+'" data-val="'+sw.x.id+'">Swap for '+esc(sw.x.name)+'</button>':'')+
+      '</div>'+
+      (loading||r.st==='closed'||r.st==='shut'?'':'<div class="rstay">Stay <button data-action="route-stay" data-id="'+w.id+'" data-val="-15" aria-label="Shorter">−</button><b>'+durTxt(r.stay)+'</b><button data-action="route-stay" data-id="'+w.id+'" data-val="15" aria-label="Longer">+</button></div>')+
+    '</div></div>';
+}
+/* a calendar file with each stop at its time */
+function routeICS(){
+  var stops=routeStops(),p=rplan(),res=RLEGS.res,o=routeLegPts();if(!stops.length||!res){toast('Wait a moment for the driving times, then try again.');return}
+  var tl=routeTimeline(stops,res.legs.map(function(l){return l.min}),o.fromMe,p.day,leaveMin()),d=p.day.replace(/-/g,'');
+  var f=function(m){m=Math.round(m);return d+'T'+pad(Math.floor(m/60))+pad(m%60)+'00'};
+  var esc2=function(s){return String(s||'').replace(/[\;,]/g,function(c){return '\\'+c}).replace(/\n/g,'\\n')};
+  var lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//FatRaisin//Route//EN'];
+  tl.rows.forEach(function(r,i){if(r.st==='closed'||r.st==='shut')return;lines.push('BEGIN:VEVENT','UID:fr-'+d+'-'+r.w.id+'@fatraisin','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+f(r.start),'DTEND:'+f(r.start+r.stay),'SUMMARY:'+esc2((i+1)+'. '+r.w.name),'LOCATION:'+esc2(r.w.address||''),'DESCRIPTION:'+esc2(r.note+(placeLinks(r.w).web?'\n'+placeLinks(r.w).web:'')),'END:VEVENT')});
+  lines.push('END:VCALENDAR');
+  var blob=new Blob([lines.join('\r\n')],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='fatraisin-route-'+p.day+'.ics';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);
+  toast('Calendar file ready: open it to add the stops to your calendar');
+}
+function routeSave(){
+  var stops=S.route.slice();if(!stops.length)return;
+  var first=winery(stops[0]),name=prompt('Name this route',(first&&String(first.area||'').replace(/,\s*[A-Z]{2}$/,'')||'My')+' day trip');if(!name)return;
+  savedRoutes().unshift({id:'r'+Date.now().toString(36),name:String(name).slice(0,60),stops:stops,at:todayStr()});saveSavedRoutes();renderSheet();toast('Route saved');
+}
+function savedRoutesHTML(){
+  var L=savedRoutes();if(!L.length)return '';
+  return '<h3 class="rsub">My saved routes</h3><div class="rsaved">'+L.map(function(r){var n=r.stops.filter(function(id){return winery(id)}).length;
+    return '<div class="rsv"><div><b>'+esc(r.name)+'</b><small>'+plural(n,'stop')+' · saved '+esc(shortDay(r.at)||r.at)+'</small></div><button class="btn small" data-action="route-load" data-id="'+esc(r.id)+'">Open</button><button class="rm" data-action="route-unsave" data-id="'+esc(r.id)+'" aria-label="Delete saved route">'+I.x+'</button></div>'}).join('')+'</div>'+
+    (isSignedIn()?'':'<p class="note">Sign in to keep your saved routes on all your devices.</p>');
+}
 function routeChanged(o){
   if(trailOnly()&&LM.ready)setTimeout(applyClustering,0);
   o=o||{};RT.info=null;
@@ -3087,7 +3274,7 @@ function drawRoute(o){
       RT.info=null;
       if(o.fit&&S.tab==='map'&&!S.detailId){var b=new google.maps.LatLngBounds();path.forEach(function(p){b.extend(p)});LM.map.fitBounds(b,40)}
       updateRouteInfoEls();
-      if(!o.quiet)toast('Google couldn\u2019t draw the driving route, so a straight-line path is shown. Check the Routes API is enabled for your Maps key.');
+      if(!o.quiet)toast('Driving directions aren\u2019t available right now, so a straight-line path is shown.');
     });
 }
 /* Best order: nearest-neighbour, then 2-opt improvement, for an open path with a fixed start */
@@ -4784,6 +4971,7 @@ function fbApplyCloud(data){
   if(data.profile&&typeof data.profile==='object'&&(!S.profile||!S.profile.updated||(data.profile.updated||0)>S.profile.updated)){S.profile=data.profile;try{localStorage.setItem(PROFKEY,JSON.stringify(S.profile))}catch(e){}}
   if(data.visited&&typeof data.visited==='object'){S.visited=Object.assign({},data.visited,S.visited||{});try{localStorage.setItem(VISKEY,JSON.stringify(S.visited))}catch(e){}}
   if(data.play)try{playMerge(data.play)}catch(e){}
+  if(Array.isArray(data.savedRoutes))try{mergeSavedRoutes(data.savedRoutes)}catch(e){}
   if(Array.isArray(data.attending)){var at={};(S.attending||[]).concat(data.attending).forEach(function(x){at[x]=1});S.attending=Object.keys(at);try{localStorage.setItem(ATKEY,JSON.stringify(S.attending))}catch(e){}}
   if(Array.isArray(data.cellar)){
     var cb={};(S.cellar||[]).forEach(function(w){cb[w.id]=w});
@@ -4820,6 +5008,7 @@ function fbPushNow(){
     profile:S.profile||{},
     visited:S.visited||{},
     play:S.play||{},
+    savedRoutes:savedRoutes(),
     updated:Date.now()
   }).catch(function(e){S.fbSyncErr='Could not save to your account: '+e.message});
 }
@@ -10834,32 +11023,33 @@ function renderSheet(){
     var appleUrl=buildAppleRouteURL();
     var selId=s.sel&&stops.some(function(x){return x.id===s.sel})?s.sel:null;s.sel=selId;
     var selW=selId?winery(selId):null,selI=selW?stops.indexOf(selW):-1;
+    var rp=stops.length?routePlanHTML(stops,selId):null;
     h='<div class="sheet-head"><h2 id="sheetTitle">Plan a route</h2><button class="btn icon" data-action="close" aria-label="Close">'+I.x+'</button></div>'+
       (stops.length?(
-      '<div class="rstats"><span class="chip">'+plural(stops.length,'stop')+'</span><span class="chip" id="routeInfo">'+esc(routeInfoText()||(RT.fail?'Straight-line path shown':'Working out the distance\u2026'))+'</span></div>'+
+      rp.head+
+      '<div class="rstats">'+rp.sum+'</div>'+
       '<div class="routemap" id="routeMapSlot"></div>'+
       (selW?
         '<div class="rmsel"><div><b>'+(selI+1)+'. '+esc(selW.name)+'</b><small>'+esc(selW.area||'')+'</small></div><div class="rmbtns">'+
           '<button class="btn small" data-action="route-up" data-id="'+selW.id+'"'+(selI===0?' disabled':'')+' aria-label="Move earlier">Earlier</button>'+
           '<button class="btn small" data-action="route-down" data-id="'+selW.id+'"'+(selI===stops.length-1?' disabled':'')+' aria-label="Move later">Later</button></div></div>':
-        '<p class="rmhint">Tap a pin or a stop to select it, then move it earlier or later. Or drag the handle on the right.</p>')+
-      '<div id="stopsList">'+stops.map(function(w,i){
-        return '<div class="stop'+(w.id===selId?' sel':'')+'" data-id="'+w.id+'"><span class="num">'+(i+1)+'</span>'+
-          '<span class="nm" data-action="route-select" data-id="'+w.id+'"><b>'+esc(w.name)+'</b><small>'+esc(w.area||'')+'</small></span>'+
-          '<button type="button" class="handle" aria-label="Reorder '+esc(w.name)+'. Drag, or use the up and down arrow keys." data-id="'+w.id+'">'+I.grip+'</button>'+
-          '<button class="rm" data-action="route-remove" data-id="'+w.id+'" aria-label="Remove">'+I.x+'</button></div>';
-      }).join('')+'</div>'+
+        '<p class="rmhint">Tap a stop to select it, then move it earlier or later. Or drag the handle on the right.</p>')+
       (S.me?'<label class="routecheck"><input type="checkbox" id="fromMe"'+(S.routeFromMe?' checked':'')+'> Start from my current location</label>':'<p class="loc-note">Turn on location to start this route from where you are. Otherwise it starts from the first stop.</p>')+
-      (stops.length>1?'<button class="btn primary rbest" data-action="route-best">'+I.route+'<span>'+(S.me?'Best route from my location':'Find best order')+'</span></button>':'')+
+      '<div id="stopsList">'+rp.list+'</div>'+
+      rp.fix+rp.along+
       '<div class="rgrid">'+
+        (stops.length>1?'<button class="btn primary rwide" data-action="route-fixhours">'+I.route+'<span>Best order (with opening hours)</span></button>':'')+
         (url?'<a class="btn gold" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+I.globe+'<span>Google Maps</span></a>':'')+
         (appleUrl&&isAppleDev()?'<a class="btn gold" href="'+esc(appleUrl)+'">'+I.globe+'<span>Apple Maps</span></a>':'')+
+        '<button class="btn" data-action="route-ics">📅<span>Add to calendar</span></button>'+
         '<button class="btn" data-action="share-route">'+I.globe+'<span>Share route</span></button>'+
+        '<button class="btn" data-action="route-save">💾<span>Save route</span></button>'+
         '<button class="btn" data-action="route-calc">'+I.pin+'<span>Full map</span></button>'+
       '</div>'+
       '<div class="sheet-actions" style="justify-content:center;margin-top:6px"><button class="btn" data-action="route-clear" style="color:var(--danger)">Clear route</button></div>'+
-      '<p class="note">Best order picks the shortest path between your stops, starting from your location when it is on. Driving routes come from OpenStreetMap. Apple\u2019s multi-stop links need iOS 18.4 or later.</p>'
-      ):emptyHTML('route','No stops yet','Tap <b>Route</b> on any place, or start a ready-made trail from the Map tab.','',true));
+      '<p class="note">Hours come from each place’s website and can change, so check before you go, and call ahead for groups. Driving times come from OpenStreetMap. Please plan a designated driver or book a tour.</p>'+
+      savedRoutesHTML()
+      ):emptyHTML('route','No stops yet','Tap <b>Route</b> on any place, or start a ready-made trail from the Map tab.','',true)+savedRoutesHTML());
   }else if(s.kind==='wine'){
     h=wineSheetHTML(s);
   }else if(s.kind==='sharecard'){
@@ -11676,6 +11866,14 @@ document.addEventListener('click',function(ev){
     case 'gcal-disconnect':gcalDisconnect();break;
     case 'route-calc':S.tab='map';S.sheet=null;S.detailId=null;render();refreshRouteMarkers();drawRoute({fit:true});break;
     case 'route-best':routeBestClick();break;
+    case 'route-fixhours':if(S.routeFromMe&&!S.me&&navigator.geolocation&&location.protocol!=='file:'){locate(function(){routeFixHours()},false,function(){routeFixHours()})}else routeFixHours();break;
+    case 'route-stay':(function(){var p=rplan(),w=winery(id);if(!w)return;p.stay[id]=Math.max(15,Math.min(240,stayOf(w)+(+t.dataset.val||0)));saveRplan();renderSheet()})();break;
+    case 'route-swap':(function(){var nid=t.dataset.val,i=S.route.indexOf(id);if(i<0||!winery(nid))return;S.route[i]=nid;saveRoute();RLEGS.key='';renderSheet();routeChanged();toast('Swapped for '+winery(nid).name)})();break;
+    case 'route-addstop':if(S.route.indexOf(id)<0){S.route.push(id);saveRoute();RLEGS.key='';var mb=routeStops();if(mb.length>1){var ob=bestOrderHours(mb),sh={};ob.forEach(function(w){sh[w.id]=1});S.route=ob.map(function(w){return w.id}).concat(S.route.filter(function(x){return !sh[x]}));saveRoute()}renderSheet();routeChanged();toast('Added '+(winery(id)||{}).name)}break;
+    case 'route-ics':routeICS();break;
+    case 'route-save':routeSave();break;
+    case 'route-load':(function(){var r=savedRoutes().filter(function(x){return x.id===id})[0];if(!r)return;if(S.route.length&&S.route.join()!==r.stops.join()&&!confirm('Replace your current route with “'+r.name+'”?'))return;S.route=r.stops.filter(function(x){return winery(x)});saveRoute();RLEGS.key='';renderSheet();render();routeChanged({fit:true})})();break;
+    case 'route-unsave':if(confirm('Delete this saved route?')){S.savedRoutes=savedRoutes().filter(function(x){return x.id!==id});saveSavedRoutes();renderSheet()}break;
     case 'loc-enable':locate();break;
     case 'home-search':(function(){var el=$('#homeSearch');S.wSearch=el?el.value.trim():'';S.wType='all';S.wProvince='all';S.wArea='all';S.wLimit=30;go('wineries')})();break;
     case 'tips-dismiss':S.tipsDismissed=true;try{localStorage.setItem(TDKEY,'1')}catch(e){}render();break;
@@ -11762,7 +11960,9 @@ document.addEventListener('change',function(ev){
   else if(t.id==='stampIn'){stampPhotoPicked(t.files&&t.files[0]);t.value=''}
   else if(t.id==='scanPhotoIn'){decodeBarcodePhoto(t.files&&t.files[0]);t.value=''}
   else if(t.id==='cSort'){S.cSort=t.value;refreshCellarList()}
-  else if(t.id==='fromMe'){S.routeFromMe=t.checked;S.sheet={kind:'route'};renderSheet();routeChanged()}
+  else if(t.id==='fromMe'){S.routeFromMe=t.checked;RLEGS.key='';S.sheet={kind:'route'};renderSheet();routeChanged()}
+  else if(t.id==='rDay'){rplan().day=t.value;saveRplan();renderSheet()}
+  else if(t.id==='rLeave'){rplan().leave=t.value;saveRplan();renderSheet()}
 });
 function handlePhoto(file){
   var id=S.photoFor;if(!file||!id)return;
