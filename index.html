@@ -3194,7 +3194,7 @@ function routePlanHTML(stops,selId){
   var bad=tl.rows.filter(function(r){return r.st==='closed'||r.st==='shut'||r.st==='short'}).length;
   var fix=bad&&stops.length>1?'<div class="rcall">⚠️ '+plural(bad,'stop')+' won’t work with opening hours that day. <button class="link" data-action="route-fixhours">Fix it for me</button> tries every order and picks the one that works best.</div>':'';
   var al=alongTheWay(tl,p.day);
-  var along=al.length?'<h3 class="rsub">Along the way</h3><p class="note" style="margin-top:0">Within about 3 km of your route and open when you’d pass:</p><div class="ralong">'+al.map(function(a){return '<button class="chipbtn" data-action="route-addstop" data-id="'+a.x.id+'">+ '+esc(a.x.name)+' · '+(Math.round(a.d*10)/10)+' km</button>'}).join('')+'</div>':'';
+  var along=al.length?'<h3 class="rsub">Along the way</h3><p class="note" style="margin-top:0">Within about 3 km of your route and open when you’d pass:</p><div class="ralong">'+al.map(function(a){return '<button class="chipbtn" data-action="route-addstop" data-id="'+a.x.id+'">+ '+esc(a.x.name)+' · '+(a.d<0.5?'on your way':(Math.round(a.d*10)/10)+' km off')+'</button>'}).join('')+'</div>':'';
   return {head:head,sum:sum,list:list,fix:fix,along:along,tl:tl};
 }
 function stopCardHTML(r,i,selId,day,tl,loading){
