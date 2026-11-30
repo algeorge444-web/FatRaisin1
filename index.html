@@ -10060,27 +10060,44 @@ function challengeCardsHTML(){
 }
 function nameKey(n){return String(n||'').replace(/^(the|le|la|les|l\u2019|l')\s*/i,'').trim()}
 /* pick a tight group of matching places near you (or in your home province) */
-function funStops(test,mode,key){return trailMemo('f:'+mode+':'+(key?key+(MEDIA_READY?1:0):String(test).slice(0,300)),function(){return funStops0(test,mode)})}
-function funStops0(test,mode){
+function funStops(test,mode,key,probe){return trailMemo((probe?'p:':'f:')+mode+':'+(key?key+(MEDIA_READY?1:0):String(test).slice(0,300)),function(){return funStops0(test,mode,key,probe)})}
+/* Builds one fun/theme/letter trail near you. For variety: places already used on another trail are left out when
+   there are enough others, and among the good groups nearby the pick changes every week. */
+function funStops0(test,mode,key,probe){
   var cand=S.wineries.filter(function(w){return hasCoord(w)&&test(w)&&(mode!=='wine'||isWineType(w))});
   if(cand.length<3)return [];
   var anchor=S.me;
   if(!anchor){var home=(S.profile&&S.profile.home)||'ON',inP=S.wineries.filter(function(w){return hasCoord(w)&&provOf(w)===home});
     if(inP.length){anchor={lat:0,lng:0};inP.forEach(function(w){anchor.lat+=w.lat;anchor.lng+=w.lng});anchor.lat/=inP.length;anchor.lng/=inP.length}}
-  var best=[];
   /* with thousands of matches, only the few hundred closest can end up in a trail near you */
   if(anchor&&cand.length>300){cand=cand.map(function(w){return [haversineKm(anchor,w),w]}).sort(function(a,b){return a[0]-b[0]}).slice(0,300).map(function(x){return x[1]})}
-  cand.slice().sort(function(a,b){return anchor?haversineKm(anchor,a)-haversineKm(anchor,b):0}).slice(0,12).forEach(function(seed){
-    if(best.length>=5)return;
-    var byD=cand.slice().sort(function(a,b){return haversineKm(seed,a)-haversineKm(seed,b)});
-    var grp=byD.filter(function(w){return haversineKm(seed,w)<15}).slice(0,TRAIL_MAX);if(grp.length<3)grp=byD.filter(function(w){return haversineKm(seed,w)<25}).slice(0,TRAIL_MAX);
-    if(grp.length>best.length)best=grp;
-  });
-  return best.length>=3?best:[];
+  var use=TRAILMEMO.use||(TRAILMEMO.use={});
+  function groups(pool){
+    var out=[];
+    pool.slice().sort(function(a,b){return anchor?haversineKm(anchor,a)-haversineKm(anchor,b):0}).slice(0,16).forEach(function(seed){
+      var byD=pool.slice().sort(function(a,b){return haversineKm(seed,a)-haversineKm(seed,b)});
+      var grp=byD.filter(function(w){return haversineKm(seed,w)<15}).slice(0,TRAIL_MAX);if(grp.length<3)grp=byD.filter(function(w){return haversineKm(seed,w)<25}).slice(0,TRAIL_MAX);
+      /* not too far from you: within about an hour */
+      if(grp.length>=3&&!(anchor&&haversineKm(anchor,seed)>90))out.push(grp);
+    });
+    return out;
+  }
+  var gs=[];
+  /* first without places another trail already uses, then allowing a place used once, then anything */
+  [0,1,99].some(function(lim){gs=groups(probe?cand:cand.filter(function(w){return (use[w.id]||0)<=lim}));return gs.length});
+  if(!gs.length)return [];
+  var big=0;gs.forEach(function(g){if(g.length>big)big=g.length});
+  var good=gs.filter(function(g){return g.length>=Math.min(big,4)});
+  /* the same few groups don't come back every time: the pick turns over each week */
+  var best=good[hashNum(String(key||'')+trailWeek())%good.length];
+  if(!probe)best.forEach(function(w){use[w.id]=(use[w.id]||0)+1});
+  return best;
 }
-function letterStops(L,mode){return funStops(function(w){return nameKey(w.name).charAt(0).toUpperCase()===L},mode)}
+function letterStops(L,mode,probe){return funStops(function(w){return nameKey(w.name).charAt(0).toUpperCase()===L},mode,'letter-'+L,probe)}
+/* just checks a letter has a trail, without taking its places away from other trails */
+function letterOk(L,mode){var st=letterStops(L,mode,true);return st.length>=3&&!!fitTrail({t:{},stops:st.slice()})}
 function funTrailsAvailable(mode){
-  return FUN_TRAILS.map(function(f){return {t:Object.assign({fun:true,area:'',prov:''},f),stops:funStops(function(w){return f.re.test(w.name)},mode)}})
+  return FUN_TRAILS.map(function(f){return {t:Object.assign({fun:true,area:'',prov:''},f),stops:funStops(function(w){return f.re.test(w.name)},mode,f.id)}})
     .filter(function(x){if(x.stops.length<3)return false;x.t.area=String(x.stops[0].area||'').replace(/,\s*[A-Z]{2}$/,'');x.t.prov=provOf(x.stops[0]);return !!fitTrail(x)});
 }
 function letterTrail(L,mode){
@@ -10094,14 +10111,14 @@ var LETTER_EMOJI=['\ud83c\udfb2','\u2728','\ud83e\udded','\ud83c\udfaf','\ud83c\
 function trailWeek(){var d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,1))/(7*864e5))+d.getFullYear()*53}
 function letterEmoji(L){return LETTER_EMOJI[hashNum(L+trailWeek())%LETTER_EMOJI.length]}
 function weeklyLetterTrails(mode,n){
-  var ok=lettersAvailable(mode).filter(function(L){return !!fitTrail(letterTrail(L,mode))});if(!ok.length)return [];
+  var ok=lettersAvailable(mode).filter(function(L){return letterOk(L,mode)});if(!ok.length)return [];
   /* shuffle by the week of the year, so the set changes every Monday */
   var d=new Date(),wk=Math.floor((d-new Date(d.getFullYear(),0,1))/(7*864e5))+d.getFullYear()*53;
   var list=ok.slice().sort(function(a,b){return (hashNum(a+wk)%997)-(hashNum(b+wk)%997)}).slice(0,n||6);
   return list.map(function(L,i){var x=fitTrail(letterTrail(L,mode));if(!x)return null;x.t.name=LETTER_NAMES[L]||('The '+L+' Trail');x.t.emoji=letterEmoji(L);
     return x}).filter(Boolean);
 }
-function lettersAvailable(mode){var out=[];for(var c=65;c<=90;c++){var L=String.fromCharCode(c);if(letterStops(L,mode).length>=3)out.push(L)}return out}
+function lettersAvailable(mode){var out=[];for(var c=65;c<=90;c++){var L=String.fromCharCode(c);if(letterStops(L,mode,true).length>=3)out.push(L)}return out}
 function letterSheetHTML(){
   var mode=trailMode(),ok=lettersAvailable(mode),all=[];for(var c=65;c<=90;c++)all.push(String.fromCharCode(c));
   return '<div class="sheet-head"><h2 id="sheetTitle">\ud83d\udd24 Letter trail</h2><button class="btn icon" data-action="close" aria-label="Close">'+I.x+'</button></div>'+
@@ -10144,7 +10161,10 @@ function trailMixText(stops){
 function trailCardHTML(x,kicker){
   /* the best-looking picture among the stops: a place's own photo first, then a winery */
   var fit=x.t.re?x.stops.filter(function(z){return x.t.re.test(z.name)})[0]:null;
-  var w=fit||x.stops.filter(function(z){return S.photos[z.id]||DEFAULT_PHOTOS[z.name]||gPhotoFor(z.id)})[0]||x.stops.filter(isWineType)[0]||x.stops[0],img=w?placeImg(w):'';
+  /* each card shows a different place's photo where it can, so the strip doesn't repeat one winery */
+  var pics=TRAILMEMO.pics||(TRAILMEMO.pics={}),hasPic=function(z){return S.photos[z.id]||DEFAULT_PHOTOS[z.name]||gPhotoFor(z.id)};
+  var w=fit||x.stops.filter(function(z){return hasPic(z)&&!pics[z.id]})[0]||x.stops.filter(hasPic)[0]||x.stops.filter(isWineType)[0]||x.stops[0],img=w?placeImg(w):'';
+  if(w)pics[w.id]=1;
   return '<button class="tcard" data-action="trail-open" data-id="'+esc(x.t.id)+'"'+(w?' data-pid="'+w.id+'"':'')+' style="--img:url(&quot;'+esc(img)+'&quot;)'+(w?photoFrame(w):'')+'">'+(w?gCreditHTML(w):'')+
     '<span class="tk">'+esc(kicker)+'</span><b>'+esc(x.t.name)+'</b><small>'+esc((x.t.area||'').replace(/,\s*[A-Z]{2}$/,''))+'</small><small class="tm">'+esc(trailMixText(x.stops))+'</small></button>';
 }
@@ -10152,8 +10172,8 @@ function trailsStripHTML(){
   setTimeout(function(){try{observeCardPhotos()}catch(e){}},60);
   var list=trailsAvailable();if(!list.length)return '';
   var mode=trailMode();
-  var fun=(function(){var f=funTrailsAvailable(mode),l=weeklyLetterTrails(mode,6),out=[];for(var i=0;i<Math.max(f.length,l.length);i++){if(l[i])out.push([l[i],'Letter trail']);if(f[i])out.push([f[i],'Theme'])}return out})();
   var themes=themeTrailsAvailable(mode);
+  var fun=(function(){var f=funTrailsAvailable(mode),l=weeklyLetterTrails(mode,6),out=[];for(var i=0;i<Math.max(f.length,l.length);i++){if(l[i])out.push([l[i],'Letter trail']);if(f[i])out.push([f[i],'Theme'])}return out})();
   return '<div class="trailstrip"><div class="section-title" style="margin:0 0 8px"><h2 style="font-size:18px">Trails <span class="sectsub">'+list.length+' day trips</span></h2></div>'+
     '<div class="seg trailmode" role="group" aria-label="Trail type"><button data-action="trail-mode" data-val="wine" aria-pressed="'+(mode==='wine')+'">Wineries only</button><button data-action="trail-mode" data-val="mix" aria-pressed="'+(mode==='mix')+'">Wineries &amp; more</button></div>'+
     '<div class="hgrid trails">'+(S.trailsAll?list:list.slice(0,10)).map(function(x){return trailCardHTML(x,x.t.auto?'Day trip':'Signature trail')}).join('')+
