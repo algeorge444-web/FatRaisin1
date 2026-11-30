@@ -716,6 +716,7 @@ main{max-width:920px;margin:0 auto;padding:16px 16px 110px}
 .wvglab{display:block;font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--wgold)}
 .wvpairs p{margin:4px 0 0;font-size:16px;font-weight:600;color:var(--ink)}
 .wvaboutc{margin-top:16px}
+.vintpic{margin:-2px 0 14px}.vintpic .note:last-child{margin-bottom:0!important}.vintpic.hl{background:var(--surface);border:1px solid rgba(201,151,62,.55);border-radius:14px;padding:10px 12px}
 .wvlcbo{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(180deg,rgba(201,151,62,.10),rgba(201,151,62,.03)),var(--surface);border:1px solid rgba(201,151,62,.55);border-radius:16px;padding:12px 14px;margin:4px 0 12px}
 .wvlcbo-t{min-width:0}.wvlcbo-t b{display:block;font-family:var(--serif);font-size:26px;font-weight:700;line-height:1.15;color:var(--ink);margin-top:2px;font-variant-numeric:tabular-nums}
 .wvlcbo-t small{display:block;font-size:13px;color:var(--muted);margin-top:1px}
@@ -6639,7 +6640,9 @@ function wineViewHTML(s){
     (facts?'<h3 class="wvsec">Wine Details</h3><div class="wvfacts">'+facts+'</div>':'')+
     (w.lcbo?'<div class="wvlcbo"><div class="wvlcbo-t"><span class="wvglab">At the LCBO</span>'+
       (+w.lcboPrice?'<b>$'+(+w.lcboPrice).toFixed(2)+'</b>':'')+'<small>'+(+w.lcboYear&&+w.vintage&&+w.lcboYear!==+w.vintage?'Price for the '+esc(String(w.lcboYear))+' vintage \u00b7 ':'')+'LCBO# '+esc(String(w.lcbo))+(w.size?' \u00b7 '+esc(w.size):'')+'</small></div>'+
-      '<a class="btn small" href="'+esc(lcboPageUrl(w.lcbo))+'" target="_blank" rel="noopener noreferrer">'+I.globe+'<span>View at LCBO</span></a></div>':'')+
+      '<a class="btn small" href="'+esc(lcboPageUrl(w.lcbo))+'" target="_blank" rel="noopener noreferrer">'+I.globe+'<span>View at LCBO</span></a></div>'+
+      (+w.lcboYear&&+w.vintage&&+w.lcboYear!==+w.vintage&&helperUrl()&&WEB_SEARCH&&w.cover!=='mine'&&lcboSkuOfImg(w.img)?
+        '<div class="vintpic hl" style="margin-top:-4px"><p class="note" style="margin:0 0 8px">The picture is LCBO\u2019s '+esc(String(w.lcboYear))+' bottle.</p><button class="btn small" data-action="cellar-vintpic-open" data-id="'+w.id+'">'+I.globe+'<span>Find a '+esc(String(w.vintage))+' bottle picture</span></button></div>':''):'')+
     (cellarRows?'<h3 class="wvsec">In your cellar</h3><div class="wvlist">'+cellarRows+'</div>':'')+
     (!facts&&!cellarRows?'<div class="wvlist"><div class="wvrow"><span class="wvlab">Tap Edit to add grapes, region, price and more.</span></div></div>':'')+
     (function(){var ab=ws.about.concat(w.notesSrc==='me'?[]:ws.other);return ab.length?'<div class="wvaboutc"><span class="wvglab">About this wine</span>'+wvClamp('wvabout',ab.join(' '),200)+'</div>':''})()+
@@ -6859,9 +6862,38 @@ function lcboInfoCellar(){
     if(n){saveCellar();if(S.tab==='cellar'&&!S.sheet)refreshCellarList();toast('Added LCBO details to '+plural(n,'wine')+': description, grapes, region, alcohol and price where they were missing.')}
   });
 }
+/* a bottle picture of this exact vintage from other websites: one web search (counts toward the 1,000 a month),
+   then the top pages are read (free) and only pictures from pages that name the same year are offered */
+function vintPicFind(s){
+  if(!s||s.kind!=='wine'||!helperUrl()||!WEB_SEARCH)return;
+  keepWineForm();var d=s.draft||{},yr=+d.vintage;
+  if(!yr||(!d.name&&!d.producer))return;
+  s.vint={state:'busy',year:yr};winePicsRefresh(s);
+  var pl=d.wid&&winery(d.wid),site=pl&&pl.website?hostOfUrl(/^https?:/.test(pl.website)?pl.website:'https://'+pl.website):'';
+  helperGet('/find',{name:d.name||'',producer:d.producer||'',vintage:yr,site:site,ctry:(pl&&countryOf(pl)==='US')?'US':''}).then(function(info){
+    var urls=[];if(info&&info.url)urls.push(info.url);(info&&info.results||[]).forEach(function(r){if(r.url&&urls.indexOf(r.url)<0)urls.push(r.url)});
+    urls=urls.filter(function(u){return !/lcbo\.com/i.test(u)}).slice(0,5);
+    var first=info&&info.found&&info.image?[{url:info.url,image:info.image,title:info.title}]:[];
+    return Promise.all(urls.map(function(u){
+      if(first[0]&&first[0].url===u)return first[0];
+      return helperGet('/meta',{url:u}).then(function(m){return m&&m.image?{url:u,image:m.image,title:m.title}:null}).catch(function(){return null});
+    }));
+  }).then(function(list){
+    if(S.sheet!==s)return;
+    var re=new RegExp('\\b'+yr+'\\b'),pics=[];
+    (list||[]).forEach(function(m){
+      if(!m||!m.image||pics.indexOf(m.image)>=0)return;
+      if(!re.test(String(m.title||'')+' '+String(m.url||'')))return;  /* the page must be about this year */
+      if(!webNameAgrees(d.name||d.producer,m.title,d.producer))return;
+      pics.push(m.image);
+    });
+    s.vint={state:pics.length?'found':'none',year:yr,pics:pics};
+    winePicsRefresh(s);
+  }).catch(function(e){if(S.sheet!==s)return;s.vint={state:'err',year:yr,msg:(e&&e.msg)||''};winePicsRefresh(s)});
+}
 /* the pictures offered in the add-wine sheet: the wine's own page first, then LCBO */
 function winePicChoices(s){
-  var d=s.draft||{},out=(s.webImgs||[]).slice(),lc=[];
+  var d=s.draft||{},vp=(s.vint&&s.vint.pics)||[],out=vp.concat((s.webImgs||[]).filter(function(u){return vp.indexOf(u)<0})),lc=[];
   var ls=lcboSkuOf(d.link);if(ls)lc.push(lcboImg(ls));
   if(d.name||d.producer){
     if(LCBO.list)lc=lc.concat(lcboMatch(d));
@@ -6871,13 +6903,23 @@ function winePicChoices(s){
     }).catch(function(){LCBO.tried=false})}
   }
   lc.forEach(function(u){if(out.indexOf(u)<0)out.push(u)});
-  return {all:out,lcbo:lc};
+  return {all:out,lcbo:lc,vint:vp};
 }
-function winePicsHTML(s,d,pics){
+function winePicsHTML(s,d,pics){return winePicsHTML0(s,d,pics)+vintPicHTML(s,d)}
+function vintPicHTML(s,d){
+  var yr=+d.vintage;if(!yr||(!d.name&&!d.producer)||!helperUrl()||!WEB_SEARCH)return '';
+  var v=s.vint&&s.vint.year===yr?s.vint:null,lcY=+d.lcboYear,mism=lcY&&lcY!==yr;
+  var msg=!v?'':v.state==='busy'?'Looking for a '+yr+' bottle on other websites\u2026':v.state==='found'?'Found '+plural(v.pics.length,'picture')+' of the '+yr+' above, marked \u201c'+yr+'\u201d. Tap one to use it.':
+    v.state==='none'?'No '+yr+' bottle picture found on other websites.':(v.msg||'Couldn\u2019t search right now.');
+  return '<div class="vintpic'+(mism?' hl':'')+'">'+(mism&&!v?'<p class="note" style="margin:0 0 8px">The LCBO picture is their '+lcY+'. Look for your '+yr+' bottle elsewhere?</p>':'')+
+    (msg?'<p class="note" style="margin:0 0 8px">'+esc(msg)+'</p>':'')+
+    (v&&v.state!=='err'?'':'<button class="btn small" data-action="cellar-vintpic">'+I.globe+'<span>Find a '+yr+' bottle picture</span></button><small style="display:block;margin-top:4px;color:var(--muted)">Uses one web search.</small>')+'</div>';
+}
+function winePicsHTML0(s,d,pics){
   return (pics.all.length?
       '<div class="field"><label>Pictures of this wine found online \u2014 tap one to use it</label><div class="wgallery" style="margin-bottom:4px">'+pics.all.map(function(u){
-        var on=d.cover==='web'&&d.img===u,isL=pics.lcbo.indexOf(u)>=0;
-        return '<div class="wthumb web'+(on?' cov':'')+'"><button class="wpick" data-action="cellar-webimg" data-url="'+esc(u)+'" aria-label="Use this picture"><img src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth<160||this.naturalWidth>this.naturalHeight*1.25)this.closest(\'.wthumb\').style.display=\'none\'" onerror="if(!frImgErr(this))this.closest(\'.wthumb\').style.display=\'none\'"></button>'+(on?'<span class="tag">Picture</span>':isL?'<span class="tag">LCBO</span>':'')+'</div>';
+        var on=d.cover==='web'&&d.img===u,isL=pics.lcbo.indexOf(u)>=0,isV=(pics.vint||[]).indexOf(u)>=0;
+        return '<div class="wthumb web'+(on?' cov':'')+'"><button class="wpick" data-action="cellar-webimg" data-url="'+esc(u)+'" aria-label="Use this picture"><img src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth<160||this.naturalWidth>this.naturalHeight*1.25)this.closest(\'.wthumb\').style.display=\'none\'" onerror="if(!frImgErr(this))this.closest(\'.wthumb\').style.display=\'none\'"></button>'+(on?'<span class="tag">Picture</span>':isV?'<span class="tag">'+esc(String(d.vintage))+'</span>':isL?'<span class="tag">LCBO</span>':'')+'</div>';
       }).join('')+'</div><small>Pictures found online'+(pics.lcbo.length?' (LCBO pictures load from lcbo.com)':'')+'. They can be of a different wine, so they\u2019re only used if you tap one'+(d.cover==='web'?'. <button class="link" data-action="cellar-webimg-off">Use my photo instead</button>':'')+'. If a site won\u2019t share its picture, your own label photo is used instead.</small></div>':'')+
     ((d.name||d.producer)?'<p class="note" style="margin:-4px 0 12px"><a href="https://www.lcbo.com/en/catalogsearch/result/?q='+encodeURIComponent([d.producer,d.name].filter(Boolean).join(' '))+'" target="_blank" rel="noopener">Look for it on LCBO.com</a>'+(pics.lcbo.length?'':': paste the wine\u2019s LCBO link into \u201cWeb page\u201d below to use its picture')+'.</p>':'');
 }
@@ -11930,6 +11972,8 @@ document.addEventListener('click',function(ev){
     case 'cellar-save':saveWine();break;
     case 'cellar-delete':deleteWine();break;
     case 'cellar-web-find':webFind(S.sheet);break;
+    case 'cellar-vintpic':vintPicFind(S.sheet);break;
+    case 'cellar-vintpic-open':openWineSheet(id);vintPicFind(S.sheet);break;
     case 'cellar-web-link':webFromLink(S.sheet);break;
     case 'cellar-web-use':keepWineForm();if(S.sheet&&S.sheet.draft){S.sheet.draft.link=t.dataset.url;webFromLink(S.sheet)}break;
     case 'helper-setup':if(S.sheet&&S.sheet.kind==='wine')keepWineForm();S.sheet={kind:'helper',back:(S.sheet&&S.sheet.kind==='wine')?S.sheet:null};renderSheet();break;
