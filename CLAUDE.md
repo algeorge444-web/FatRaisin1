@@ -30,6 +30,7 @@ The owner is not a programmer: explain changes in plain language, and push finis
 - Account sync (`fbPushNow`, Firestore `users/<uid>`): owner-tool data `S.ghours` is saved as one string field `ghoursJson` — as a map it had ~16k nested fields and Firestore refused every save ("too many index entries") from Nov 17 to Nov 30. Keep big per-place maps out of the users doc as maps. Saved routes sync as `savedRoutes`; passport play data as `play`.
 - Code run at start-up (the boot block calling loadVisited/loadPlay…) must not use a `var` constant defined later in the file (it's still undefined then); `loadPlay` names its key itself for this reason.
 - Route planner (`routePlanHTML`): day + start time, per-leg OSRM times, opening-hours check (`dayHours`), 'Fix it for me' (`bestOrderHours`, all orders up to 7 stops), swap, stays, events, along-the-way, .ics, saved routes.
+- Wine pictures from the web: many sites block hotlinking, so wine `<img>`s use `IMGERR`/`frImgErr` (index.html): retry through wsrv.nl (free image relay, noted in the privacy policy), then the wine's own photo (`data-alt`), then hide.
 - Badges, the Secret Sip and the passport are worked out on the phone from the visitor's stamps; nothing extra is stored online.
 
 
