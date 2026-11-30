@@ -5239,7 +5239,7 @@ function isVisited(id){return !!(S.visited&&S.visited[id])}
 function toggleVisited(id){
   S.visited=S.visited||{};
   var w=winery(id);if(!w)return;
-  if(S.visited[id]){if(!confirm('Take '+w.name+' out of your passport?'))return;delete S.visited[id];saveVisited();render();toast('Removed from your passport');return}
+  if(S.visited[id]){if(!confirm('Take '+w.name+' out of your passport?'))return;delete S.visited[id];try{playFix();delete S.play.visits[id];delete S.play.shots[id];if(S.play.lb)delete S.play.lb[id];savePlay();if(lbOn())lbPush()}catch(e){}saveVisited();render();toast('Removed from your passport');return}
   var bBefore=badgesEarned(),mBefore=JSON.stringify((S.play&&S.play.medals)||{});
   S.visited[id]=todayStr();saveVisited();render();stampThunk(w);announceBadges(bBefore);
   try{playVisit(id);medalCheck(mBefore)}catch(e){}
@@ -10088,7 +10088,8 @@ THEME_TRAILS.unshift({id:'theme-fall',name:'Fall for the Pour',kick:'Seasonal',e
 /* ===== Play: stamp photos, trail medals, photo missions, secret trails, limited-edition badges, regional collections,
    friend challenges and perks. Everything here is worked out on the phone; photos are kept on the phone (IndexedDB). ===== */
 var PLAYKEY='cellardoor:play:v1';
-function loadPlay(){try{S.play=JSON.parse(localStorage.getItem(PLAYKEY))||{}}catch(e){S.play={}}playFix()}
+/* runs at start-up, before PLAYKEY below has been set, so it names the key itself */
+function loadPlay(){try{S.play=JSON.parse(localStorage.getItem('cellardoor:play:v1'))||{}}catch(e){S.play={}}playFix()}
 function playFix(){var p=S.play=S.play||{};['visits','shots','medals','ltd','chal'].forEach(function(k){if(!p[k]||typeof p[k]!=='object')p[k]={}})}
 function savePlay(){playFix();try{localStorage.setItem(PLAYKEY,JSON.stringify(S.play))}catch(e){}try{fbPushDebounced()}catch(e){}}
 /* the cloud copy and this phone's copy are combined, never one replacing the other */
