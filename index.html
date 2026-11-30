@@ -8476,12 +8476,27 @@ function catInMine(c){
   var k=c.barcode?bcKey(c.barcode):'',n=normPlaceName([c.producer,c.name,c.vintage].join(' '));
   return (S.cellar||[]).filter(function(w){return (k&&w.barcode&&bcKey(w.barcode)===k)||(!k&&normPlaceName([w.producer,w.name,w.vintage].join(' '))===n)})[0]||null;
 }
+/* the catalogue shows wines only: winery shop items (glasses, food, merch, event tickets), beer, cider and spirits are left out */
+var CAT_NOT=/\b(vodka|whisk(e)?y|bourbon|rum|gin|tequila|mezcal|brandy|cognac|liqueurs?|schnapps|grappa|moonshine|spirits?|beers?|lager|ales?|ipa|stout|porter|seltzers?|coolers?|soda|pop|juice|sauces?|mix(es)?|dressing|glass(es|ware)?|stemless|tumblers?|openers?|corkscrews?|corks?|cork cage|stoppers?|aerators?|decanters?|racks?|sofa|chairs?|vases?|funnels?|filters?|jars?|cartridges?|capsules?|yeast|kits?|shirts?|t-shirt|tee|hats?|mugs?|totes?|bags?|books?|cookbook|candles?|soaps?|sanitizer|gift ?cards?|vermouth|sake|soju|carriers?|labels|tags?|pads?|corkers?|demos?|nights?|concerts?|celebration|trivia|pairings?|flavou?rings?|chips|acids?|balms?|zip|packages?|rules|stargazing|yoga|party|parties|wedding|graduation|cakes?|kindness|buckets?|gaskets?|pipettes?|chromatography|pickles?|orders?|takeout|distributors|paper|refills?|lids?|tanks?|housing|hoses?|pumps?|hydrometers?|thermometers?|cleaners?|wash|growlers?|bottles|pavilion|canopy|decor|beanie|granola|sausage|butter|collection|tapenade|pourers?|tickets?|entry|admission|events?|tastings?|class(es)?|membership|club|olives?|oils?|vinegars?|jams?|jell(y|ies)|chocolates?|cand(y|ies)|fudge|cheeses?|crackers?|popcorn|nuts|honey|syrup|coffee|tea|puzzles?|magnets?|ornaments?|blankets?|sweaters?|hoodies?|socks|aprons?|towels?|shipping|deposit|non-?alcoholic|dealcoholi[sz]ed|alcohol-free|0\.0%|gift (box|basket|set)|basket|subscription|donation|reservation|deposit|sticker|poster|print|card)\b/i;
+var CAT_WINE=/\b(wines?|vino|vin|ch[aâ]teau|domaine|cuv[eé]e|spumante|rouge|blanc|ros[eé]|red|white|sparkling|brut|bubbly|prosecco|champagne|cava|cr[eé]mant|port|sherry|madeira|ice ?wine|icewine|late harvest|sangria|mead|claret|meritage|cabernet|merlot|pinot|chardonnay|riesling|sauvignon|syrah|shiraz|zinfandel|malbec|tempranillo|sangiovese|nebbiolo|grenache|gamay|viognier|gew[uü]rztraminer|moscato|muscat|chenin|vidal|cayuga|fortified|marquette|frontenac|baco|chambourcin|catawba|concord|niagara|traminette|seyval|norton|petit verdot|carmen[eè]re|barbera|primitivo|albari[nñ]o|vermentino|torrontes|semillon|pinotage|lemberger|blaufr[aä]nkisch|cab franc|petite sirah|tannat|mourv[eè]dre|aglianico|montepulciano|lambrusco|dolcetto|gr[uü]ner)\b/i;
+var CAT_WINEDESC=/\b(palate|aromas?|tannins?|bouquet|notes of|sweetness level|semi-?sweet|off-?dry|varietal|% ?(abv|alc)|alc\.? ?\d)\b/i;
+function catIsWine(c){
+  var nm=(c.name||'')+' ',desc=String(c.desc||'').slice(0,400),wineName=CAT_WINE.test(nm)||!!c.grapes;
+  if(/^(beer|cider|spirit|other)$/i.test(c.type||''))return false;
+  /* barrel-aged wines ("Bourbon Barrel Red") are wines; "Bourbon" on its own is not */
+  var nmClean=nm.replace(/\b(bourbon|whisk(e)?y|rum|brandy|gin|tequila)[ -](barrel|cask)\w*/ig,'').replace(/\b(barrel|cask)[ -](aged|finished)\b/ig,'');
+  if(CAT_NOT.test(nmClean)&&!(wineName&&!/\b(glass(es)?|glass pack|opener|stopper|aerator|decanter|rack|bags?|gift basket|gift card|labels|carriers?|kits?|pads?|corkers?|chips|acids?|flavou?rings?|demos?|yoga|class|concerts?|trivia|tickets?|events?|tastings?|class|club|vinegar|jams?|jell|chocolates?|sauces?|mix|cheeses?|non-?alcoholic|dealcoholi[sz]ed|alcohol-free|book|candles?|soaps?|shirts?|hats?|mugs?)\b/i.test(nmClean)))return false;
+  if(c.type)return true;
+  /* no wine type saved: needs a grape or wine style in the name, a vintage, grapes, or a description that talks like a wine */
+  var specific=CAT_WINE.test(nm.replace(/\b(wines?|winery|vino|vin)\b/ig,''))||/\bwine\s*$/i.test(nm.trim());
+  return specific||!!c.vintage||!!c.grapes||CAT_WINEDESC.test(desc);
+}
 function catListInner(){
   if(CAT.err)return '<p class="note" style="color:var(--danger)">'+esc(CAT.err)+'</p>';
   if(!CAT.list)return skelCards(4);
   var q=String(S.catSearch||'').trim(),searching=catSearchWords(q).length>0;
   if(searching&&(CAT.sbusy||CAT.sq!==q||!CAT.sres))return skelCards(3);
-  var list=searching?CAT.sres:CAT.list;
+  var list=(searching?CAT.sres:CAT.list).filter(catIsWine);
   if(!list.length)return '<p class="note">'+(searching?'No wines match \u201c'+esc(q)+'\u201d.':'The catalogue is empty so far. Wines appear here as people add them to their cellars.')+'</p>';
   var foot=searching?(list.length>=200?'<p class="note">Showing the first 200 matches. Add more words to narrow it down.</p>':'<p class="note">'+plural(list.length,'match')+'</p>'):
     (CAT.more?'<div class="catmore" id="catMoreSentinel"><button class="btn" data-action="cat-more">'+(CAT.loading?'Loading\u2026':'Show more wines')+'</button></div>':'<p class="note">That\u2019s every wine in the catalogue ('+list.length+').</p>');
