@@ -6705,9 +6705,9 @@ function wineSheetHTML(s){
   var typeOpts=WTYPES.map(function(t){return '<option value="'+t[0]+'"'+((d.type||'red')===t[0]?' selected':'')+'>'+esc(t[1])+'</option>'}).join('');
   var rateOpts=['No rating','\u2605','\u2605\u2605','\u2605\u2605\u2605','\u2605\u2605\u2605\u2605','\u2605\u2605\u2605\u2605\u2605'].map(function(l,i){return '<option value="'+i+'"'+((+d.rating||0)===i?' selected':'')+'>'+l+'</option>'}).join('');
   var nl=s.labelResps.length;
-  var note=s.lookup==='label-busy'?'Reading '+(s.pending>1?plural(s.pending,'photo'):'the label')+'\u2026':s.lookup==='label-hit'?'Read '+plural(nl,'photo')+'. Filled in: '+(s.filled||[]).join(', ')+'. Check it over'+(nl<2?', and add the back label too if anything is missing.':'.'):
+  var note=s.lookup==='label-busy'?'Reading '+(s.pending>1?plural(s.pending,'photo'):'the label')+'\u2026'+(nl+s.pending<2?' You can snap the back label now; no need to wait.':''):s.lookup==='label-hit'?'Read '+plural(nl,'photo')+'. Filled in: '+(s.filled||[]).join(', ')+'. Check it over'+(nl<2?', and add the back label too if anything is missing.':'.'):
     s.lookup==='label-same'?'Read '+plural(nl,'photo')+'. Nothing new to add from that one.':
-    s.lookup==='label-none'?'Couldn\u2019t pick out the details from that photo. Try a closer, straight-on photo of the front label.':s.lookup==='label-err'?(s.labelErr||''):
+    s.lookup==='label-none'?(nl+(s.photos||[]).length<2?'Couldn\u2019t pick out the details from that photo. Snap the back label too, or try a closer, straight-on photo of the front.':'Couldn\u2019t pick out the details from those photos. Try closer, straight-on photos in good light, or type the name in.'):s.lookup==='label-err'?(s.labelErr||''):
     s.lookup==='busy'?'Looking up this barcode\u2026':s.lookup==='cat'?'Found in the FatRaisin catalogue: someone has added this wine before. Check the details, then add it.':s.lookup==='hit'?'Found it in Open Food Facts. Check the details and add the vintage.':s.lookup==='miss'?'This wine isn\u2019t in our lists yet. Snap the front and back labels below and the app fills in the rest. Next time anyone scans this barcode, it\u2019ll be recognised.':(s.note||'');
   return '<div class="sheet-head"><h2 id="sheetTitle">'+(isNew?'Add a wine':'Edit wine')+'</h2><button class="btn icon" data-action="close" aria-label="Close">'+I.x+'</button></div>'+
     (note?'<p class="note" style="margin-top:0">'+esc(note)+'</p>':'')+
@@ -7674,17 +7674,17 @@ function webBlockHTML(s){
   if(!helperUrl())return !isOwner()?'':'<p class="note" style="margin:0 0 12px"><button class="link" data-action="helper-setup">Set up web lookup</button> to fill in the price, official picture and description from the wine\u2019s own web page.</p>';
   var msg='';
   if(!WEB_SEARCH){
-    if(!ws.state&&s.labelResps&&s.labelResps.length===1&&!s.pending)return '<p class="note" style="margin:0 0 12px">Add the back label next: it usually has the description.</p>';
+    if(!ws.state&&s.labelResps&&s.labelResps.length+(s.pending||0)===1)return '<p class="note" style="margin:0 0 12px">Add the back label next: it usually has the description.</p>';
     if(ws.state==='err'&&ws.msg)msg='<p class="note" style="margin:0;color:var(--danger)">'+esc(ws.msg)+'</p>';
     else if(ws.state==='busy')msg='<p class="note" style="margin:0">Reading the web page\u2026</p>';
     else if(ws.state==='found')msg='<p class="note" style="margin:0">Read '+esc(ws.site||'the web page')+(ws.filled&&ws.filled.length?'. Filled in: '+esc(ws.filled.join(', '))+'.':'. Nothing new to add.')+'</p>';
     if(!safeUrl(d.link))return msg?'<div class="weblook">'+msg+'</div>':'';
     return '<div class="weblook">'+msg+'<div class="sheet-actions" style="justify-content:flex-start;flex-wrap:wrap;margin-top:'+(msg?'8px':'0')+'"><button class="btn small" data-action="cellar-web-link"'+(ws.state==='busy'?' disabled':'')+'>Read the web page link</button></div></div>';
   }
-  if(!ws.state&&s.labelResps&&s.labelResps.length===1&&!s.pending)
+  if(!ws.state&&s.labelResps&&s.labelResps.length+(s.pending||0)===1)
     return '<div class="weblook"><p class="note" style="margin:0">Now snap the back label. The app reads both sides, then looks up the wine by itself (in a few seconds even if you skip the back).</p>'+
       '<div class="sheet-actions" style="justify-content:flex-start;flex-wrap:wrap;margin-top:8px"><button class="btn small primary" data-action="cellar-label-again">'+CAM_ICON+'<span>Add the back label</span></button>'+
-      '<button class="btn small" data-action="cellar-web-find">'+I.globe+'<span>Look it up now</span></button></div></div>';
+      (s.pending?'':'<button class="btn small" data-action="cellar-web-find">'+I.globe+'<span>Look it up now</span></button>')+'</div></div>';
   if(ws.state==='busy')msg='<p class="note" style="margin:0">Looking up this wine\u2026</p>';
   else if(ws.state==='found')msg='<p class="note" style="margin:0">Found on '+esc(ws.site||'the web')+(ws.filled&&ws.filled.length?'. Filled in: '+esc(ws.filled.join(', '))+'.':'. Nothing new to add.')+'</p>';
   else if(ws.state==='none')msg='<p class="note" style="margin:0">Couldn\u2019t find this wine\u2019s own page.'+(ws.results&&ws.results.length?' Is it one of these?':'')+'</p>'+
@@ -10984,13 +10984,24 @@ function pageLock(on){
   if(on&&!pageLock.on){pageLock.on=true;pageLock.y=window.scrollY||0;b.style.position='fixed';b.style.top=(-pageLock.y)+'px';b.style.left='0';b.style.right='0';b.style.width='100%'}
   else if(!on&&pageLock.on){pageLock.on=false;b.style.position='';b.style.top='';b.style.left='';b.style.right='';b.style.width='';window.scrollTo(0,pageLock.y||0)}
 }
+/* a photo picker that's open must survive the sheet redrawing (e.g. the front label is still being read
+   when you pick the back label), otherwise the chosen photo goes nowhere */
+var FPICK={el:null,at:0};
+document.addEventListener('click',function(ev){var t=ev.target;if(t&&t.tagName==='INPUT'&&t.type==='file'){FPICK.el=t;FPICK.at=Date.now()}},true);
+function keepPicker(sh){
+  var el=FPICK.el;if(!el||!sh||!sh.contains(el))return;
+  if(Date.now()-FPICK.at>15*60e3){FPICK.el=null;return}
+  var hold=document.getElementById('fileHold');
+  if(!hold){hold=document.createElement('div');hold.id='fileHold';hold.hidden=true;document.body.appendChild(hold)}
+  hold.appendChild(el);
+}
 function renderSheet(){
   var ov=$('#overlay'),sh=$('#sheet'),s=S.sheet;
   if(!s||s.kind!=='scan'){try{stopScan()}catch(e){}}
   if(!s)renderSheet.lastKey=null;
   if(s&&!NAV.sheet){NAV.sheet=true;navOverlayOpened()}
   else if(!s&&NAV.sheet){NAV.sheet=false;navOverlayClosed()}
-  if(!s){ov.classList.remove('on');sh.innerHTML='';pageLock(false);return}
+  if(!s){keepPicker(sh);ov.classList.remove('on');sh.innerHTML='';pageLock(false);return}
   pageLock(true);
   var h='';
   if(s.kind==='winery'){
@@ -11263,7 +11274,7 @@ function renderSheet(){
       '<p class="note">Also online at <a href="'+OFFICIAL_URL+'terms.html" target="_blank" rel="noopener">'+OFFICIAL_URL.replace(/^https:\/\//,'')+'terms.html</a></p></div>'+
       '<div class="sheet-actions"><button class="btn primary" data-action="close">Close</button></div>';
   }else{
-    if(!isOwner()){h=ownerLockHTML();sh.innerHTML=h;ov.classList.add('on');return}
+    if(!isOwner()){h=ownerLockHTML();keepPicker(sh);sh.innerHTML=h;ov.classList.add('on');return}
     h='<div class="sheet-head"><h2 id="sheetTitle">Owner tools</h2><button class="btn icon" data-action="close" aria-label="Close">'+I.x+'</button></div>'+ownerNoticeHTML()+
       (DVNEW>SEED_VERSION?'<div class="weblook" style="margin-bottom:14px"><p class="note" style="margin:0 0 8px"><b>Newer place data is ready</b> (version '+DVNEW+'; this screen shows version '+SEED_VERSION+'). Update so every number below is current.</p><div class="sheet-actions" style="justify-content:flex-start;margin:0"><button class="btn primary" data-action="dv-reload">Update now</button></div></div>':'')+
       ownerGlanceHTML()+
@@ -11280,7 +11291,7 @@ function renderSheet(){
       '<h3 style="margin:18px 0 6px">Backup</h3>'+
       sharedFbBlockHTML();
   }
-  sh.innerHTML=h;sh.setAttribute('data-kind',s.kind);ov.classList.add('on');
+  keepPicker(sh);sh.innerHTML=h;sh.setAttribute('data-kind',s.kind);ov.classList.add('on');
   /* a different screen in the sheet starts at the top */
   var sk=s.kind+'|'+(s.id||'');if(renderSheet.lastKey!==sk){renderSheet.lastKey=sk;sh.scrollTop=0}
   if(s.kind==='scan')startScan();
@@ -11949,6 +11960,7 @@ document.addEventListener('click',function(ev){
 });
 document.addEventListener('change',function(ev){
   var t=ev.target;
+  if(t&&t.parentNode&&t.parentNode.id==='fileHold'){if(FPICK.el===t)FPICK.el=null;setTimeout(function(){if(t.parentNode)t.parentNode.removeChild(t)},0)}
   if(t.id==='reviewTab'){S.reviewTab=t.value;S.reviewLimit=40;renderSheet()}
   else if(t.id==='fWinery'){S.fWinery=t.value;render()}
   else if(t.id==='evProv'){setEvProvince(t.value);S.fWinery='all';render()}
