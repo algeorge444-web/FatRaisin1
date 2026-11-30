@@ -8702,11 +8702,12 @@ function catWatchMore(){
   catWatchMore.obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)catMore()})},{root:$('#sheet'),rootMargin:'400px'});
   catWatchMore.obs.observe(el);
 }
+function catBadCountTxt(){var c=window.FR_CAT;if(!c||!c.x)return '';var g=catGone(),n=c.x.filter(function(id){return !g[id]}).length;return n?' ('+n.toLocaleString()+')':''}
 function catalogSheetHTML(){
   if((!CAT.list&&!CAT.err)||!S.catKeep)catLoad(false);S.catKeep=true;
   return '<div class="sheet-head"><h2 id="sheetTitle">Wine catalogue</h2><button class="btn icon" data-action="close" aria-label="Close">'+I.x+'</button></div>'+
     '<p class="note" style="margin-top:0">Every wine added to a FatRaisin cellar, shared by everyone who uses the app. Tap Add to put one in your cellar. Only the wine\u2019s details and description are shared, never anyone\u2019s bottles, prices, ratings or photos.</p>'+
-    (isOwner()?'<div class="sheet-actions" style="justify-content:flex-start;margin:0 0 10px;flex-wrap:wrap"><button class="btn small" data-action="cimp-open">Add many wines from a spreadsheet</button><button class="btn small" data-action="cat-clean">Remove everything that isn\u2019t a wine</button></div>':'')+
+    (isOwner()?'<div class="sheet-actions" style="justify-content:flex-start;margin:0 0 10px;flex-wrap:wrap"><button class="btn small" data-action="cimp-open">Add many wines from a spreadsheet</button><button class="btn small primary" data-action="cat-clean">Remove everything that isn\u2019t a wine'+catBadCountTxt()+'</button></div>':'')+
     '<div class="ctools"><input id="catSearch" type="search" placeholder="Search by name, winery, grape or barcode" value="'+esc(S.catSearch||'')+'" aria-label="Search the catalogue"></div>'+
     (!S.fbUser?'<p class="note">Sign in to share the wines in your cellar to the catalogue.</p>':
       (CAT.lastErr?'<div class="weblook"><p class="note" style="margin:0;color:var(--danger)">Your wines couldn\u2019t be shared: '+esc(CAT.lastErr)+'</p><div class="sheet-actions" style="justify-content:flex-start;margin-top:8px"><button class="btn small" data-action="cat-share">Try again</button></div></div>':''))+
@@ -11062,6 +11063,7 @@ function renderSheet(){
       (DVNEW>SEED_VERSION?'<div class="weblook" style="margin-bottom:14px"><p class="note" style="margin:0 0 8px"><b>Newer place data is ready</b> (version '+DVNEW+'; this screen shows version '+SEED_VERSION+'). Update so every number below is current.</p><div class="sheet-actions" style="justify-content:flex-start;margin:0"><button class="btn primary" data-action="dv-reload">Update now</button></div></div>':'')+
       ownerGlanceHTML()+
       '<div class="sheet-actions" style="justify-content:flex-start;flex-wrap:wrap;margin-bottom:6px"><button class="btn primary" data-action="cimp-open">Add wines to the catalogue</button>'+
+      '<button class="btn" data-action="cat-clean">Remove non-wines from the catalogue'+catBadCountTxt()+'</button>'+
       '<button class="btn" data-action="sug-open">Suggested places'+(SUG.list&&SUG.list.length?' ('+SUG.list.length+')':'')+'</button>'+
       '<button class="btn" data-action="helper-setup">Web lookup: '+(helperUrl()?'on':'set up')+'</button></div>'+
       reportsBlockHTML()+ownerEventsHTML()+ownerPinsHTML()+
