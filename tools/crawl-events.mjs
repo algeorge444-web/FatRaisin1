@@ -49,6 +49,16 @@ const worker = async () => {
   }
 };
 await Promise.all(Array.from({ length: THREADS }, worker));
+/* events the real-browser pass (tools/events-browser.mjs, Sundays) found on sites the plain search couldn't read */
+try {
+  const eb = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/events-browser.json'), 'utf8'));
+  const fresh = (Date.now() - Date.parse(eb.at)) < 10 * 864e5; let n = 0;
+  if (fresh) for (const [pid, list] of Object.entries(eb.places || {})) {
+    const p = places.find(q => q.id === pid); if (!p || found[pid]) continue;
+    for (const x of list) { const e = eventDoc(p, p.id, x, 'site'); if (e) { (found[pid] = found[pid] || []).push(e); n++; } }
+  }
+  console.log('Real-browser pass: ' + n + ' events added' + (fresh ? '' : ' (results too old, skipped)'));
+} catch (e) { console.log('Real-browser pass: no results yet'); }
 /* association calendars: each event is linked to the place it names, when that place is in the app */
 for (const c of CALS) {
   try {

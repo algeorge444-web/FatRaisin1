@@ -1,0 +1,57 @@
+name: Weekly event search (real browser)
+# Sundays (or by hand): opens, in a real browser, the websites where the plain weekly search found no events, and
+# saves the events they show to tools/events-browser.json. Monday's event search adds them to the app. Free: GitHub only.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 8 * * 0'
+permissions:
+  contents: write
+concurrency:
+  group: events-browser
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          npm install --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - run: SHARD=${{ matrix.shard }} SHARDS=20 node tools/events-browser.mjs || (mkdir -p parts; echo "{}" > parts/e-${{ matrix.shard }}.json)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ev-part-${{ matrix.shard }}
+          path: parts/
+  save:
+    needs: check
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: parts }
+      - run: |
+          node -e "
+            const fs=require('fs'),path=require('path');const out={};
+            const walk=d=>fs.readdirSync(d).forEach(f=>{const p=path.join(d,f);fs.statSync(p).isDirectory()?walk(p):Object.assign(out,JSON.parse(fs.readFileSync(p,'utf8')))});
+            walk('parts');fs.writeFileSync('tools/events-browser.json',JSON.stringify({at:new Date().toISOString().slice(0,10),places:out}));
+            console.log(Object.keys(out).length,'places with events');"
+          git config user.name "FatRaisin event search"; git config user.email "actions@users.noreply.github.com"
+          cp tools/events-browser.json "$RUNNER_TEMP/e.json"
+          for try in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp "$RUNNER_TEMP/e.json" tools/events-browser.json
+            git add tools/events-browser.json; git diff --cached --quiet && exit 0
+            git commit -q -m "Events found in a real browser"
+            git push -q origin HEAD:main && exit 0
+            sleep 20
+          done
+          exit 1
