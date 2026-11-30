@@ -6457,10 +6457,10 @@ function wineSheetHTML(s){
   var note=s.lookup==='label-busy'?'Reading '+(s.pending>1?plural(s.pending,'photo'):'the label')+'\u2026':s.lookup==='label-hit'?'Read '+plural(nl,'photo')+'. Filled in: '+(s.filled||[]).join(', ')+'. Check it over'+(nl<2?', and add the back label too if anything is missing.':'.'):
     s.lookup==='label-same'?'Read '+plural(nl,'photo')+'. Nothing new to add from that one.':
     s.lookup==='label-none'?'Couldn\u2019t pick out the details from that photo. Try a closer, straight-on photo of the front label.':s.lookup==='label-err'?(s.labelErr||''):
-    s.lookup==='busy'?'Looking up this barcode\u2026':s.lookup==='cat'?'Found in the FatRaisin catalogue: someone has added this wine before. Check the details, then add it.':s.lookup==='hit'?'Found it in Open Food Facts. Check the details and add the vintage.':s.lookup==='miss'?'This barcode isn\u2019t in the free product database. Type the details once and it\u2019ll be recognised next time.':(s.note||'');
+    s.lookup==='busy'?'Looking up this barcode\u2026':s.lookup==='cat'?'Found in the FatRaisin catalogue: someone has added this wine before. Check the details, then add it.':s.lookup==='hit'?'Found it in Open Food Facts. Check the details and add the vintage.':s.lookup==='miss'?'This wine isn\u2019t in our lists yet. Snap the front and back labels below and the app fills in the rest. Next time anyone scans this barcode, it\u2019ll be recognised.':(s.note||'');
   return '<div class="sheet-head"><h2 id="sheetTitle">'+(isNew?'Add a wine':'Edit wine')+'</h2><button class="btn icon" data-action="close" aria-label="Close">'+I.x+'</button></div>'+
     (note?'<p class="note" style="margin-top:0">'+esc(note)+'</p>':'')+
-    '<button class="btn primary" data-action="cellar-label-again" style="width:100%;justify-content:center;margin-bottom:10px">'+CAM_ICON+'<span>'+(s.photos.length?'Add another label photo':'Fill in from label photos')+'</span></button>'+
+    '<button class="btn primary" data-action="cellar-label-again" style="width:100%;justify-content:center;margin-bottom:10px">'+CAM_ICON+'<span>'+(s.photos.length?'Add another label photo':s.lookup==='miss'?'Snap the front & back labels':'Fill in from label photos')+'</span></button>'+
     '<input type="file" id="labelIn" accept="image/*" multiple hidden>'+
     (s.photos.length&&!s.bottleShot&&s.labelResps&&s.labelResps.length?'<p class="note" style="margin:-4px 0 8px">Tip: add one photo of the whole bottle and it becomes the picture, with the background softly blurred.</p>':'')+
     '<div class="wgallery">'+s.photos.map(function(ph,i){
@@ -7168,8 +7168,10 @@ function applyLabelResults(s){
 
   s.filled=filled;s.lookup=filled.length?'label-hit':(s.labelErr?'label-err':'label-same');
   renderSheet();
-  /* wait for the back label: the search works best with details from both sides */
+  /* the search works best with details from both sides: wait a little for the back label, then look it up anyway */
+  clearTimeout(s.lookTimer);
   if(s.labelResps.length>=2)autoWebLookup(s);
+  else if(s.labelResps.length===1)s.lookTimer=setTimeout(function(){if(S.sheet===s&&!s.pending&&s.labelResps.length===1)autoWebLookup(s)},20000);
 }
 function readLabelPhotos(files){
   files=[].slice.call(files||[]).slice(0,4);
@@ -7330,12 +7332,68 @@ function webFind(s){
     applyWebInfo(s,info,false);
   }).catch(function(e){if(S.sheet!==s)return;var m=(e&&e.msg)||'';s.webStatus={state:'err',msg:m==='nohelper'?'':/(Serper|Brave Search|Tavily) answered (400|401|402|429|432|433)/.test(m)?(isOwner()?'Web search is paused: the search service ('+m.split(' ')[0]+') has run out of searches. Top it up, then try again. Everything else here still works.':'Web search isn\u2019t available right now. The label photos and \u201cFind this wine\u201d still work.'):(m||'The web lookup didn\u2019t work.')};renderSheet()});
 }
+/* Before a web search (1,000 a month), look for the wine in the shared catalogue copy on the phone: free and instant.
+   A match needs the same producer and a name that agrees; a different vintage still gives the description, grapes and region. */
+function catFindForDraft(d){
+  var snap=window.FR_CAT;if(!snap||!snap.w||!d.name)return null;   /* the producer alone could be any of its wines */
+  var np=normPlaceName(d.producer||''),nn=normPlaceName(d.name||''),best=null,bs=0;
+  var stop={wine:1,wines:1,winery:1,estate:1,vineyards:1,vineyard:1,cellars:1,the:1,and:1,de:1};
+  var pw=np.split(' ').filter(function(x){return x.length>=3&&!stop[x]});
+  snap.w.forEach(function(c){
+    var cp=normPlaceName(c.producer||''),cn=normPlaceName(c.name||'');
+    /* every word of the producer has to be there, and the catalogue's own producer has to share one of them */
+    if(pw.length){if(pw.some(function(x){return (' '+cp+' '+cn+' ').indexOf(' '+x+' ')<0}))return;if(cp&&!pw.some(function(x){return (' '+cp+' ').indexOf(' '+x+' ')>-1}))return}
+    if(!webNameAgrees(d.name,c.name+' '+(c.producer||''),d.producer))return;
+    /* a label whose name is just the producer's needs the catalogue name to be just that too */
+    if((nn===np||!pw.length)&&cn!==nn&&cn.replace(np,'').trim())return;
+    var sc=1+(c.desc?2:0)+(c.img?1:0)+(c.link?1:0)+(d.vintage&&String(c.vintage)===String(d.vintage)?3:0)+(cn===nn?2:0);
+    if(sc>bs){bs=sc;best=c}
+  });
+  return best;
+}
+function catFillDraft(s,c){
+  keepWineForm();
+  var d=s.draft||(s.draft={});s.auto=s.auto||{};s.src=s.src||{};var filled=[];
+  function put(f,val,label){
+    if(val===undefined||val===null||val==='')return;
+    var cur=d[f];
+    if(cur===undefined||cur===null||cur===''){d[f]=val;s.auto[f]=val;s.src[f]='cat';filled.push(label)}
+  }
+  var sameVintage=!d.vintage||!c.vintage||String(c.vintage)===String(d.vintage);
+  put('grapes',c.grapes,'grapes');put('region',c.region,'region');put('notes',c.desc,'description');
+  if(sameVintage){put('abv',c.abv,'alcohol');put('link',c.link,'web page')}
+  /* a professional picture from the wine's own website is used instead of the label photos */
+  if(c.img&&sameVintage&&!d.img){d.img=c.img;d.cover='web';s.auto.img=c.img;s.officialImg=c.img;filled.push('picture')}
+  s.webStatus={state:'found',site:'the FatRaisin catalogue',filled:filled};
+  renderSheet();
+  return c.desc&&sameVintage;
+}
 function autoWebLookup(s){
-  if(!s||s.kind!=='wine'||!helperUrl()||!WEB_SEARCH)return;
-  var d=s.draft||{};if(!d.name&&!d.producer)return;
+  if(!s||s.kind!=='wine')return;
+  var d0=s.draft||{};if(!d0.name&&!d0.producer)return;
+  if(s.webStatus&&s.webStatus.state==='found')return;
+  if(s.catTried!==[d0.name,d0.producer,d0.vintage].join('|')){
+    s.catTried=[d0.name,d0.producer,d0.vintage].join('|');
+    s.webPrev=s.webStatus;s.webStatus={state:'busy'};renderSheet();
+    catSnapshot().then(function(){
+      if(S.sheet!==s)return;
+      var c=catFindForDraft(s.draft||{});
+      if(c&&catFillDraft(s,c))return;   /* the catalogue had it all: no web search needed */
+      s.webStatus={state:'busy'};
+      /* the catalogue knew the wine's own page: reading a page is free, searching isn't */
+      if(c&&c.link&&helperUrl()){helperGet('/meta',{url:c.link}).then(function(info){if(S.sheet===s)applyWebInfo(s,info,false)}).catch(function(){webAfterCat(s)});return}
+      webAfterCat(s);
+    },function(){if(S.sheet===s){s.webStatus=null;webAfterCat(s)}});
+    return;
+  }
+  webAfterCat(s);
+}
+function webAfterCat(s){
+  if(!s||S.sheet!==s||!helperUrl()||!WEB_SEARCH){if(s&&s.webStatus&&s.webStatus.state==='busy'){s.webStatus=null;renderSheet()}return}
+  var d=s.draft||{};if(!d.name&&!d.producer){s.webStatus=null;renderSheet();return}
   /* already found the wine's page: more photos don't need another search (tap “Search the web” to redo it) */
   if(s.webStatus&&s.webStatus.state==='found')return;
-  if(s.webKey===[d.name,d.producer,d.vintage].join('|'))return;
+  if(s.webKey===[d.name,d.producer,d.vintage].join('|')){if(s.webStatus&&s.webStatus.state==='busy'){s.webStatus=s.webPrev||null;renderSheet()}return}
   webFind(s);
 }
 function webFromLink(s){
@@ -7359,10 +7417,10 @@ function webBlockHTML(s){
     return '<div class="weblook">'+msg+'<div class="sheet-actions" style="justify-content:flex-start;flex-wrap:wrap;margin-top:'+(msg?'8px':'0')+'"><button class="btn small" data-action="cellar-web-link"'+(ws.state==='busy'?' disabled':'')+'>Read the web page link</button></div></div>';
   }
   if(!ws.state&&s.labelResps&&s.labelResps.length===1&&!s.pending)
-    return '<div class="weblook"><p class="note" style="margin:0">Add the back label next. The app reads it first, then searches the web with the details from both sides.</p>'+
+    return '<div class="weblook"><p class="note" style="margin:0">Now snap the back label. The app reads both sides, then looks up the wine by itself (in a few seconds even if you skip the back).</p>'+
       '<div class="sheet-actions" style="justify-content:flex-start;flex-wrap:wrap;margin-top:8px"><button class="btn small primary" data-action="cellar-label-again">'+CAM_ICON+'<span>Add the back label</span></button>'+
-      '<button class="btn small" data-action="cellar-web-find">'+I.globe+'<span>Search the web now</span></button></div></div>';
-  if(ws.state==='busy')msg='<p class="note" style="margin:0">Searching the web for this wine\u2026</p>';
+      '<button class="btn small" data-action="cellar-web-find">'+I.globe+'<span>Look it up now</span></button></div></div>';
+  if(ws.state==='busy')msg='<p class="note" style="margin:0">Looking up this wine\u2026</p>';
   else if(ws.state==='found')msg='<p class="note" style="margin:0">Found on '+esc(ws.site||'the web')+(ws.filled&&ws.filled.length?'. Filled in: '+esc(ws.filled.join(', '))+'.':'. Nothing new to add.')+'</p>';
   else if(ws.state==='none')msg='<p class="note" style="margin:0">Couldn\u2019t find this wine\u2019s own page.'+(ws.results&&ws.results.length?' Is it one of these?':'')+'</p>'+
     (ws.results||[]).map(function(r){return '<button class="btn small" style="margin-top:6px;max-width:100%;text-align:left" data-action="cellar-web-use" data-url="'+esc(r.url)+'"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(r.title||r.url)+'</span></button>'}).join('');
@@ -8223,16 +8281,14 @@ function sharedPlacesLoad(){
 }
 /* ----- barcode lookup (Open Food Facts: free, no key) ----- */
 function offFetch(c){
-  return fetch('https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(c)+'.json?fields=product_name,product_name_en,product_name_fr,generic_name,brands,image_front_small_url,image_front_url,categories_tags')
-    .then(function(r){return r.ok?r.json():null}).then(function(j){return j&&j.status===1&&j.product?j.product:null}).catch(function(){return null});
+  /* the free product database can be slow: give up after 8 seconds instead of leaving the form stuck */
+  return Promise.race([fetch('https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(c)+'.json?fields=product_name,product_name_en,product_name_fr,generic_name,brands,image_front_small_url,image_front_url,categories_tags')
+    .then(function(r){return r.ok?r.json():null}).then(function(j){return j&&j.status===1&&j.product?j.product:null}),new Promise(function(r){setTimeout(function(){r(null)},7000)})]).catch(function(){return null});
 }
 function offLookup(code){
-  return offFetch(code).then(function(p){
-    if(p)return p;
-    if(/^\d{12}$/.test(code))return offFetch('0'+code);
-    if(/^0\d{12}$/.test(code))return offFetch(code.slice(1));
-    return null;
-  }).then(function(p){
+  /* the number and its with/without-leading-zero twin are asked at the same time, so a miss doesn't take twice as long */
+  var alt=/^\d{12}$/.test(code)?'0'+code:/^0\d{12}$/.test(code)?code.slice(1):'';
+  return Promise.all([offFetch(code),alt?offFetch(alt):null]).then(function(a){return a[0]||a[1]||null}).then(function(p){
     if(!p)return null;
     var cats=(p.categories_tags||[]).join(' ');
     var type=/red-wine|vins-rouges/.test(cats)?'red':/white-wine|vins-blancs/.test(cats)?'white':/rose-wine|vins-roses/.test(cats)?'rose':
@@ -8410,6 +8466,14 @@ function bcWineGet(code){
 }
 function catGet(code){
   var id=catId({barcode:code});if(!id)return Promise.resolve(null);
+  /* the catalogue copy on the phone first (no database read), then the database for wines added since */
+  var k=bcKey(code);
+  return Promise.race([catSnapshot(),new Promise(function(r){setTimeout(function(){r(null)},4000)})]).catch(function(){return null}).then(function(snap){
+    var hit=snap&&snap.w&&snap.w.filter(function(c){return c.barcode&&bcKey(c.barcode)===k})[0];
+    return hit||catGetDb(id);
+  });
+}
+function catGetDb(id){
   return Promise.race([
     catDb().then(function(db){return db.collection('catalog').doc(id).get()}).then(function(d){return d.exists?d.data():null}),
     new Promise(function(res){setTimeout(function(){res(null)},5000)})
@@ -8778,7 +8842,10 @@ function handleBarcode(code){
       s.auto=s.auto||{};s.src=s.src||{};s.auto.type=dr.type;
       if(d.notes){s.auto.notes=d.notes;s.src.notes='web'}
       if(d.img){s.webImgs=[d.img];s.officialImg=d.img}
-      s.lookup='cat';s.fromCat=true;renderSheet();return;
+      s.lookup='cat';s.fromCat=true;renderSheet();
+      /* known name but no description yet: look the rest up the same way as after label photos */
+      if(!dr.notes)autoWebLookup(s);
+      return;
     }
     offLookupFlow(code);
   });
@@ -8787,15 +8854,18 @@ function offLookupFlow(code){
   offLookup(code).then(function(p){
     var s=S.sheet;if(!s||s.kind!=='wine'||!s.draft||s.draft.barcode!==code||s.id)return;
     keepWineForm();
-    if(p){
+    /* the cellar is for wine: a beer, cider or spirit from the product database doesn't fill the form */
+    if(p&&/^(beer|cider|spirit)$/.test(p.type||''))p=null;
+    if(p&&(p.name||p.producer)){
       if(!s.draft.name&&p.name)s.draft.name=p.name;
       if(!s.draft.producer&&p.producer)s.draft.producer=p.producer;
       if(p.type)s.draft.type=p.type;
-      if(p.img)s.draft.img=p.img;
-      s.lookup=p.name||p.producer?'hit':'miss';
+      /* the database's photo is often of a different bottle: offered as a choice, never used by itself */
+      if(p.img){s.webImgs=[p.img].concat((s.webImgs||[]).filter(function(u){return u!==p.img}))}
+      s.lookup='hit';
     }else s.lookup='miss';
     renderSheet();
-    if(p)autoWebLookup(s);
+    if(s.lookup==='hit')autoWebLookup(s);
   });
 }
 /* ----- camera scanner: the browser's built-in detector where available, otherwise the ZXing library ----- */
