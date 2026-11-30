@@ -1274,6 +1274,7 @@ div.eirow{cursor:default}
 .lbyou{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0}.lbyou b{flex:1 1 60%}
 .lbt{width:100%;border-collapse:collapse;font-size:15px}.lbt td{padding:8px 4px;border-top:1px solid var(--line)}.lbt td:last-child{text-align:right;font-weight:700}.lbt tr.me td{background:rgba(201,151,62,.15);font-weight:700}
 .sphgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sph{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);color:inherit;text-decoration:none}.sph img{display:block;width:100%;height:120px;object-fit:cover}.sph span{display:block;padding:6px 8px;font-size:12px;font-weight:600}.sphb{display:flex;gap:6px;align-items:center;padding:0 8px 8px;flex-wrap:wrap}.sph small{display:block;font-weight:400;color:var(--muted)}
+.toolprog{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0 10px;font-size:14px}.toolprog .pbar{margin-top:6px}
 </style>
 </head>
 <body>
@@ -2250,7 +2251,7 @@ var OWNER_ACTIONS={'data':1,'import':1,'copy':1,'reset':1,'clear-samples':1,'hou
   'pin-find':1,'pin-fix':1,'pin-here':1,'pin-place':1,'pin-place-cancel':1,'pin-reset':1,'pin-stop':1,'pinreview-open':1,
   'pins-copy':1,'pins-download':1,'pins-download-all':1,'review-back':1,'review-copy-list':1,'review-more':1,'review-show':1,
   'edit-winery':1,'del-winery':1,'save-winery':1,'edit-event':1,'del-event':1,'save-event':1,'sheetkind':1,
-  'helper-setup':1,'sph-open':1,'sph-tab':1,'sph-use':1,'sph-unuse':1,'sph-del':1,'sph-more':1,'helper-save':1,'helper-remove':1,'add':1,'cimp-open':1,'addr-open':1,'addr-copymiss':1,'gchk-open':1,'gchk-ok':1,'gchk-ncall':1,'gchk-okall':1,'town-ok':1,'town-undo':1,'town-dl':1,'info-dl':1,'gchk-dl-town':1,'osm-open':1,'tool-country':1,'osm-run':1,'osm-stop':1,'osm-all':1,'p50-run':1,'review-p50':1,'p50-stop':1,'p50-dl':1,'p50-all':1,'p50-ok':1,'p50-google':1,'p50-show':1,'nostreet-dl':1,'gchk-dl-contact':1,'gchk-cok':1,'gchk-full':1,'gchk-run':1,'ph-run':1,'ph-stop':1,'ph-save':1,'gchk-reset':1,'gchk-stop':1,'gchk-copy':1,'addr-run':1,'addr-web':1,'addr-stop':1,'addr-none':1,'addr-save':1,'shfb-publish':1,'disc-open':1,'disc-run':1,'disc-add':1,'disc-type':1,'disc-save':1,'disc-back':1,'rpt-open':1,'rpt-remove':1,'rpt-keep':1,'rpt-view':1,'rev-remove':1,'fap-run':1,'fap-stop':1,'site-find':1,'site-stop':1,'ev-clean':1,'ev-find':1,'ev-stop':1,'ev-reset':1,'crx-run':1,'bc-run':1,'bc-stop':1,'shop-run':1,'shop-stop':1,'shop-reset':1,'off-run':1,'off-stop':1,'ig-find':1,'ig-stop':1,'ig-retry':1,'verify-pins':1,'verify-stop':1,'sug-open':1,'sug-copy':1,'sug-copyall':1,'sug-del':1,'sug-add':1,'cimp-pick':1,'cimp-paste':1,'cimp-run':1,'cimp-stop':1};
+  'helper-setup':1,'sph-open':1,'sph-tab':1,'sph-use':1,'sph-unuse':1,'sph-del':1,'sph-more':1,'helper-save':1,'helper-remove':1,'add':1,'cimp-open':1,'addr-open':1,'addr-again':1,'addr-copymiss':1,'gchk-open':1,'gchk-ok':1,'gchk-ncall':1,'gchk-okall':1,'town-ok':1,'town-undo':1,'town-dl':1,'info-dl':1,'gchk-dl-town':1,'osm-open':1,'tool-country':1,'osm-run':1,'osm-stop':1,'osm-all':1,'p50-run':1,'review-p50':1,'p50-stop':1,'p50-dl':1,'p50-all':1,'p50-ok':1,'p50-google':1,'p50-show':1,'nostreet-dl':1,'gchk-dl-contact':1,'gchk-cok':1,'gchk-full':1,'gchk-run':1,'ph-run':1,'ph-stop':1,'ph-save':1,'gchk-reset':1,'gchk-stop':1,'gchk-copy':1,'addr-run':1,'addr-web':1,'addr-stop':1,'addr-none':1,'addr-save':1,'shfb-publish':1,'disc-open':1,'disc-run':1,'disc-add':1,'disc-type':1,'disc-save':1,'disc-back':1,'rpt-open':1,'rpt-remove':1,'rpt-keep':1,'rpt-view':1,'rev-remove':1,'fap-run':1,'fap-stop':1,'site-find':1,'site-stop':1,'ev-clean':1,'ev-find':1,'ev-stop':1,'ev-reset':1,'crx-run':1,'bc-run':1,'bc-stop':1,'shop-run':1,'shop-stop':1,'shop-reset':1,'off-run':1,'off-stop':1,'ig-find':1,'ig-stop':1,'ig-retry':1,'verify-pins':1,'verify-stop':1,'sug-open':1,'sug-copy':1,'sug-copyall':1,'sug-del':1,'sug-add':1,'cimp-pick':1,'cimp-paste':1,'cimp-run':1,'cimp-stop':1};
 function ownerOnlyAction(a){return OWNER_ACTIONS[a]&&!(a==='add'&&S.tab==='cellar')}
 function openOwnerTools(){
   ensureFirebase();
@@ -3367,7 +3368,7 @@ function placesForSaving(){
 }
 /* one-time clean-up of Google details saved by earlier versions */
 function purgeStoredGoogleData(){
-  var keep=['gid','closed','at','v','lk','none','ig','igsrc','igTried','site','siteTried','img','imgTried'],ch=false;
+  var keep=['gid','closed','at','v','lk','none','ig','igsrc','igTried','site','siteTried','img','imgTried','addrTried'],ch=false;
   Object.keys(S.ghours||{}).forEach(function(id){
     var g=S.ghours[id],n={};if(!g)return;
     keep.forEach(function(k){if(g[k]!==undefined)n[k]=g[k]});
@@ -3398,7 +3399,13 @@ function addrFixes(){var fx={};try{fx=JSON.parse(localStorage.getItem(ADDRKEY))|
 function hasStreet(a){var t=String(a||'').replace(/\b[A-Z]\d[A-Z]\s?\d[A-Z]\d\b/gi,' ').replace(/\b[A-Z]{2}\s+\d{5}(?:-\d{4})?\b/g,' ').replace(/\b100\s+Mile\s+House\b/gi,' ');return /\d/.test(t)}
 /* places still lacking a phone number or website (the finder fills these from OpenStreetMap too) */
 function phoneOf(w){return w.phone||((S.ghours[w.id]||{}).ph)||((SHARED[w.id]||{}).ph)||''}
-function infoTodo(){var miss={};addrMissing().forEach(function(w){miss[w.id]=1});
+/* each place the address tool has checked is remembered straight away (synced with your account), for 60 days */
+function addrChecked(w){var g=S.ghours[w.id]||{},cut=new Date(Date.now()-60*864e5).toISOString().slice(0,10);return !!(g.addrTried&&g.addrTried>=cut)}
+function addrMarkOne(w){var g=S.ghours[w.id]=S.ghours[w.id]||{};g.addrTried=todayStr();ADDRF.marked=(ADDRF.marked||0)+1;if(ADDRF.marked%5===0)saveGHours()}
+function infoTodoAll(){var miss={};addrMissing().forEach(function(w){miss[w.id]=1});
+  return S.wineries.filter(function(w){var f=(CONTACT_OK[w.name]||'')+((contactOkMine()[w.name])||'');return /^c/.test(w.id)&&toolScope(w)&&(miss[w.id]||(!placeLinks(w).web&&f.indexOf('w')<0)||(!phoneOf(w)&&f.indexOf('p')<0))})}
+function infoTodo(){return infoTodoAll().filter(function(w){return !addrChecked(w)})}
+function infoTodoOld(){var miss={};addrMissing().forEach(function(w){miss[w.id]=1});
   return S.wineries.filter(function(w){var f=(CONTACT_OK[w.name]||'')+((contactOkMine()[w.name])||'');return /^c/.test(w.id)&&toolScope(w)&&(miss[w.id]||(!placeLinks(w).web&&f.indexOf('w')<0)||(!phoneOf(w)&&f.indexOf('p')<0))})}
 /* after a full run, a place whose phone or website still couldn't be found anywhere is marked as checked on this device,
    so it stops being counted (it shows again if you clear the app's data) */
@@ -3505,21 +3512,22 @@ function webAddrFits(w,a){
 }
 function addrRun(mode){
   if(ADDRF.run)return;
-  var list=infoTodo();
-  ADDRF={run:true,stop:false,step:'OpenStreetMap',done:0,total:list.length,found:[],err:'',log:[],skippedProv:[],hits:0,miss:0,fails:0};renderSheet();
+  var again=mode==='again';
+  var list=again?infoTodoAll():infoTodo();
+  ADDRF={again:again,run:true,stop:false,step:'OpenStreetMap',done:0,total:list.length,found:[],err:'',log:[],skippedProv:[],hits:0,miss:0,fails:0};renderSheet();
   var i=0;
   function osmNext(){
     if(ADDRF.stop){ADDRF.run=false;renderSheet();return}
     if(i>=list.length){ADDRF.log.push('OpenStreetMap: '+ADDRF.hits+' matched, '+ADDRF.miss+' not found, '+ADDRF.fails+' lookups failed');webStart();return}
     var w=list[i++];ADDRF.cur=w.name;
-    nominatimLookup(w).then(function(c){var m=addrOffer(c,'OpenStreetMap');if(m)ADDRF.hits++;else ADDRF.miss++})
+    nominatimLookup(w).then(function(c){var m=addrOffer(c,'OpenStreetMap');if(m)ADDRF.hits++;else ADDRF.miss++;if(!placeSiteUrl(w))addrMarkOne(w)})
       .catch(function(e){ADDRF.fails++;if(ADDRF.fails<=3)ADDRF.log.push(w.name+': '+((e&&e.message)||'lookup failed'));if(ADDRF.fails>=15&&ADDRF.hits===0){ADDRF.err='OpenStreetMap search isn\u2019t answering right now. Try again later.';ADDRF.stop=true}})
       .then(function(){ADDRF.done=i;if(i%3===0||i===list.length)renderSheet();setTimeout(osmNext,1100)});
   }
   /* then each remaining place's own website */
   function webStart(){
     var have={};ADDRF.found.forEach(function(f){have[f.id]=1});
-    var miss2=infoTodo().filter(function(w){return !have[w.id]}),sites=miss2.filter(function(w){return placeSiteUrl(w)});
+    var miss2=(ADDRF.again?infoTodoAll():infoTodoAll().filter(function(w){var g=S.ghours[w.id]||{};return !(g.addrTried&&g.addrTried>=new Date(Date.now()-60*864e5).toISOString().slice(0,10))||g.addrTried===todayStr()})).filter(function(w){return !have[w.id]}),sites=miss2.filter(function(w){return placeSiteUrl(w)});
     var noSite=miss2.length-sites.length,pages=0,deep=0,shallow=0,noAns=0,wrong=0,via={},check=0,blk=0,rdr=0,hv=0;
     if(!sites.length){wgbcStart();return}
     ADDRF.step='their own websites';ADDRF.done=0;ADDRF.total=sites.length;ADDRF.cur='';renderSheet();
@@ -3538,6 +3546,7 @@ function addrRun(mode){
       while(active<4&&k<sites.length){
         (function(w){active++;ADDRF.cur=w.name;
           bcTimeout(helperGet('/placeinfo',{url:placeSiteUrl(w)}),25000,'slow').then(function(info){
+            addrMarkOne(w);
             var a=info&&info.address?String(info.address).replace(/\s+/g,' ').replace(/,?\s*(Canada|USA|U\.S\.A\.|United States)$/i,'').trim():'';
             if(info&&info.deep)deep++;else shallow++;if(info&&info.deep)hv=Math.max(hv,info.deep);pages+=(info&&info.pagesRead)||1;
             if(info&&info.stats){blk+=info.stats.blocked||0;rdr+=info.stats.reader||0}
@@ -3579,15 +3588,21 @@ function addrSave(){
   save();render();renderSheet();try{sharedFbPublish(true)}catch(e){}
   toast([n?plural(n,'address','addresses'):'',nw?plural(nw,'website'):'',np?plural(np,'phone number'):''].filter(Boolean).join(', ')+' saved for everyone');
 }
+/* every owner tool shows how much is done and how much is left; this is kept on the phone and with your account */
+function progressLineHTML(done,left,doneWord,leftWord){
+  var tot=done+left,pct=tot?Math.round(done*100/tot):100;
+  return '<div class="toolprog"><div><b>'+done.toLocaleString()+'</b> '+(doneWord||'done')+' \u00b7 <b>'+left.toLocaleString()+'</b> '+(leftWord||'left')+'</div><div class="pbar"><i style="width:'+Math.max(2,pct)+'%"></i></div></div>';
+}
 function addrSheetHTML(){
-  var miss=addrMissing().length,todo=infoTodo().length,f=ADDRF.found,okN=f.filter(function(x){return x.ok}).length;
+  var miss=addrMissing().length,todo=infoTodo().length,f=ADDRF.found,okN=f.filter(function(x){return x.ok}).length,allN=infoTodoAll().length;
   return '<div class="sheet-head"><h2 id="sheetTitle">Find addresses, websites &amp; phones'+(hasUS()?' \u00b7 '+(toolCountry()==='US'?'USA':'Canada'):'')+'</h2><button class="btn icon" data-action="data" aria-label="Back to owner tools">'+I.x+'</button></div>'+
+    progressLineHTML(allN-todo,todo,'checked','still to check')+
     '<p class="note" style="margin-top:0">'+plural(todo,'place')+' are missing a street address, website or phone number ('+miss+' with no street address). This looks them up in <b>OpenStreetMap</b>; places still missing an address are then looked for on their <b>own website</b> '+(toolCountry()==='US'?'':'and in the <b>Wine Growers of BC</b> directory')+'. Nothing you already have is replaced, and you approve everything before it\u2019s saved. Afterwards, run <b>Check addresses with Google</b> to confirm the addresses.</p>'+
     (ADDRF.err?'<p class="note" style="color:var(--danger)">'+esc(ADDRF.err)+'</p>':'')+
     (ADDRF.run?'<p class="note"><b>Searching '+esc(ADDRF.step)+'\u2026 '+ADDRF.done+' of '+ADDRF.total+'</b> \u00b7 '+plural(f.length,'address','addresses')+' found so far</p><div class="pbar"><i style="width:'+Math.max(2,Math.round(ADDRF.done*100/Math.max(1,ADDRF.total)))+'%"></i></div>'+
       (ADDRF.step==='OpenStreetMap'&&ADDRF.cur?'<p class="note">Now looking up: '+esc(ADDRF.cur)+'. About one place a second, so '+Math.ceil((ADDRF.total-ADDRF.done)/55)+' min to go. Keep FatRaisin open on screen until it finishes.</p>':'')+
       '<div class="sheet-actions" style="justify-content:flex-start;margin:10px 0"><button class="btn" data-action="addr-stop">Stop</button></div>':
-      '<div class="sheet-actions" style="justify-content:flex-start;flex-wrap:wrap;margin:6px 0 10px"><button class="btn primary" data-action="addr-run"'+(todo?'':' disabled')+'>'+(f.length||ADDRF.total?'Search everything again':'Find what\u2019s missing')+'</button><button class="btn" data-action="addr-web"'+(miss?'':' disabled')+'>Read websites only</button></div>')+
+      '<div class="sheet-actions" style="justify-content:flex-start;flex-wrap:wrap;margin:6px 0 10px"><button class="btn primary" data-action="addr-run"'+(todo?'':' disabled')+'>'+(todo?'Check the next '+todo.toLocaleString():'All checked')+'</button><button class="btn" data-action="addr-again">Check all again</button><button class="btn" data-action="addr-web"'+(miss?'':' disabled')+'>Read websites only</button></div>')+
     (f.length?'<h3 style="margin:14px 0 6px">Review ('+f.length+')</h3>'+
       f.map(function(x,k){return '<label class="addrrow"><input type="checkbox" data-addr="'+k+'"'+(x.ok?' checked':'')+'><span><b>'+esc(x.name)+'</b> <small class="note">\u00b7 '+esc(x.src)+'</small>'+(x.addr?'<br><s class="note">'+esc(x.old)+'</s><br>'+esc(x.addr):'')+(x.web?'<br><small>Website: '+esc(x.web)+'</small>':'')+(x.phone?'<br><small>Phone: '+esc(x.phone)+'</small>':'')+'</span></label>'}).join('')+
       '<div class="sheet-actions" style="position:sticky;bottom:0;background:var(--bg);padding:10px 0"><button class="btn" data-action="addr-none">Untick all</button><button class="btn primary" data-action="addr-save">Save '+okN+'</button></div>':
@@ -4142,7 +4157,7 @@ function fetchHours(id){
   var w=winery(id);if(!w)return Promise.resolve('miss');
   return geoWait().then(function(){return googleHours(w)}).then(function(r){
     var old=S.ghours[id]||{},rec={at:todayStr(),v:3,lk:1};
-    ['ig','igsrc','igTried'].forEach(function(k){if(old[k]!==undefined)rec[k]=old[k]});
+    ['ig','igsrc','igTried','addrTried','siteTried','imgTried'].forEach(function(k){if(old[k]!==undefined)rec[k]=old[k]});
     if(r.miss){rec.none=true;S.ghours[id]=rec;saveGHours();return 'miss'}
     rec.gid=r.gid;if(r.closed)rec.closed=true;
     S.ghours[id]=rec;saveGHours();
@@ -4779,7 +4794,7 @@ function fbApplyCloud(data){
   if(data.ghours){Object.keys(data.ghours).forEach(function(k){
     var c=data.ghours[k]||{},l=S.ghours[k]||{},m=Object.assign({},l,c);
     /* an older copy from the account mustn't undo checks done on this phone */
-    ['igTried','siteTried','imgTried'].forEach(function(f){if(l[f]&&(!c[f]||l[f]>c[f]))m[f]=l[f]});
+    ['igTried','siteTried','imgTried','addrTried'].forEach(function(f){if(l[f]&&(!c[f]||l[f]>c[f]))m[f]=l[f]});
     ['ig','igsrc','site','img'].forEach(function(f){if(l[f]&&!c[f])m[f]=l[f]});
     S.ghours[k]=m});try{localStorage.setItem(GHKEY,JSON.stringify(S.ghours))}catch(e){}}
   if(data.pins){Object.keys(data.pins).forEach(function(k){if(data.pins[k]&&data.pins[k].src==='manual')S.pins[k]=data.pins[k]});try{localStorage.setItem(PNKEY,JSON.stringify(S.pins))}catch(e){}applyPins()}
@@ -7559,7 +7574,7 @@ function findAllInstagram(){
 }
 function igBlockHTML(){
   var n=igTodo().length,have=S.wineries.filter(function(w){return placeIg(w)}).length;
-  return '<h3 style="margin:18px 0 6px">Instagram handles</h3>'+
+  return '<h3 style="margin:18px 0 6px">Instagram handles</h3>'+progressLineHTML(S.wineries.length-n,n,'have a handle or were checked','still to check')+
     '<p class="note" style="margin-top:0">'+have+' of '+S.wineries.length+' places have a handle. This looks on each place\u2019s own website for its Instagram link, and searches the web when there\u2019s no link. Only handles that clearly match the place are saved; handles you\u2019ve typed in are never changed.</p>'+
     (IGF.running?'<p class="note" id="igProg">'+igMsg()+'</p><div class="sheet-actions" style="justify-content:flex-start;margin-bottom:10px"><button class="btn" data-action="ig-stop">Stop</button></div>':
      (IGF.msg?'<p class="note">'+esc(IGF.msg)+'</p>':'')+
@@ -7693,8 +7708,8 @@ function offImport(){
   }).catch(function(e){OFFI.running=false;OFFI.msg=catErrMsg(e);if(S.sheet)renderSheet()});
 }
 function catFillHTML(){
-  var n=shopTodo().length;
-  return '<h3 style="margin:18px 0 6px">Fill the wine catalogue</h3>'+
+  var n=shopTodo().length,allShops=S.wineries.filter(function(w){return (w.type||'winery')==='winery'&&placeLinks(w).web}).length;
+  return '<h3 style="margin:18px 0 6px">Fill the wine catalogue</h3>'+progressLineHTML(allShops-n,n,'winery shops read','still to read')+
     '<p class="note" style="margin-top:0"><b>Winery shops:</b> reads the online shop of every winery with a website and adds each wine with its name, vintage, price, description, bottle picture and link (and barcode, when the shop lists one).</p>'+
     (SHOP.running?'<p class="note" id="shopProg">'+shopMsg()+'</p><div class="sheet-actions" style="justify-content:flex-start;margin-bottom:10px"><button class="btn" data-action="shop-stop">Stop</button></div>':
       (SHOP.msg?'<p class="note">'+esc(SHOP.msg)+'</p>':'')+
@@ -8174,7 +8189,8 @@ function phBlockHTML(){
 }
 function siteBlockHTML(){
   var n=siteTodo().length,have=S.wineries.filter(function(w){return placeLinks(w).web}).length;
-  return '<h3 style="margin:18px 0 6px">Websites</h3>'+
+  var siteChecked=S.wineries.filter(function(w){var g=S.ghours[w.id]||{};return !w.website&&!g.site&&g.siteTried}).length;
+  return '<h3 style="margin:18px 0 6px">Websites</h3>'+progressLineHTML(have,n,'have a website','still to look for')+
     '<p class="note" style="margin-top:0">'+have+' of '+S.wineries.length+' places have a website. This searches the web for each missing one and opens the site to make sure it\u2019s really that place before saving it. Websites found this way are the app\u2019s own data, so they\u2019re shared with everyone and used by the event, Instagram and wine finders.</p>'+
     (SITEF.running?'<p class="note" id="siteProg">'+siteMsg()+'</p><div class="sheet-actions" style="justify-content:flex-start;margin-bottom:10px"><button class="btn" data-action="site-stop">Stop</button></div>':
       (SITEF.msg?'<p class="note">'+esc(SITEF.msg)+'</p>':'')+
@@ -11052,7 +11068,7 @@ function renderSheet(){
       '<h3 style="margin:18px 0 6px">Fill in missing details</h3>'+
       '<p class="note" style="margin-top:0">These search the web through your helper, a little at a time, and check each result against the place before saving it.</p>'+
       toolCountryHTML()+
-      (infoTodo().length?'<div class="sheet-actions" style="justify-content:flex-start;flex-wrap:wrap;margin-bottom:10px"><button class="btn" data-action="addr-open">Find addresses &amp; phones ('+infoTodo().length+')</button></div>':'<p class="note">Addresses &amp; phones: nothing left to check.</p>')+
+      (infoTodoAll().length?'<div class="sheet-actions" style="justify-content:flex-start;flex-wrap:wrap;margin-bottom:10px"><button class="btn" data-action="addr-open">Find addresses &amp; phones ('+infoTodo().length+')</button></div>':'<p class="note">Addresses &amp; phones: nothing left to check.</p>')+
       siteBlockHTML()+igBlockHTML()+
       '<h3 style="margin:18px 0 6px">Backup</h3>'+
       sharedFbBlockHTML();
@@ -11465,7 +11481,8 @@ document.addEventListener('click',function(ev){
     case 'addr-copymiss':(function(){var txt=addrMissing().sort(function(x,y){return (provOf(x)+x.name).localeCompare(provOf(y)+y.name)}).map(function(w){var L=placeLinks(w);return w.name+' \u2014 '+w.address+(L.web?' \u2014 '+L.web:'')}).join('\n');
       if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){toast('List copied')},function(){prompt('Copy this list:',txt)});else prompt('Copy this list:',txt)})();break;
     case 'addr-web':addrRun('web');break;
-    case 'addr-stop':ADDRF.stop=true;renderSheet();break;
+    case 'addr-stop':ADDRF.stop=true;saveGHours();renderSheet();break;
+    case 'addr-again':addrRun('again');break;
     case 'addr-none':ADDRF.found.forEach(function(f){f.ok=false});renderSheet();break;
     case 'addr-save':addrSave();break;
     case 'disc-open':S.sheet={kind:'discover'};renderSheet();break;
