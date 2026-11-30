@@ -6320,6 +6320,7 @@ window.frImgErr=function(el){
 var IMGERR='onerror="if(!frImgErr(this))this.style.display=\'none\'"';
 function wineImgHTML(w,photos){
   var list=photos||cphList(w.id);
+  if(w.cover==='mine'&&list[0])return '<img src="'+esc(list[0])+'" alt="" loading="lazy">';
   var src=w.img||list[0]||'',alt=w.img&&list[0]&&list[0]!==w.img?list[0]:'';
   return src?'<img src="'+esc(src)+'"'+(alt?' data-alt="'+esc(alt)+'"':'')+' alt="" loading="lazy" referrerpolicy="no-referrer" '+IMGERR+'>':bottleSVG(wtype(w.type)[2]);
 }
@@ -6383,7 +6384,26 @@ function cellarStatsHTML(){
     (st.top&&(+st.top.qty||0)>1?'<p class="note" style="margin-top:12px">Most bottles: <b>'+esc(st.top.name)+'</b> ('+st.top.qty+')</p>':'')+
     '<div class="sheet-actions" style="margin-top:14px"><button class="btn primary" data-action="close">Close</button></div>';
 }
+/* wines already in the cellar with no picture from the web get their LCBO bottle picture (best match, once per wine).
+   Edit > "Use my photo instead" undoes it for one wine. */
+function lcboFillCellar(){
+  if(lcboFillCellar.busy)return;
+  var todo=(S.cellar||[]).filter(function(w){return !w.img&&!w.lcboTried&&(w.name||w.producer)});
+  if(!todo.length)return;
+  lcboFillCellar.busy=true;
+  lcboLoad().then(function(){
+    var n=0;
+    todo.forEach(function(w){
+      w.lcboTried=1;
+      var m=lcboMatch(w);
+      if(m.length&&!w.img){w.img=m[0];w.cover='web';w.imgFrom='lcbo';w.updated=Date.now();n++}
+    });
+    saveCellar();
+    if(n){if(S.tab==='cellar'&&!S.sheet)refreshCellarList();toast('Added LCBO pictures to '+plural(n,'wine')+'. To keep your own photo instead: open the wine, Edit, \u201cUse my photo instead\u201d.',7000)}
+  }).catch(function(){}).then(function(){lcboFillCellar.busy=false});
+}
 function cellarHTML(){
+  setTimeout(lcboFillCellar,1500);
   var all=S.cellar||[],f=S.cFilter||'all',q=(S.cSearch||'').trim().toLowerCase(),sort=S.cSort||'recent';
   var bottles=0,value=0;all.forEach(function(w){var n=+w.qty||0;bottles+=n;if(+w.price)value+=n*(+w.price)});
   var needN=all.filter(wineNeeds).length;
@@ -6442,7 +6462,7 @@ function cellarStep(id,d){
 function wineViewImgs(w){
   var mine=cphList(w.id),out=[];
   /* a professional photo from a website is the only one shown; your own photos are used when there's none (owner, Nov 29) */
-  if(w.img)return [w.img];
+  if(w.img&&!(w.cover==='mine'&&mine.length))return [w.img];
   if(w.cover==='mine'){mine.forEach(function(u){if(out.indexOf(u)<0)out.push(u)});return out}
   mine.forEach(function(u){if(out.indexOf(u)<0)out.push(u)});
   if(w.img&&out.indexOf(w.img)<0)out.push(w.img);
@@ -6791,13 +6811,11 @@ function wineSheetHTML(s){
     (note?'<p class="note" style="margin-top:0">'+esc(note)+'</p>':'')+
     '<button class="btn primary" data-action="cellar-label-again" style="width:100%;justify-content:center;margin-bottom:10px">'+CAM_ICON+'<span>'+(s.photos.length?'Add another label photo':s.lookup==='miss'?'Snap the front & back labels':'Fill in from label photos')+'</span></button>'+
     '<input type="file" id="labelIn" accept="image/*" multiple hidden>'+
-    (s.photos.length&&!s.bottleShot&&s.labelResps&&s.labelResps.length?'<p class="note" style="margin:-4px 0 8px">Tip: add one photo of the whole bottle and it becomes the picture, with the background softly blurred.</p>':'')+
     '<div class="wgallery">'+s.photos.map(function(ph,i){
       var cov=i===0&&d.cover!=='web';
       return '<div class="wthumb'+(cov?' cov':'')+'"><button class="wpick" data-action="cellar-photo-cover" data-i="'+i+'" aria-label="Use this photo as the picture"><img src="'+esc(ph)+'" alt=""></button>'+(cov?'<span class="tag">Picture</span>':'')+
         '<button class="x" data-action="cellar-photo-del" data-i="'+i+'" aria-label="Remove photo">\u00d7</button>'+
-        (s.fullOf&&s.fullOf[ph]?'<button class="uncrop" data-action="cellar-photo-uncrop" data-i="'+i+'" aria-label="Show the whole photo instead">Whole</button>':'')+
-        '<button class="whitebg" data-action="cellar-photo-white" data-i="'+i+'" aria-label="Blur the background behind the bottle">Blur</button></div>';
+        (s.fullOf&&s.fullOf[ph]?'<button class="uncrop" data-action="cellar-photo-uncrop" data-i="'+i+'" aria-label="Show the whole photo instead">Whole</button>':'')+'</div>';
     }).join('')+
     '<button class="wadd" data-action="cellar-label-again">'+CAM_ICON+'<span>'+(s.photos.length?'Add':'Front &amp; back')+'</span></button></div>'+
     '<div id="wPics">'+winePicsHTML(s,d,pics)+'</div>'+
