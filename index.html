@@ -1273,7 +1273,7 @@ div.eirow{cursor:default}
 .collgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.coll{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px}.coll b{font-family:var(--serif);font-size:15px;display:block}
 .lbyou{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0}.lbyou b{flex:1 1 60%}
 .lbt{width:100%;border-collapse:collapse;font-size:15px}.lbt td{padding:8px 4px;border-top:1px solid var(--line)}.lbt td:last-child{text-align:right;font-weight:700}.lbt tr.me td{background:rgba(201,151,62,.15);font-weight:700}
-.sphgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sph{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);color:inherit;text-decoration:none}.sph img{display:block;width:100%;height:120px;object-fit:cover}.sph span{display:block;padding:6px 8px;font-size:12px;font-weight:600}.sph small{display:block;font-weight:400;color:var(--muted)}
+.sphgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sph{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);color:inherit;text-decoration:none}.sph img{display:block;width:100%;height:120px;object-fit:cover}.sph span{display:block;padding:6px 8px;font-size:12px;font-weight:600}.sphb{display:flex;gap:6px;align-items:center;padding:0 8px 8px;flex-wrap:wrap}.sph small{display:block;font-weight:400;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -2250,7 +2250,7 @@ var OWNER_ACTIONS={'data':1,'import':1,'copy':1,'reset':1,'clear-samples':1,'hou
   'pin-find':1,'pin-fix':1,'pin-here':1,'pin-place':1,'pin-place-cancel':1,'pin-reset':1,'pin-stop':1,'pinreview-open':1,
   'pins-copy':1,'pins-download':1,'pins-download-all':1,'review-back':1,'review-copy-list':1,'review-more':1,'review-show':1,
   'edit-winery':1,'del-winery':1,'save-winery':1,'edit-event':1,'del-event':1,'save-event':1,'sheetkind':1,
-  'helper-setup':1,'sph-open':1,'helper-save':1,'helper-remove':1,'add':1,'cimp-open':1,'addr-open':1,'addr-copymiss':1,'gchk-open':1,'gchk-ok':1,'gchk-ncall':1,'gchk-okall':1,'town-ok':1,'town-undo':1,'town-dl':1,'info-dl':1,'gchk-dl-town':1,'osm-open':1,'tool-country':1,'osm-run':1,'osm-stop':1,'osm-all':1,'p50-run':1,'review-p50':1,'p50-stop':1,'p50-dl':1,'p50-all':1,'p50-ok':1,'p50-google':1,'p50-show':1,'nostreet-dl':1,'gchk-dl-contact':1,'gchk-cok':1,'gchk-full':1,'gchk-run':1,'ph-run':1,'ph-stop':1,'ph-save':1,'gchk-reset':1,'gchk-stop':1,'gchk-copy':1,'addr-run':1,'addr-web':1,'addr-stop':1,'addr-none':1,'addr-save':1,'shfb-publish':1,'disc-open':1,'disc-run':1,'disc-add':1,'disc-type':1,'disc-save':1,'disc-back':1,'rpt-open':1,'rpt-remove':1,'rpt-keep':1,'rpt-view':1,'rev-remove':1,'fap-run':1,'fap-stop':1,'site-find':1,'site-stop':1,'ev-clean':1,'ev-find':1,'ev-stop':1,'ev-reset':1,'crx-run':1,'bc-run':1,'bc-stop':1,'shop-run':1,'shop-stop':1,'shop-reset':1,'off-run':1,'off-stop':1,'ig-find':1,'ig-stop':1,'ig-retry':1,'verify-pins':1,'verify-stop':1,'sug-open':1,'sug-copy':1,'sug-copyall':1,'sug-del':1,'sug-add':1,'cimp-pick':1,'cimp-paste':1,'cimp-run':1,'cimp-stop':1};
+  'helper-setup':1,'sph-open':1,'sph-tab':1,'sph-use':1,'sph-unuse':1,'sph-del':1,'sph-more':1,'helper-save':1,'helper-remove':1,'add':1,'cimp-open':1,'addr-open':1,'addr-copymiss':1,'gchk-open':1,'gchk-ok':1,'gchk-ncall':1,'gchk-okall':1,'town-ok':1,'town-undo':1,'town-dl':1,'info-dl':1,'gchk-dl-town':1,'osm-open':1,'tool-country':1,'osm-run':1,'osm-stop':1,'osm-all':1,'p50-run':1,'review-p50':1,'p50-stop':1,'p50-dl':1,'p50-all':1,'p50-ok':1,'p50-google':1,'p50-show':1,'nostreet-dl':1,'gchk-dl-contact':1,'gchk-cok':1,'gchk-full':1,'gchk-run':1,'ph-run':1,'ph-stop':1,'ph-save':1,'gchk-reset':1,'gchk-stop':1,'gchk-copy':1,'addr-run':1,'addr-web':1,'addr-stop':1,'addr-none':1,'addr-save':1,'shfb-publish':1,'disc-open':1,'disc-run':1,'disc-add':1,'disc-type':1,'disc-save':1,'disc-back':1,'rpt-open':1,'rpt-remove':1,'rpt-keep':1,'rpt-view':1,'rev-remove':1,'fap-run':1,'fap-stop':1,'site-find':1,'site-stop':1,'ev-clean':1,'ev-find':1,'ev-stop':1,'ev-reset':1,'crx-run':1,'bc-run':1,'bc-stop':1,'shop-run':1,'shop-stop':1,'shop-reset':1,'off-run':1,'off-stop':1,'ig-find':1,'ig-stop':1,'ig-retry':1,'verify-pins':1,'verify-stop':1,'sug-open':1,'sug-copy':1,'sug-copyall':1,'sug-del':1,'sug-add':1,'cimp-pick':1,'cimp-paste':1,'cimp-run':1,'cimp-stop':1};
 function ownerOnlyAction(a){return OWNER_ACTIONS[a]&&!(a==='add'&&S.tab==='cellar')}
 function openOwnerTools(){
   ensureFirebase();
@@ -4332,7 +4332,7 @@ function webPhoto(w){return w&&PHOTO_REMOVED.indexOf(w.name)<0&&(WEB_PHOTOS[w.na
 /* the place's logo, from its website: shown on a plain background when there's no photo */
 var LOGOS=FRL.LOGOS||{};
 function placeLogo(w){var l=w&&PHOTO_REMOVED.indexOf(w.name)<0&&LOGOS[w.name];return l?l[0]:''}
-function placeImg(w){return S.photos[w.id]||DEFAULT_PHOTOS[w.name]||webPhoto(w)||gPhotoFor(w.id)||placeLogo(w)||TYPE_PHOTOS[w.type||'winery']||sceneURL(w)}
+function placeImg(w){return S.photos[w.id]||(typeof PICKS!=='undefined'&&PICKS[w.id]&&!/^img\/places\//.test(WEB_PHOTOS[w.name]||'')?PICKS[w.id]:'')||DEFAULT_PHOTOS[w.name]||webPhoto(w)||gPhotoFor(w.id)||placeLogo(w)||TYPE_PHOTOS[w.type||'winery']||sceneURL(w)}
 /* the shared stand-in photo is framed a little differently for each place, so a list of them doesn't look repeated */
 function photoFrame(w){
   var img=placeImg(w);
@@ -10221,19 +10221,53 @@ function lbLeave(){
   if(isSignedIn()&&FB.db)FB.db.collection('leaders').doc(FB.auth.currentUser.uid).delete().catch(function(){});
   toast('You’ve left the leaderboard');setTimeout(lbLoad,400);
 }
-/* owner: the stamp photos people have sent */
-var SPH={rows:null,busy:false,err:''};
-function sphLoad(){
-  if(!FB.db)return;SPH.busy=true;SPH.err='';renderSheet();
-  FB.db.collection('stampPhotos').orderBy('at','desc').limit(60).get().then(function(sn){SPH.rows=[];sn.forEach(function(d){var x=d.data();x._id=d.id;SPH.rows.push(x)})})
+/* owner: the stamp photos people have sent, and choosing one as a place's photo.
+   A choice is saved as shared/photo_<place id>; tools/place-photos.mjs (every 3 hours on GitHub) copies it into
+   img/places/ and place-media.js for everyone. This phone shows it straight away. */
+var SPH={rows:null,busy:false,err:'',tab:'need',last:null,more:false,chosen:null};
+var PICKKEY='cellardoor:picks:v1',PICKS={};
+try{PICKS=JSON.parse(localStorage.getItem(PICKKEY))||{}}catch(e){PICKS={}}
+function savePicks(){try{localStorage.setItem(PICKKEY,JSON.stringify(PICKS))}catch(e){}}
+function hasRealPhoto(w){return !!(w&&(S.photos[w.id]||DEFAULT_PHOTOS[w.name]||webPhoto(w)||gPhotoFor(w.id)||PICKS[w.id]))}
+function sphLoad(more){
+  if(!FB.db)return;SPH.busy=true;SPH.err='';if(!more){SPH.rows=null;SPH.last=null}renderSheet();
+  var q=FB.db.collection('stampPhotos').orderBy('at','desc');if(more&&SPH.last)q=q.startAfter(SPH.last);
+  var chosenP=SPH.chosen?Promise.resolve():FB.db.collection('shared').orderBy(firebase.firestore.FieldPath.documentId()).startAt('photo_').endAt('photo_').get()
+    .then(function(sn){SPH.chosen={};sn.forEach(function(d){var x=d.data();SPH.chosen[x.pid]=x})}).catch(function(){SPH.chosen={}});
+  Promise.all([q.limit(60).get(),chosenP]).then(function(r){var sn=r[0];SPH.rows=(more&&SPH.rows)||[];sn.forEach(function(d){var x=d.data();x._id=d.id;SPH.rows.push(x);SPH.last=d});SPH.more=sn.size===60})
     .catch(function(e){SPH.err=(e&&e.message)||'Couldn’t load the photos'}).then(function(){SPH.busy=false;renderSheet()});
 }
+function sphUse(i){
+  var r=SPH.rows&&SPH.rows[+i],w=r&&winery(r.pid);if(!r||!w){toast('That place isn’t in FatRaisin any more');return}
+  if(hasRealPhoto(w)&&!(SPH.chosen&&SPH.chosen[w.id])&&!confirm(w.name+' already has a photo. Use this one instead?'))return;
+  FB.db.collection('shared').doc('photo_'+w.id).set({pid:w.id,name:w.name,img:r.img,at:Date.now(),from:r._id}).then(function(){
+    PICKS[w.id]=r.img;savePicks();SPH.chosen=SPH.chosen||{};SPH.chosen[w.id]={pid:w.id,name:w.name,img:r.img};
+    toast('Now '+w.name+'’s photo. Everyone sees it within about 3 hours.');renderSheet();
+  }).catch(function(e){toast('Couldn’t save: '+((e&&e.message)||''))});
+}
+function sphUnuse(pid){
+  var w=winery(pid);if(!confirm('Stop using this photo for '+(w?w.name:'this place')+'?'))return;
+  FB.db.collection('shared').doc('photo_'+pid).delete().then(function(){delete PICKS[pid];savePicks();if(SPH.chosen)delete SPH.chosen[pid];toast('Taken back. The place’s old photo returns within about 3 hours.');renderSheet()})
+    .catch(function(e){toast('Couldn’t change it: '+((e&&e.message)||''))});
+}
+function sphDel(i){
+  var r=SPH.rows&&SPH.rows[+i];if(!r||!confirm('Delete this photo for good?'))return;
+  FB.db.collection('stampPhotos').doc(r._id).delete().then(function(){SPH.rows.splice(+i,1);renderSheet()}).catch(function(e){toast('Couldn’t delete: '+((e&&e.message)||''))});
+}
 function sphSheetHTML(){
-  if(!SPH.rows&&!SPH.busy&&!SPH.err)setTimeout(sphLoad,0);
+  if(!SPH.rows&&!SPH.busy&&!SPH.err)setTimeout(function(){sphLoad(false)},0);
+  var ch=SPH.chosen||{},rows=(SPH.rows||[]).map(function(r,i){return {r:r,i:i,w:winery(r.pid)}}).filter(function(x){return x.w});
+  var list=SPH.tab==='need'?rows.filter(function(x){return !hasRealPhoto(x.w)}):SPH.tab==='chosen'?[]:rows;
+  var chosenList=Object.keys(ch).map(function(pid){return {pid:pid,x:ch[pid],w:winery(pid)}}).filter(function(c){return c.w});
+  var tabs='<div class="seg" role="group" aria-label="Which photos"><button data-action="sph-tab" data-val="need" aria-pressed="'+(SPH.tab==='need')+'">Places without a photo</button><button data-action="sph-tab" data-val="all" aria-pressed="'+(SPH.tab==='all')+'">All</button><button data-action="sph-tab" data-val="chosen" aria-pressed="'+(SPH.tab==='chosen')+'">In use ('+chosenList.length+')</button></div>';
+  var grid=SPH.tab==='chosen'?(chosenList.length?'<div class="sphgrid">'+chosenList.map(function(c){return '<div class="sph"><img src="'+esc(c.x.img)+'" alt=""><span>'+esc(c.w.name)+'</span><div class="sphb"><button class="btn small" data-action="sph-unuse" data-id="'+esc(c.pid)+'">Stop using</button></div></div>'}).join('')+'</div>':'<p class="note">No stamp photos are being used for places yet.</p>'):
+    (SPH.err?'<p class="note" style="color:var(--danger)">'+esc(SPH.err)+'</p>':!SPH.rows?skelCards(2):!list.length?'<p class="note">'+(SPH.tab==='need'?'None of these photos are for places without a photo.':'No photos yet.')+'</p>':
+      '<div class="sphgrid">'+list.map(function(x){var r=x.r,inUse=ch[r.pid]&&ch[r.pid].img===r.img,has=hasRealPhoto(x.w);
+        return '<div class="sph"><a href="'+esc(r.img)+'" download="'+esc((r.pname||'place').replace(/[^\w]+/g,'-'))+'.jpg"><img src="'+esc(r.img)+'" alt="" loading="lazy"></a><span>'+esc(x.w.name)+'<small>'+esc(shotKindName(r.kind))+(r.far?' · far away':'')+(has?' · has a photo':' · no photo yet')+'</small></span>'+
+          '<div class="sphb">'+(inUse?'<b class="note">✓ In use</b>':'<button class="btn small primary" data-action="sph-use" data-val="'+x.i+'">'+(has?'Use instead':'Use for this place')+'</button>')+'<button class="btn small" data-action="sph-del" data-val="'+x.i+'" aria-label="Delete photo">🗑</button></div></div>'}).join('')+'</div>'+
+      (SPH.more?'<div class="sheet-actions"><button class="btn" data-action="sph-more"'+(SPH.busy?' disabled':'')+'>Load more photos</button></div>':''));
   return '<div class="sheet-head"><h2 id="sheetTitle">Stamp photos</h2><button class="btn icon" data-action="close" aria-label="Close">'+I.x+'</button></div>'+
-    '<p class="note" style="margin-top:0">Photos people took to stamp a place. Tap one to save it. The newest 60 show here.</p>'+
-    (SPH.err?'<p class="note" style="color:var(--danger)">'+esc(SPH.err)+'</p>':SPH.busy||!SPH.rows?skelCards(2):!SPH.rows.length?'<p class="note">No photos yet.</p>':
-      '<div class="sphgrid">'+SPH.rows.map(function(r){return '<a class="sph" href="'+esc(r.img)+'" download="'+esc((r.pname||'place').replace(/[^\w]+/g,'-'))+'.jpg"><img src="'+esc(r.img)+'" alt="" loading="lazy"><span>'+esc(r.pname||'')+'<small>'+esc(shotKindName(r.kind))+(r.far?' · far away':'')+'</small></span></a>'}).join('')+'</div>');
+    '<p class="note" style="margin-top:0">Photos people took of the building or sign when they stamped a place. Tap <b>Use for this place</b> to make one the place’s photo for everyone (it shows here straight away and for everyone within about 3 hours). Tap a photo to save it.</p>'+tabs+grid;
 }
 /* ===== Challenges: the Great Pour badges, the Secret Sip mystery trail and the Ultimate Flight Challenge ===== */
 function greatPourName(){return S.country==='US'?'The Great American Pour':'The Great Canadian Pour'}
@@ -11357,7 +11391,12 @@ document.addEventListener('click',function(ev){
     case 'lb-tab':LB.tab=t.dataset.val;lbLoad();break;
     case 'lb-join':lbJoin();break;
     case 'lb-leave':lbLeave();break;
-    case 'sph-open':SPH.rows=null;S.sheet={kind:'stampphotos'};renderSheet();break;
+    case 'sph-open':SPH.rows=null;SPH.chosen=null;S.sheet={kind:'stampphotos'};renderSheet();break;
+    case 'sph-tab':SPH.tab=t.dataset.val;renderSheet();break;
+    case 'sph-use':sphUse(t.dataset.val);break;
+    case 'sph-unuse':sphUnuse(id);break;
+    case 'sph-del':sphDel(t.dataset.val);break;
+    case 'sph-more':sphLoad(true);break;
     case 'stamp-photo':var spi=$('#stampIn');if(spi)spi.click();break;
     case 'stamp-kind':if(S.sheet&&S.sheet.kind==='stamp'){S.sheet.shotKind=t.dataset.val;renderSheet()}break;
     case 'stamp-save':stampSave();break;

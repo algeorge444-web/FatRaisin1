@@ -1,0 +1,47 @@
+// Puts the stamp photos the owner chose ("Use for this place" in Owner tools > Stamp photos) into the app for everyone.
+// The owner's choice is saved in Firestore as shared/photo_<place id> {pid, name, img (JPEG data), at}. This copies each
+// one to img/places/<place id>.jpg and points WEB_PHOTOS in place-media.js at it; a choice the owner took back is removed.
+// Runs on GitHub every few hours (.github/workflows/place-photos.yml). Bumps the data version when anything changed.
+import fs from 'node:fs';
+const html = fs.readFileSync('index.html', 'utf8');
+const key = (html.match(/AIza[0-9A-Za-z_-]{35}/) || [])[0];
+let docs = [], tok = '';
+do {
+  const u = `https://firestore.googleapis.com/v1/projects/fatraisin-a163e/databases/(default)/documents/shared?pageSize=100&mask.fieldPaths=pid&mask.fieldPaths=name&mask.fieldPaths=img&mask.fieldPaths=at&key=${key}` + (tok ? '&pageToken=' + tok : '');
+  const r = await fetch(u); if (!r.ok) throw new Error('Firestore answered ' + r.status);
+  const j = await r.json(); docs = docs.concat(j.documents || []); tok = j.nextPageToken || '';
+} while (tok);
+const want = {};
+for (const d of docs) {
+  const id = d.name.split('/').pop(); if (!/^photo_/.test(id)) continue;
+  const f = d.fields || {}, pid = f.pid && f.pid.stringValue, name = f.name && f.name.stringValue, img = f.img && f.img.stringValue;
+  if (!pid || !name || !/^data:image\/jpeg;base64,/.test(img || '') || !/^[A-Za-z0-9_-]{2,40}$/.test(pid)) continue;
+  want[pid] = { name, img };
+}
+const media = fs.readFileSync('place-media.js', 'utf8');
+const pre = media.slice(0, media.indexOf('window.FR_MEDIA=') + 'window.FR_MEDIA='.length);
+const M = JSON.parse(media.slice(pre.length).replace(/;\s*$/, ''));
+const lists = fs.readFileSync('place-lists.js', 'utf8');
+const lpre = lists.slice(0, lists.indexOf('.lists={') + '.lists='.length);
+const L = JSON.parse(lists.slice(lpre.length).replace(/;\s*$/, ''));
+let changed = 0;
+for (const [pid, w] of Object.entries(want)) {
+  const file = `img/places/${pid}.jpg`, buf = Buffer.from(w.img.split(',')[1], 'base64');
+  const old = fs.existsSync(file) ? fs.readFileSync(file) : null;
+  if (!old || !old.equals(buf)) { fs.writeFileSync(file, buf); changed++; }
+  if (M.WEB_PHOTOS[w.name] !== file + '?v=' + buf.length) { M.WEB_PHOTOS[w.name] = file + '?v=' + buf.length; changed++; }
+  const i = (L.PHOTO_REMOVED || []).indexOf(w.name); if (i > -1) { L.PHOTO_REMOVED.splice(i, 1); changed++; }
+}
+/* choices the owner took back */
+for (const [name, url] of Object.entries(M.WEB_PHOTOS)) {
+  const m = String(url).match(/^img\/places\/([^.?]+)\.jpg/); if (!m || want[m[1]]) continue;
+  delete M.WEB_PHOTOS[name]; try { fs.unlinkSync(`img/places/${m[1]}.jpg`); } catch (e) {} changed++;
+}
+if (changed) {
+  L.SEED_VERSION = (L.SEED_VERSION || 0) + 1;
+  fs.writeFileSync('place-media.js', pre + JSON.stringify(M) + ';\n');
+  const head = lists.split('\n')[0];
+  fs.writeFileSync('place-lists.js', head + '\n(window.FR_DATA=window.FR_DATA||{}).lists={\n' + Object.keys(L).map(k => JSON.stringify(k) + ':' + JSON.stringify(L[k])).join(',\n') + '\n};\n');
+  fs.writeFileSync('data-version.js', fs.readFileSync('data-version.js', 'utf8').replace(/FR_DV=\d+/, 'FR_DV=' + L.SEED_VERSION));
+}
+console.log(Object.keys(want).length + ' chosen photos; ' + (changed ? 'updated (data version ' + L.SEED_VERSION + ')' : 'nothing new'));

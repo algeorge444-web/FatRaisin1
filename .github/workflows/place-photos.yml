@@ -1,0 +1,29 @@
+name: Place photos chosen by the owner
+# Every 3 hours (or by hand): copies the stamp photos the owner chose for places (Owner tools > Stamp photos >
+# "Use for this place") into img/places/ and place-media.js, so everyone sees them. Takes back ones the owner removed.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */3 * * *'
+  push:
+    branches: [main]
+    paths: ['tools/place-photos.mjs']
+permissions:
+  contents: write
+concurrency:
+  group: place-photos
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/place-photos.mjs
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add -A img/places place-media.js place-lists.js data-version.js
+          git diff --cached --quiet && exit 0
+          git commit -m "Place photos chosen by the owner"
+          for try in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 10; done; exit 1
