@@ -1296,6 +1296,7 @@ div.eirow{cursor:default}
 .ralong{display:flex;flex-wrap:wrap;gap:6px}.chipbtn{background:var(--surface);border:1px dashed var(--gold);border-radius:99px;padding:6px 10px;font-size:13px;cursor:pointer;color:var(--ink)}
 .rgrid .rwide{grid-column:1/-1}
 .rsaved .rsv{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0}.rsv div{flex:1;min-width:0}.rsv small{display:block;color:var(--muted)}.rsv .rm{background:none;border:0;color:var(--danger);cursor:pointer;padding:6px}
+.lbn{display:flex;align-items:center;gap:8px}.lbav{width:26px!important;height:26px!important;flex:none;display:inline-grid!important;place-items:center;overflow:hidden;border-radius:50%}.lbav svg,.lbav img{width:100%;height:100%}
 </style>
 </head>
 <body>
@@ -4979,6 +4980,7 @@ function fbApplyCloud(data){
     S.cellar=Object.keys(cb).map(function(k){return cb[k]}).sort(function(a,b){return (b.added||0)-(a.added||0)});
     saveCellarLocal();
   }
+  if(!data.ghours&&data.ghoursJson){try{data.ghours=JSON.parse(data.ghoursJson)}catch(e){}}
   if(data.ghours){Object.keys(data.ghours).forEach(function(k){
     var c=data.ghours[k]||{},l=S.ghours[k]||{},m=Object.assign({},l,c);
     /* an older copy from the account mustn't undo checks done on this phone */
@@ -5002,7 +5004,7 @@ function fbPushNow(){
     myWineries:fbMineWineries(),
     myEvents:fbMineEvents(),
     pins:(function(){var o={};Object.keys(S.pins).forEach(function(k){if(S.pins[k]&&S.pins[k].src==='manual')o[k]=S.pins[k]});return o})(),
-    ghours:S.ghours,
+    ghoursJson:(function(){try{return JSON.stringify(S.ghours||{})}catch(e){return '{}'}})(),
     cellar:S.cellar||[],
     attending:S.attending||[],
     profile:S.profile||{},
@@ -5010,7 +5012,7 @@ function fbPushNow(){
     play:S.play||{},
     savedRoutes:savedRoutes(),
     updated:Date.now()
-  }).catch(function(e){S.fbSyncErr='Could not save to your account: '+e.message});
+  }).then(function(){S.fbSyncErr=''}).catch(function(e){S.fbSyncErr='Could not save to your account: '+e.message;if(!fbPushNow.warned){fbPushNow.warned=true;toast('Couldn\u2019t save to your account. Your changes are kept on this phone.')}});
 }
 function fbPushDebounced(){
   if(!FB.auth||!FB.auth.currentUser)return;
@@ -10380,6 +10382,9 @@ function ltdWhereHTML(s){
    so places without a photo can get one. The leaderboard (`leaders`, public: profile name, avatar and counts) is
    opt-in. Only photo stamps count, and not if the phone's location shows it was far from the place. */
 function lbOn(){return !!(S.profile&&S.profile.lb)}
+function lbAvCode(a){a=String(a||'');if(!/^av:/.test(a))return '';var i=AVATARS.map(function(x){return x[0]}).indexOf(a.slice(3));return i<0?'':'a'+i}
+function lbAvHTML(r){var m=String(r.av||'').match(/^a(\d+)$/),k=m&&AVATARS[+m[1]]?AVATARS[+m[1]][0]:'';
+  return '<span class="acct-avatar lbav">'+(k?avatarSVG(k):'<b>'+esc(String(r.name||'?').charAt(0).toUpperCase())+'</b>')+'</span>'}
 function lbCountry(){var h=ppHome()||'ON';return /^(AB|BC|MB|NB|NL|NS|NT|NU|ON|PE|QC|SK|YT)$/.test(h)?'CA':'US'}
 function lbMonth(){return 'k'+todayStr().slice(0,7).replace('-','')}
 function lbCounts(){playFix();var lb=S.play.lb||{},n=0,m=0,mk=todayStr().slice(0,7);Object.keys(lb).forEach(function(id){if(!winery(id))return;n++;if(String(lb[id]).slice(0,7)===mk)m++});return {n:n,m:m}}
@@ -10398,7 +10403,7 @@ function lbAfterStamp(id,kind,img){
 }
 function lbPush(){
   if(!isSignedIn()||!FB.db||!lbOn())return Promise.resolve();
-  var c=lbCounts(),ctry=lbCountry(),d={name:String((S.profile&&S.profile.name)||'Explorer').slice(0,40),av:String((S.profile&&S.profile.avatar)||'').slice(0,8),ctry:ctry,n:c.n,updated:Date.now(),mo:{}};
+  var c=lbCounts(),ctry=lbCountry(),d={name:String((S.profile&&S.profile.name)||'Explorer').slice(0,40),av:lbAvCode((S.profile&&S.profile.avatar)||''),ctry:ctry,n:c.n,updated:Date.now(),mo:{}};
   d['n'+ctry]=c.n;d.mo[lbMonth()]=c.m;
   return FB.db.collection('leaders').doc(FB.auth.currentUser.uid).set(d);
 }
@@ -10422,7 +10427,7 @@ function lbSheetHTML(){
   var key=LB.tab==='month'?null:'n'+LB.tab,mk=lbMonth();
   var list=LB.busy||(!LB.rows&&!LB.err)?skelCards(3):LB.err?'<p class="note">'+esc(LB.err)+'</p>':!LB.rows.length?'<p class="note">Nobody’s on it yet. Join and be first!</p>':
     '<table class="lbt">'+LB.rows.map(function(r,i){var v=key?r[key]:(r.mo&&r.mo[mk])||0;
-      return '<tr'+(r._id===me?' class="me"':'')+'><td>'+(i<3?['🥇','🥈','🥉'][i]:i+1)+'</td><td>'+esc(r.av||'')+' '+esc(r.name||'Explorer')+(r._id===me?' (you)':'')+'</td><td>'+v+'</td></tr>'}).join('')+'</table>';
+      return '<tr'+(r._id===me?' class="me"':'')+'><td>'+(i<3?['🥇','🥈','🥉'][i]:i+1)+'</td><td class="lbn">'+lbAvHTML(r)+esc(r.name||'Explorer')+(r._id===me?' (you)':'')+'</td><td>'+v+'</td></tr>'}).join('')+'</table>';
   return head+tabs+you+list+'<p class="note">Only stamps made with a photo of the building or sign count, and not when your phone’s location shows you were far from the place. Only people who join appear, under their profile name.</p>';
 }
 function lbJoin(){
