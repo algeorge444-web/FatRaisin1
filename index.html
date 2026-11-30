@@ -691,6 +691,7 @@ main{max-width:920px;margin:0 auto;padding:16px 16px 110px}
 .wvnp{margin:0 0 6px;line-height:1.55;font-size:16px;color:var(--ink)}
 .wvpair{margin:6px 0 0;font-size:15px;color:var(--muted)}.wvpair b{color:var(--ink);font-weight:600}
 .wvflav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.wvflav span.own{background:var(--wine-soft);border-color:transparent;color:var(--wine);font-weight:600}
 .wvflav span{font-size:15px;padding:7px 15px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 .wvd .wvhero img{border-radius:10px}
 .wvd .wvhero{margin:0 0 10px}.wvd .wvhero img{height:300px;background:transparent}
@@ -715,6 +716,10 @@ main{max-width:920px;margin:0 auto;padding:16px 16px 110px}
 .wvglab{display:block;font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--wgold)}
 .wvpairs p{margin:4px 0 0;font-size:16px;font-weight:600;color:var(--ink)}
 .wvaboutc{margin-top:16px}
+.wvlcbo{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(180deg,rgba(201,151,62,.10),rgba(201,151,62,.03)),var(--surface);border:1px solid rgba(201,151,62,.55);border-radius:16px;padding:12px 14px;margin:4px 0 12px}
+.wvlcbo-t{min-width:0}.wvlcbo-t b{display:block;font-family:var(--serif);font-size:26px;font-weight:700;line-height:1.15;color:var(--ink);margin-top:2px;font-variant-numeric:tabular-nums}
+.wvlcbo-t small{display:block;font-size:13px;color:var(--muted);margin-top:1px}
+.wvlcbo .btn{flex:none}
 .wvaboutc .wvclamp p{margin-top:6px}
 .wvaboutc .wvmore{color:var(--wgold)}
 .wvsec{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--wine);margin:16px 0 6px;font-family:var(--sans);font-weight:700}
@@ -6596,11 +6601,16 @@ function wineViewHTML(s){
   var ws=wineSections(w),sp=ws.specs;
   var hasTN=ws.look||ws.nose||ws.palate||ws.sense.length;
   var flav=wineFlavours([ws.look,ws.nose,ws.palate].concat(ws.sense).join('. '));
+  /* flavours named by the wine's maker or the LCBO come first */
+  var own=String(w.flavours||'').split(/\s*[,;\/]\s*/).map(function(x){return x.trim()}).filter(Boolean).map(function(x){return x.charAt(0).toUpperCase()+x.slice(1)});
+  if(own.length){var lo=own.map(function(x){return x.toLowerCase()});flav=own.concat(flav.filter(function(x){return lo.indexOf(String(x).toLowerCase())<0})).slice(0,8)}
+  var sugarTxt=w.sugar?String(w.sugar).replace(/\s*g\s*\/\s*l\b/i,' g/L')+' sugar':'';
   var pairs=ws.pairs.length?ws.pairs.join(', ').replace(/^./,function(c){return c.toUpperCase()}):ws.pairText;
   var region=w.region||sp.region||sp.appellation||sp.style||'';if(sp.country&&region&&region.indexOf(sp.country)<0)region+=' ('+sp.country+')';
-  var facts=wvFact('Winery',w.producer||sp.brand||sp.producer||sp.winery)+wvFact('Region / Style',region)+wvFact('Vintage',w.vintage||sp.vintage)+
+  var facts=wvFact('Winery',w.producer||sp.brand||sp.producer||sp.winery)+wvFact(w.style?'Region':'Region / Style',region)+wvFact('Vintage',w.vintage||sp.vintage)+
     wvFact('Category',(sp.type&&/wine|beer|cider|spirit/i.test(sp.type)?sp.type:/^(red|white|ros|sparkling|dessert|orange)/i.test(t[1])?t[1]+' Wine':t[1]||'').replace(/^./,function(c){return c.toUpperCase()}))+
-    wvFact('Grapes',w.grapes||sp.varietals||sp.varietal||sp.grapes||sp.grape,true);
+    wvFact('Grapes',w.grapes||sp.varietals||sp.varietal||sp.grapes||sp.grape,true)+
+    wvFact('Style',w.style,String(w.style||'').length>18)+wvFact('Sweetness',sugarTxt)+wvFact('Appellation',w.appellation)+wvFact('Bottle',w.size);
   var cellarRows=wvRow('stored','Stored',w.location)+wvRow('drink','Drink by',w.drinkBy);
   var title=(w.vintage&&String(w.name).indexOf(String(w.vintage))<0?w.vintage+' ':'')+w.name;
   var where=[w.producer&&normPlaceName(w.name).indexOf(normPlaceName(w.producer))<0?w.producer:'',w.region].filter(Boolean).join(' · ')||t[1];
@@ -6620,18 +6630,21 @@ function wineViewHTML(s){
     '<div class="wvqtyrow"><div><span>'+(qty?'In your cellar':'Finished')+'</span></div>'+
       '<div class="wvqbtns"><button class="btn small" data-action="cellar-dec" data-id="'+w.id+'"'+(qty?'':' disabled')+' aria-label="Remove a bottle">\u2212 Opened one</button>'+
       '<button class="btn small" data-action="cellar-inc" data-id="'+w.id+'" aria-label="Add a bottle">+ Add</button></div></div>'+
-    (hasTN||(ws.other.length&&w.notesSrc==='me')||pairs?'<h3 class="wvnh">Tasting Notes</h3>'+
+    (hasTN||own.length||(ws.other.length&&w.notesSrc==='me')||pairs?'<h3 class="wvnh">Tasting Notes</h3>'+
       (ws.look||ws.nose||ws.palate?'<div class="wvtn">'+wvTN('look','Appearance',ws.look)+wvTN('nose','Nose',ws.nose)+wvTN('palate','Palate',ws.palate)+'</div>':'')+
       (ws.sense.length?wvClamp('wvnp',ws.sense.join(' '),300):'')+
-      (flav.length?'<div class="wvflav">'+flav.map(function(f){return '<span>'+esc(f)+'</span>'}).join('')+'</div>':'')+
+      (flav.length?'<div class="wvflav">'+flav.map(function(f,i){return '<span'+(i<own.length?' class="own"':'')+'>'+esc(f)+'</span>'}).join('')+'</div>':'')+
       (pairs?'<div class="wvpairs"><span class="wvglab">Pairs with</span><p>'+esc(pairs)+'</p></div>':'')+
       (ws.other.length&&w.notesSrc==='me'?'<h4 class="wvsub2">Your notes</h4>'+wvClamp('wvnp',ws.other.join(' '),260):''):'')+
     (facts?'<h3 class="wvsec">Wine Details</h3><div class="wvfacts">'+facts+'</div>':'')+
+    (w.lcbo?'<div class="wvlcbo"><div class="wvlcbo-t"><span class="wvglab">At the LCBO</span>'+
+      (+w.lcboPrice?'<b>$'+(+w.lcboPrice).toFixed(2)+'</b>':'')+'<small>LCBO# '+esc(String(w.lcbo))+(w.size?' \u00b7 '+esc(w.size):'')+'</small></div>'+
+      '<a class="btn small" href="'+esc(lcboPageUrl(w.lcbo))+'" target="_blank" rel="noopener noreferrer">'+I.globe+'<span>View at LCBO</span></a></div>':'')+
     (cellarRows?'<h3 class="wvsec">In your cellar</h3><div class="wvlist">'+cellarRows+'</div>':'')+
     (!facts&&!cellarRows?'<div class="wvlist"><div class="wvrow"><span class="wvlab">Tap Edit to add grapes, region, price and more.</span></div></div>':'')+
     (function(){var ab=ws.about.concat(w.notesSrc==='me'?[]:ws.other);return ab.length?'<div class="wvaboutc"><span class="wvglab">About this wine</span>'+wvClamp('wvabout',ab.join(' '),200)+'</div>':''})()+
     '<div class="sheet-actions" style="justify-content:flex-start;flex-wrap:wrap;margin-top:12px">'+
-      (link?'<a class="btn" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+I.globe+'<span>'+esc(hostOfUrl(link)||'Web page')+'</span></a>':'')+
+      (link&&!(w.lcbo&&/lcbo\.com/i.test(link))?'<a class="btn" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+I.globe+'<span>'+esc(hostOfUrl(link)||'Web page')+'</span></a>':'')+
       (pl?'<button class="btn" data-action="cellar-visit" data-id="'+pl.id+'">'+I.pin+'<span>Visit '+esc(pl.name)+'</span></button>':'')+
       (wineNeeds(w)?'<button class="btn" data-action="cfill-one" data-id="'+w.id+'">\u2728 <span>Find more details</span></button>':'')+
     '</div>'+
@@ -6787,8 +6800,10 @@ function lcboPageUrl(sku){
 function lcboFields(o,sku){
   if(!o)return {};
   var f={},k=String(o.k||'').toLowerCase();
-  var notes=String(o.d||'').trim();if(o.f)notes+=(notes?' ':'')+'Flavours: '+o.f+'.';if(o.st)notes+=(notes?' ':'')+'Style: '+o.st+'.';
-  if(notes.length>=20)f.notes=notes;
+  var notes=String(o.d||'').trim();if(notes.length>=20)f.notes=notes;
+  if(o.f)f.flavours=o.f;if(o.st)f.style=o.st;if(o.s&&/\d/.test(o.s))f.sugar=o.s.replace(/\s+/g,' ');
+  if(o.ap)f.appellation=o.ap;if(o.sz)f.size=String(o.sz).replace(/\s*bottle$/i,'');
+  f.lcbo=String(sku);if(+o.p>0)f.lcboPrice=+o.p;
   if(o.v&&!/blend|^other/i.test(o.v))f.grapes=o.v;
   if(o.r)f.region=o.r;
   if(+o.a>0)f.abv=+o.a;
@@ -6799,7 +6814,7 @@ function lcboFields(o,sku){
   f.link=lcboPageUrl(sku);
   return f;
 }
-var LCBO_LABELS={notes:'description',grapes:'grapes',region:'region',abv:'alcohol',price:'price',type:'type',producer:'winery',link:'web page'};
+var LCBO_LABELS={notes:'description',grapes:'grapes',region:'region',abv:'alcohol',price:'price',type:'type',producer:'winery',link:'web page',flavours:'flavours',style:'style',sugar:'sugar',appellation:'appellation',size:'bottle size'};
 /* fills the add-wine form's empty details from an LCBO item */
 function lcboFillDraft(s,sku){
   if(!s||!sku)return;
@@ -6809,6 +6824,7 @@ function lcboFillDraft(s,sku){
     if(!o){s.lookup='lcbo';s.note='LCBO details for this wine aren\u2019t in the app yet; the picture is set.';renderSheet();return}
     keepWineForm();
     var d=s.draft||(s.draft={}),f=lcboFields(o,sku),got=[];s.auto=s.auto||{};
+    d.lcbo=f.lcbo;if(f.lcboPrice)d.lcboPrice=f.lcboPrice;delete f.lcbo;delete f.lcboPrice;
     Object.keys(f).forEach(function(k){
       var cur=d[k];
       if(cur===undefined||cur===null||cur===''||(k==='type'&&!s.typeTouched&&String(cur)===String(s.auto.type))){if(String(cur)!==String(f[k]))got.push(LCBO_LABELS[k]);d[k]=f[k];s.auto[k]=f[k]}
@@ -6820,13 +6836,16 @@ function lcboFillDraft(s,sku){
 /* wines already in the cellar with an LCBO picture: fill their empty details once */
 function lcboInfoCellar(){
   if(lcboInfoCellar.busy)return;
-  var todo=(S.cellar||[]).filter(function(w){return !w.lcboInfo&&lcboSkuOfImg(w.img)});
+  var todo=(S.cellar||[]).filter(function(w){return (w.lcboInfo||0)<2&&(w.lcbo||lcboSkuOfImg(w.img))});
   if(!todo.length)return;
   lcboInfoCellar.busy=true;var n=0;
   lcboLoad().catch(function(){}).then(function(){
-    return todo.reduce(function(p,w){return p.then(function(){var sku=lcboSkuOfImg(w.img);return lcboDetails(sku).then(function(o){
+    return todo.reduce(function(p,w){return p.then(function(){var sku=w.lcbo||lcboSkuOfImg(w.img);return lcboDetails(sku).then(function(o){
       if(!o)return; /* not read yet: try again another time */
-      var f=lcboFields(o,sku),got=0;w.lcboInfo=1;
+      var f=lcboFields(o,sku),got=0;
+      /* an earlier version added the flavours and style to the end of the description */
+      if(w.lcboInfo===1&&w.notes)w.notes=String(w.notes).replace(/\s*Flavours: [^.]*\.\s*/,' ').replace(/\s*Style: [^.]*\.\s*$/,'').trim();
+      w.lcboInfo=2;w.lcbo=f.lcbo;if(f.lcboPrice)w.lcboPrice=f.lcboPrice;delete f.lcbo;delete f.lcboPrice;got=1;
       Object.keys(f).forEach(function(k){if(k==='type')return;var cur=w[k];if(cur===undefined||cur===null||cur===''||(k==='abv'&&!(+cur))||(k==='price'&&!(+cur))){w[k]=f[k];got++}});
       if(got){w.updated=Date.now();n++}
     })})},Promise.resolve());
@@ -6893,6 +6912,9 @@ function wineSheetHTML(s){
     '<div class="fieldrow">'+field('cLoc','Where it\u2019s stored',d.location||'',{ph:'e.g. Rack B, top shelf'})+field('cDrinkBy','Drink by (year)',d.drinkBy||'',{type:'number',ph:'2028'})+'</div>'+
     '<div class="fieldrow">'+field('cGrapes','Grapes',d.grapes||'',{ph:'e.g. Cabernet Franc, Merlot'})+field('cRegion','Region',d.region||'',{ph:'e.g. Niagara Peninsula'})+'</div>'+
     '<div class="fieldrow">'+field('cAbv','Alcohol (%)',d.abv||'',{type:'number',ph:'12.5'})+'<div class="field"><label for="cRating">Your rating</label><select id="cRating">'+rateOpts+'</select></div></div>'+
+    '<div class="fieldrow">'+field('cStyle','Style',d.style||'',{ph:'e.g. Full-bodied & firm'})+field('cSugar','Sugar',d.sugar||'',{ph:'e.g. 6 g/L'})+'</div>'+
+    '<div class="fieldrow">'+field('cApp','Appellation',d.appellation||'',{ph:'e.g. VQA Niagara Peninsula'})+field('cSize','Bottle size',d.size||'',{ph:'e.g. 750 ml'})+'</div>'+
+    field('cFlav','Flavours',d.flavours||'',{ph:'e.g. Cherry, Vanilla, Spice'})+
     field('cNotes','About this wine',d.notes||'',{tag:'textarea',ph:'The description from the label or the winery: flavours, how it\u2019s made, food pairings\u2026'})+
     field('cLink','Web page',d.link||'',{type:'url',ph:'https://\u2026'})+
     (safeUrl(d.link)?'<p style="margin:-6px 0 12px"><a href="'+esc(safeUrl(d.link))+'" target="_blank" rel="noopener noreferrer">Open this page</a></p>':'')+
@@ -6909,7 +6931,7 @@ function readWineForm(){
   var num=function(id,int){var x=v(id);if(x==='')return '';var n=int?parseInt(x,10):parseFloat(x);return isFinite(n)?n:''};
   if(!$('#cName'))return null;
   return {name:v('cName'),producer:v('cProducer'),vintage:num('cVintage',true),type:v('cType')||'red',qty:Math.max(0,num('cQty',true)===''?1:num('cQty',true)),
-    price:(document.getElementById('cPrice')?num('cPrice'):(S.sheet&&S.sheet.draft&&S.sheet.draft.price)||''),location:v('cLoc'),drinkBy:num('cDrinkBy',true),rating:+v('cRating')||0,notes:v('cNotes'),barcode:v('cBarcode'),grapes:v('cGrapes'),region:v('cRegion'),abv:num('cAbv'),link:v('cLink')};
+    price:(document.getElementById('cPrice')?num('cPrice'):(S.sheet&&S.sheet.draft&&S.sheet.draft.price)||''),location:v('cLoc'),drinkBy:num('cDrinkBy',true),rating:+v('cRating')||0,notes:v('cNotes'),barcode:v('cBarcode'),grapes:v('cGrapes'),region:v('cRegion'),abv:num('cAbv'),link:v('cLink'),style:v('cStyle'),sugar:v('cSugar'),appellation:v('cApp'),size:v('cSize'),flavours:v('cFlav')};
 }
 function keepWineForm(){var s=S.sheet;if(!s||s.kind!=='wine')return;var f=readWineForm();if(f)s.draft=Object.assign({},s.draft,f)}
 function openWineSheet(id){
@@ -6928,6 +6950,7 @@ function saveWine(){
   /* whose words are the notes: the label's / web page's description, or your own */
   if(d.notes&&s.auto&&s.auto.notes&&String(d.notes)===String(s.auto.notes))w.notesSrc='auto';else if(d.notes&&(!w.notesSrc||(s.draft&&s.draft.notes!==d.notes)))w.notesSrc=s.auto&&s.auto.notes?'me':(w.notesSrc||'me');
   w.img=(s.draft&&s.draft.img)||w.img||'';
+  if(s.draft&&s.draft.lcbo){w.lcbo=s.draft.lcbo;if(s.draft.lcboPrice)w.lcboPrice=s.draft.lcboPrice;w.lcboInfo=2}
   w.cover=(s.draft&&s.draft.cover==='web'&&w.img)?'web':((s.draft&&s.draft.cover==='mine')?'mine':'');
   /* a web picture you didn't pick isn't kept with the wine */
   if(w.cover!=='web'&&s.draft&&s.draft.img&&s.draft.img===s.officialImg&&!s.fromCat&&!(s.draft.barcode&&s.lookup==='hit'))w.img='';
