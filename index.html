@@ -7471,6 +7471,7 @@ function catWriteMany(db,list){
   var FV=firebase.firestore.FieldValue,b=db.batch(),n=0;
   list.forEach(function(w){
     var id=catId(w);if(!id)return;
+    if(!catIsWine({name:w.name,type:w.type,desc:w.desc,grapes:w.grapes,vintage:w.vintage}))return;   /* the catalogue is for wines only */
     var e=catEntry(w,null);
     if(w.desc)e.desc=String(w.desc).slice(0,1500);
     if(+w.price>0&&+w.price<5000)e.price=Math.round(+w.price*100)/100;
@@ -8268,6 +8269,7 @@ function catPublish(w,s,isNew,quiet){
   if(!S.fbUser||!w||!w.name)return Promise.resolve(false);
   var id=catId(w);if(!id)return Promise.resolve(false);
   var e=catEntry(w,s);
+  if(!catIsWine(e))return Promise.resolve(false);   /* the catalogue is for wines only */
   return catDb().then(function(db){
     var FV=firebase.firestore.FieldValue;
     e.updated=FV.serverTimestamp();e.by=S.fbUser.uid;
@@ -8481,15 +8483,16 @@ function catInMine(c){
   return (S.cellar||[]).filter(function(w){return (k&&w.barcode&&bcKey(w.barcode)===k)||(!k&&normPlaceName([w.producer,w.name,w.vintage].join(' '))===n)})[0]||null;
 }
 /* the catalogue shows wines only: winery shop items (glasses, food, merch, event tickets), beer, cider and spirits are left out */
-var CAT_NOT=/\b(vodka|whisk(e)?y|bourbon|rum|gin|tequila|mezcal|brandy|cognac|liqueurs?|schnapps|grappa|moonshine|spirits?|beers?|lager|ales?|ipa|stout|porter|seltzers?|coolers?|soda|pop|juice|sauces?|mix(es)?|dressing|glass(es|ware)?|stemless|tumblers?|openers?|corkscrews?|corks?|cork cage|stoppers?|aerators?|decanters?|racks?|sofa|chairs?|vases?|funnels?|filters?|jars?|cartridges?|capsules?|yeast|kits?|shirts?|t-shirt|tee|hats?|mugs?|totes?|bags?|books?|cookbook|candles?|soaps?|sanitizer|gift ?cards?|per gallon|pick ?up only|sandwich(es)?|panini|wraps?|salads?|soups?|chili|pot pie|platters?|plates?|boards?|bowls?|menus?|lunch|breakfast|ceviche|flights?|enjoy box|sets?|rillettes|vermouth|sake|soju|carriers?|labels|tags?|pads?|corkers?|demos?|nights?|concerts?|celebration|trivia|pairings?|flavou?rings?|chips|acids?|balms?|zip|packages?|rules|stargazing|yoga|party|parties|wedding|graduation|cakes?|kindness|buckets?|gaskets?|pipettes?|chromatography|pickles?|orders?|takeout|distributors|paper|refills?|lids?|tanks?|housing|hoses?|pumps?|hydrometers?|thermometers?|cleaners?|wash|growlers?|bottles|pavilion|canopy|decor|beanie|granola|sausage|butter|collection|tapenade|pourers?|tickets?|entry|admission|events?|tastings?|class(es)?|membership|club|olives?|oils?|vinegars?|jams?|jell(y|ies)|chocolates?|cand(y|ies)|fudge|cheeses?|crackers?|popcorn|nuts|honey|syrup|coffee|tea|puzzles?|magnets?|ornaments?|blankets?|sweaters?|hoodies?|socks|aprons?|towels?|shipping|deposit|non-?alcoholic|dealcoholi[sz]ed|alcohol-free|0\.0%|gift (box|basket|set)|basket|subscription|donation|reservation|deposit|sticker|poster|print|card)\b/i;
+var CAT_NOT=/\b(vodka|whisk(e)?y|bourbon|rum|gin|tequila|mezcal|brandy|cognac|liqueurs?|schnapps|grappa|moonshine|spirits?|beers?|lager|ales?|ipa|stout|porter|seltzers?|coolers?|soda|pop|juice|sauces?|mix(es)?|dressing|glass(es|ware)?|stemless|tumblers?|openers?|corkscrews?|corks?|cork cage|stoppers?|aerators?|decanters?|racks?|sofa|chairs?|vases?|funnels?|filters?|jars?|cartridges?|capsules?|yeast|kits?|shirts?|t-shirt|tee|hats?|mugs?|totes?|bags?|books?|cookbook|candles?|soaps?|sanitizer|gift ?cards?|per gallon|pick ?up only|bouquets?|flowers?|wax|beads|sandwich(es)?|panini|wraps?|salads?|soups?|chili|pot pie|platters?|plates?|boards?|bowls?|menus?|lunch|breakfast|ceviche|flights?|enjoy box|sets?|rillettes|vermouth|sake|soju|carriers?|labels|tags?|pads?|corkers?|demos?|nights?|concerts?|celebration|trivia|pairings?|flavou?rings?|chips|acids?|balms?|zip|packages?|rules|stargazing|yoga|party|parties|wedding|graduation|cakes?|kindness|buckets?|gaskets?|pipettes?|chromatography|pickles?|orders?|takeout|distributors|paper|refills?|lids?|tanks?|housing|hoses?|pumps?|hydrometers?|thermometers?|cleaners?|wash|growlers?|bottles|pavilion|canopy|decor|beanie|granola|sausage|butter|collection|tapenade|pourers?|tickets?|entry|admission|events?|tastings?|class(es)?|membership|club|olives?|oils?|vinegars?|jams?|jell(y|ies)|chocolates?|cand(y|ies)|fudge|cheeses?|crackers?|popcorn|nuts|honey|syrup|coffee|tea|puzzles?|magnets?|ornaments?|blankets?|sweaters?|hoodies?|socks|aprons?|towels?|shipping|deposit|non-?alcoholic|dealcoholi[sz]ed|alcohol-free|0\.0%|gift (box|basket|set)|basket|subscription|donation|reservation|deposit|sticker|poster|print|card)\b/i;
 var CAT_WINE=/\b(wines?|vino|vin|ch[aâ]teau|domaine|cuv[eé]e|spumante|rouge|blanc|ros[eé]|red|white|sparkling|brut|bubbly|prosecco|champagne|cava|cr[eé]mant|port|sherry|madeira|ice ?wine|icewine|late harvest|sangria|mead|claret|meritage|cabernet|merlot|pinot|chardonnay|riesling|sauvignon|syrah|shiraz|zinfandel|malbec|tempranillo|sangiovese|nebbiolo|grenache|gamay|viognier|gew[uü]rztraminer|moscato|muscat|chenin|vidal|cayuga|fortified|marquette|frontenac|baco|chambourcin|catawba|concord|niagara|traminette|seyval|norton|petit verdot|carmen[eè]re|barbera|primitivo|albari[nñ]o|vermentino|torrontes|semillon|pinotage|lemberger|blaufr[aä]nkisch|cab franc|petite sirah|tannat|mourv[eè]dre|aglianico|montepulciano|lambrusco|dolcetto|gr[uü]ner)\b/i;
 var CAT_WINEDESC=/\b(palate|aromas?|tannins?|bouquet|notes of|sweetness level|semi-?sweet|off-?dry|varietal|% ?(abv|alc)|alc\.? ?\d)\b/i;
 function catIsWine(c){
   var nm=(c.name||'')+' ',desc=String(c.desc||'').slice(0,400),wineName=CAT_WINE.test(nm)||!!c.grapes;
   if(/^(beer|cider|spirit|other)$/i.test(c.type||''))return false;
+  if(/\$\s?\d/.test(nm))return false;   /* a price in the name: a shop listing, not a wine */
   /* barrel-aged wines ("Bourbon Barrel Red") are wines; "Bourbon" on its own is not */
   var nmClean=nm.replace(/\b(bourbon|whisk(e)?y|rum|brandy|gin|tequila)[ -](barrel|cask)\w*/ig,'').replace(/\b(barrel|cask)[ -](aged|finished)\b/ig,'');
-  if(CAT_NOT.test(nmClean)&&!(wineName&&!/\b(glass(es)?|glass pack|opener|stopper|aerator|decanter|rack|bags?|per gallon|pick ?up only|sandwich(es)?|panini|wraps?|salads?|soups?|chili|pot pie|platters?|plates?|boards?|bowls?|menus?|lunch|breakfast|ceviche|flights?|enjoy box|sets?|rillettes|gift basket|gift card|labels|carriers?|kits?|pads?|corkers?|chips|acids?|flavou?rings?|demos?|yoga|class|concerts?|trivia|tickets?|events?|tastings?|class|club|vinegar|jams?|jell|chocolates?|sauces?|mix|cheeses?|non-?alcoholic|dealcoholi[sz]ed|alcohol-free|book|candles?|soaps?|shirts?|hats?|mugs?)\b/i.test(nmClean)))return false;
+  if(CAT_NOT.test(nmClean)&&!(wineName&&!/\b(glass(es)?|glass pack|opener|stopper|aerator|decanter|rack|bags?|per gallon|pick ?up only|bouquets?|flowers?|wax|beads|sandwich(es)?|panini|wraps?|salads?|soups?|chili|pot pie|platters?|plates?|boards?|bowls?|menus?|lunch|breakfast|ceviche|flights?|enjoy box|sets?|rillettes|gift basket|gift card|labels|carriers?|kits?|pads?|corkers?|chips|acids?|flavou?rings?|demos?|yoga|class|concerts?|trivia|tickets?|events?|tastings?|class|club|vinegar|jams?|jell|chocolates?|sauces?|mix|cheeses?|non-?alcoholic|dealcoholi[sz]ed|alcohol-free|book|candles?|soaps?|shirts?|hats?|mugs?)\b/i.test(nmClean)))return false;
   if(c.type)return true;
   /* no wine type saved: needs a grape or wine style in the name, a vintage, grapes, or a description that talks like a wine */
   var specific=CAT_WINE.test(nm.replace(/\b(wines?|winery|vino|vin)\b/ig,''))||/\bwine\s*$/i.test(nm.trim());
@@ -8529,7 +8532,7 @@ function catalogSheetHTML(){
   catLoad(false);
   return '<div class="sheet-head"><h2 id="sheetTitle">Wine catalogue</h2><button class="btn icon" data-action="close" aria-label="Close">'+I.x+'</button></div>'+
     '<p class="note" style="margin-top:0">Every wine added to a FatRaisin cellar, shared by everyone who uses the app. Tap Add to put one in your cellar. Only the wine\u2019s details and description are shared, never anyone\u2019s bottles, prices, ratings or photos.</p>'+
-    (isOwner()?'<div class="sheet-actions" style="justify-content:flex-start;margin:0 0 10px"><button class="btn small" data-action="cimp-open">Add many wines from a spreadsheet</button></div>':'')+
+    (isOwner()?'<div class="sheet-actions" style="justify-content:flex-start;margin:0 0 10px;flex-wrap:wrap"><button class="btn small" data-action="cimp-open">Add many wines from a spreadsheet</button><button class="btn small" data-action="cat-clean">Remove everything that isn\u2019t a wine</button></div>':'')+
     '<div class="ctools"><input id="catSearch" type="search" placeholder="Search by name, winery, grape or barcode" value="'+esc(S.catSearch||'')+'" aria-label="Search the catalogue"></div>'+
     (!S.fbUser?'<p class="note">Sign in to share the wines in your cellar to the catalogue.</p>':
       (CAT.lastErr?'<div class="weblook"><p class="note" style="margin:0;color:var(--danger)">Your wines couldn\u2019t be shared: '+esc(CAT.lastErr)+'</p><div class="sheet-actions" style="justify-content:flex-start;margin-top:8px"><button class="btn small" data-action="cat-share">Try again</button></div></div>':''))+
@@ -8545,6 +8548,32 @@ function catAdd(id){
   if(d.img){S.sheet.webImgs=[d.img];S.sheet.officialImg=d.img}
   if(d.notes){S.sheet.auto.notes=d.notes;S.sheet.src.notes='web'}
   renderSheet();
+}
+/* owner: take everything that isn't a wine (food, shop items, spirits, tickets) out of the shared catalogue for good */
+function catCleanNonWines(){
+  if(!isOwner()||catCleanNonWines.busy)return;
+  catCleanNonWines.busy=true;toast('Checking the whole catalogue\u2026');
+  var bad=[];
+  catDb().then(function(db){
+    function page(after){
+      var q=db.collection('catalog').orderBy(firebase.firestore.FieldPath.documentId()).limit(500);if(after)q=q.startAfter(after);
+      return catTimed(q.get({source:'server'})).then(function(snap){
+        var last=null;snap.forEach(function(d){last=d;var x=d.data();if(!catIsWine(x))bad.push(d.id)});
+        return snap.size===500?page(last):null;
+      });
+    }
+    return page(null).then(function(){
+      if(!bad.length){toast('Everything in the catalogue is a wine.');return}
+      if(!confirm('Remove '+bad.length+' items that aren\u2019t wines (food, shop items, spirits, tickets) from the shared catalogue? Wines already in anyone\u2019s cellar stay there.'))return;
+      var i=0;
+      function next(){
+        if(i>=bad.length){toast('Removed '+bad.length+' items. The catalogue is wines only now.');CAT.at=0;CAT.list=null;if(S.sheet&&S.sheet.kind==='catalog'){renderSheet();catLoad(true)}return}
+        var b=db.batch();bad.slice(i,i+400).forEach(function(id){b.delete(db.collection('catalog').doc(id))});
+        return b.commit().then(function(){i+=400;toast('Removing\u2026 '+Math.min(i,bad.length)+' of '+bad.length);return next()});
+      }
+      return next();
+    });
+  }).catch(function(err){toast('Couldn\u2019t finish: '+(err&&err.message||''))}).then(function(){catCleanNonWines.busy=false});
 }
 function catDel(id){
   if(!isOwner())return;
@@ -10844,6 +10873,7 @@ document.addEventListener('click',function(ev){
     case 'cimp-run':cimpRun();break;
     case 'cimp-stop':CIMP.stop=true;toast('Stopping after the current group');break;
     case 'cat-del':catDel(id);break;
+    case 'cat-clean':catCleanNonWines();break;
     case 'cellar-view':S.sheet={kind:'wineview',id:id};renderSheet();break;
     case 'cfill-all':cellarFillAll();break;
     case 'cfill-one':cellarFillAll(id);break;
