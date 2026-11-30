@@ -6336,16 +6336,16 @@ function wineViewHTML(s){
     '<div class="wvqtyrow"><div><span>'+(qty?'In your cellar':'Finished')+'</span></div>'+
       '<div class="wvqbtns"><button class="btn small" data-action="cellar-dec" data-id="'+w.id+'"'+(qty?'':' disabled')+' aria-label="Remove a bottle">\u2212 Opened one</button>'+
       '<button class="btn small" data-action="cellar-inc" data-id="'+w.id+'" aria-label="Add a bottle">+ Add</button></div></div>'+
-    (hasTN||ws.other.length||pairs?'<h3 class="wvnh">Tasting Notes</h3>'+
+    (hasTN||(ws.other.length&&w.notesSrc==='me')||pairs?'<h3 class="wvnh">Tasting Notes</h3>'+
       (ws.look||ws.nose||ws.palate?'<div class="wvtn">'+wvTN('look','Appearance',ws.look)+wvTN('nose','Nose',ws.nose)+wvTN('palate','Palate',ws.palate)+'</div>':'')+
       (ws.sense.length?wvClamp('wvnp',ws.sense.join(' '),300):'')+
       (flav.length?'<div class="wvflav">'+flav.map(function(f){return '<span>'+esc(f)+'</span>'}).join('')+'</div>':'')+
       (pairs?'<div class="wvpairs"><span class="wvglab">Pairs with</span><p>'+esc(pairs)+'</p></div>':'')+
-      (ws.other.length?'<h4 class="wvsub2">Your notes</h4>'+wvClamp('wvnp',ws.other.join(' '),260):''):'')+
+      (ws.other.length&&w.notesSrc==='me'?'<h4 class="wvsub2">Your notes</h4>'+wvClamp('wvnp',ws.other.join(' '),260):''):'')+
     (facts?'<h3 class="wvsec">Wine Details</h3><div class="wvfacts">'+facts+'</div>':'')+
     (cellarRows?'<h3 class="wvsec">In your cellar</h3><div class="wvlist">'+cellarRows+'</div>':'')+
     (!facts&&!cellarRows?'<div class="wvlist"><div class="wvrow"><span class="wvlab">Tap Edit to add grapes, region, price and more.</span></div></div>':'')+
-    (ws.about.length?'<div class="wvaboutc"><span class="wvglab">About this wine</span>'+wvClamp('wvabout',ws.about.join(' '),200)+'</div>':'')+
+    (function(){var ab=ws.about.concat(w.notesSrc==='me'?[]:ws.other);return ab.length?'<div class="wvaboutc"><span class="wvglab">About this wine</span>'+wvClamp('wvabout',ab.join(' '),200)+'</div>':''})()+
     '<div class="sheet-actions" style="justify-content:flex-start;flex-wrap:wrap;margin-top:12px">'+
       (link?'<a class="btn" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+I.globe+'<span>'+esc(hostOfUrl(link)||'Web page')+'</span></a>':'')+
       (pl?'<button class="btn" data-action="cellar-visit" data-id="'+pl.id+'">'+I.pin+'<span>Visit '+esc(pl.name)+'</span></button>':'')+
@@ -6519,6 +6519,8 @@ function saveWine(){
   if(w){Object.assign(w,d,{updated:now})}
   else{w=Object.assign({id:'v'+now.toString(36)+Math.random().toString(36).slice(2,6),added:now,updated:now},d);S.cellar.unshift(w)}
   w.wid=matchPlace(w.producer)||matchPlace(w.name)||(s.draft&&s.draft.wid&&winery(s.draft.wid)?s.draft.wid:'')||'';
+  /* whose words are the notes: the label's / web page's description, or your own */
+  if(d.notes&&s.auto&&s.auto.notes&&String(d.notes)===String(s.auto.notes))w.notesSrc='auto';else if(d.notes&&(!w.notesSrc||(s.draft&&s.draft.notes!==d.notes)))w.notesSrc=s.auto&&s.auto.notes?'me':(w.notesSrc||'me');
   w.img=(s.draft&&s.draft.img)||w.img||'';
   w.cover=(s.draft&&s.draft.cover==='web'&&w.img)?'web':((s.draft&&s.draft.cover==='mine')?'mine':'');
   /* a web picture you didn't pick isn't kept with the wine */
@@ -7128,6 +7130,13 @@ function webImages(web,producerName,wineName){
 }
 /* Fill the form from every label photo read so far. A field is only changed if it's empty or still holds
    what an earlier photo put there, so anything typed by hand is kept. */
+function labelGrapes(txt){
+  var low=' '+String(txt||'').toLowerCase().normalize('NFC')+' ',hits=[];
+  VARIETIES.forEach(function(v){var i=low.indexOf(v[0]);if(i>=0)hits.push({n:v[0],i:i})});
+  hits.sort(function(a,b){return a.i-b.i||b.n.length-a.n.length});
+  var out=[];hits.forEach(function(h){if(!out.some(function(o){return o.indexOf(h.n)>=0||h.n.indexOf(o)>=0}))out.push(h.n)});
+  return out.map(function(g){return titleCase(g)}).join(', ');
+}
 function applyLabelResults(s){
   keepWineForm();
   var d=s.draft||(s.draft={});s.auto=s.auto||{};
@@ -7142,7 +7151,10 @@ function applyLabelResults(s){
     if(nm)r.name=titleCaseKeep(nm);else if(pr&&!r.name)r.name=titleCaseKeep(pr);
     if(pick('vintage'))r.vintage=pick('vintage');
     if(pick('type'))r.type=pick('type');
-    if(pick('grapes'))r.grapes=pick('grapes');
+    /* only real grape names count: the reader sometimes puts the appellation ("Toscana IGT Rosso") there */
+    var gtxt=ais.map(function(a){return [a.grapes||'',a.description||''].join(' ')}).join(' ');
+    var gfound=labelGrapes(pick('grapes'))||labelGrapes(gtxt);
+    if(gfound)r.grapes=gfound;
     var rg=[pick('region'),pick('country')].filter(Boolean).filter(function(v,i,a){return a.indexOf(v)===i}).join(', ');if(rg)r.region=rg;
     if(pick('abv'))r.abv=pick('abv');
     var ds=ais.map(function(a){return a.description||''}).sort(function(a,b){return b.length-a.length})[0];if(ds&&ds.length>=25)r.desc=ds;
@@ -7280,7 +7292,9 @@ function applyWebInfo(s,info,manual){
   if(tt.vintage)put('vintage',+tt.vintage,'vintage');
   if(info.price&&+info.price>0&&(!info.currency||/^(CAD|C\$)$/i.test(info.currency)||!/USD|EUR|GBP/i.test(info.currency)))put('price',Math.round(+info.price*100)/100,'price');
   var desc=String(info.description||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
-  if(desc.length>=30)put('notes',desc,'description');
+  /* a site's own advert line ("View … wine profile: explore …", "Shop … free shipping") isn't a description of the wine */
+  var ad=/^(view|shop|buy|discover|explore|browse|find|order|get|see|compare|read)\b/i.test(desc)||/\b(wine profile|free shipping|ships? (to|free)|add to cart|in stock|best price|compare prices|ratings? and reviews)\b/i.test(desc.slice(0,160));
+  if(desc.length>=30&&!ad)put('notes',desc,'description');
   var txt=(String(info.title||'')+' '+desc).toLowerCase(),gr=[];
   VARIETIES.forEach(function(v){var i=txt.indexOf(v[0]);if(i>=0)gr.push({v:v,i:i})});
   gr.sort(function(a,b){return a.i-b.i});
@@ -7363,7 +7377,7 @@ function catFillDraft(s,c){
   put('grapes',c.grapes,'grapes');put('region',c.region,'region');put('notes',c.desc,'description');
   if(sameVintage){put('abv',c.abv,'alcohol');put('link',c.link,'web page')}
   /* a professional picture from the wine's own website is used instead of the label photos */
-  if(c.img&&sameVintage&&!d.img){d.img=c.img;d.cover='web';s.auto.img=c.img;s.officialImg=c.img;filled.push('picture')}
+  if(c.img&&sameVintage&&!d.img){d.img=c.img;d.cover='web';s.auto.img=c.img;s.officialImg=c.img;s.webImgs=[c.img].concat((s.webImgs||[]).filter(function(u){return u!==c.img}));filled.push('picture')}
   s.webStatus={state:'found',site:'the FatRaisin catalogue',filled:filled};
   renderSheet();
   return c.desc&&sameVintage;
@@ -8448,10 +8462,12 @@ function wnPick(i){
   if(o.vintage&&!d.vintage)d.vintage=+o.vintage;if(o.abv&&+o.abv>0&&!d.abv)d.abv=+o.abv;
   if(o.barcode&&!d.barcode)d.barcode=o.barcode;
   if(o.link&&!d.link)d.link=o.link;
-  if(o.style&&!d.notes)d.notes=o.style.charAt(0).toUpperCase()+o.style.slice(1)+'.';
+  if(o.style&&!d.notes){d.notes=o.style.charAt(0).toUpperCase()+o.style.slice(1)+'.';s.auto=s.auto||{};s.auto.notes=d.notes}
   s.findQ='';WN.res=[];s.lookup='';
   s.note='Filled in from '+(WN_SRC[o.src]||'a wine list')+'. Add the vintage and anything else on the label, then check it over.';
   renderSheet();
+  /* then look up the description, grapes and picture by itself */
+  if(String(d.notes||'').length<40){s.webStatus=null;s.webKey=null;autoWebLookup(s)}
 }
 /* wine barcodes from BC's open product list, in their own file that loads only when a barcode is scanned */
 var BCW={p:null};
@@ -8610,7 +8626,7 @@ function catListInner2(){
   if(searching&&(CAT.sq!==q||!CAT.sres)){catSearchRun();if(!CAT.sres)return skelCards(3)}
   var full=searching?CAT.sres:CAT.list,list=searching?full:full.slice(0,CAT.show||CAT_PAGE);CAT.more=!searching&&full.length>list.length;
   if(!list.length)return '<p class="note">'+(searching?'No wines match \u201c'+esc(q)+'\u201d.':'The catalogue is empty so far. Wines appear here as people add them to their cellars.')+'</p>';
-  var foot=searching?(list.length>=200?'<p class="note">Showing the first 200 matches. Add more words to narrow it down.</p>':'<p class="note">'+plural(list.length,'match')+'</p>'):
+  var foot=searching?(list.length>=200?'<p class="note">Showing the first 200 matches. Add more words to narrow it down.</p>':'<p class="note">'+list.length+(list.length===1?' match':' matches')+'</p>'):
     (CAT.more?'<div class="catmore" id="catMoreSentinel"><button class="btn" data-action="cat-more">Show more wines ('+(full.length-list.length).toLocaleString()+' more)</button></div>':'<p class="note">That\u2019s every wine in the catalogue ('+list.length.toLocaleString()+').</p>');
   setTimeout(catWatchMore,50);
   return list.map(function(c){
@@ -8650,6 +8666,7 @@ function catAdd(id){
   if(d.img){S.sheet.webImgs=[d.img];S.sheet.officialImg=d.img}
   if(d.notes){S.sheet.auto.notes=d.notes;S.sheet.src.notes='web'}
   renderSheet();
+  if(!d.notes)autoWebLookup(S.sheet);
 }
 /* owner: take everything that isn't a wine (food, shop items, spirits, tickets) out of the shared catalogue for good */
 function catCleanNonWines(){
