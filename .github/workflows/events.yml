@@ -24,7 +24,15 @@ jobs:
         run: |
           git config user.name "FatRaisin event search"
           git config user.email "actions@users.noreply.github.com"
-          git add events-data.js
-          git diff --cached --quiet || git commit -m "Weekly events update"
-          git pull --rebase -q origin main
-          git push
+          # other jobs may have pushed meanwhile: take theirs, then put the new events file on top (never a merge conflict)
+          cp events-data.js "$RUNNER_TEMP/events-data.js"
+          for try in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp "$RUNNER_TEMP/events-data.js" events-data.js
+            git add events-data.js
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Weekly events update"
+            git push -q origin HEAD:main && exit 0
+            sleep 20
+          done
+          exit 1
