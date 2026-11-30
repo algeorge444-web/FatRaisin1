@@ -1,0 +1,29 @@
+name: Catalogue copy
+# Rebuilds catalog-snapshot.js: the shared wine catalogue (Firestore `catalog`) saved as one file the app loads in one go.
+# Runs every night just after Firebase's free daily reads reset (midnight Pacific). If Firebase says no, the old copy stays.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '40 8 * * *'
+  push:
+    branches: [main]
+    paths: ['tools/catalog-snapshot.mjs']
+permissions:
+  contents: write
+concurrency:
+  group: catalog-snapshot
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/catalog-snapshot.mjs
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add catalog-snapshot.js; git diff --cached --quiet && exit 0
+          git commit -m "Catalogue copy rebuilt"
+          git pull -q --rebase || true
+          git push || (git pull --rebase && git push)

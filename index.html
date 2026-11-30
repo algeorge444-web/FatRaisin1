@@ -8423,54 +8423,68 @@ function catSearchWords(q){
   return String(q||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2019']/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(function(w){return w.length>=2});
 }
 function catMatches(c,words){
-  var hay=' '+catKeywords(c).join(' ')+' ';
+  var hay=c._hay||(c._hay=' '+catKeywords(c).join(' ')+' ');
   return words.every(function(w){return hay.indexOf(' '+w.slice(0,15))>-1});
 }
 var CAT_PAGE=100;
-/* a catalogue request that hangs (it happens on iPhones after the app sat in the background) gives up after 15 seconds */
+/* a catalogue request that hangs (it happens on iPhones after the app sat in the background) gives up after 30 seconds */
 function catTimed(p){return Promise.race([p,new Promise(function(r,j){setTimeout(function(){j(new Error('slow'))},30000)})])}
+/* The catalogue comes from catalog-snapshot.js, a copy of it rebuilt on GitHub (tools/catalog-snapshot.mjs), loaded in
+   one go. Paging through the database 100 at a time was slow on iPhones and used up Firebase's free daily reads.
+   Only wines added since the copy was made are asked from the database. */
+var CAT_GONE_KEY='fr-cat-gone';
+function catGone(){try{return JSON.parse(localStorage.getItem(CAT_GONE_KEY)||'{}')}catch(e){return {}}}
+function catSnapshot(){
+  if(window.FR_CAT)return Promise.resolve(window.FR_CAT);
+  if(catSnapshot.p)return catSnapshot.p;
+  return catSnapshot.p=new Promise(function(res,rej){
+    var sc=document.createElement('script');sc.src='catalog-snapshot.js';sc.async=true;
+    sc.onload=function(){window.FR_CAT?res(window.FR_CAT):rej(new Error('empty'))};
+    sc.onerror=function(){catSnapshot.p=null;rej(new Error('offline'))};
+    document.head.appendChild(sc);
+  });
+}
 function catLoad(force){
   if(CAT.loading)return;
-  if(!force&&CAT.list&&Date.now()-CAT.at<5*60000)return;
+  if(!force&&CAT.list)return;
   CAT.loading=true;CAT.err='';
-  catDb().then(function(db){return catTimed(db.collection('catalog').orderBy('updated','desc').limit(CAT_PAGE).get({source:'server'}))})
-    .then(function(snap){CAT.list=[];CAT.lastSnap=null;snap.forEach(function(d){var x=d.data();x._id=d.id;CAT.list.push(x);CAT.lastSnap=d});CAT.more=CAT.list.length===CAT_PAGE;CAT.at=Date.now()})
-    .catch(function(err){CAT.err=/permission/i.test(err&&err.message||'')?'The catalogue is locked. The owner needs to update the Firebase rules.':/slow/.test(err&&err.message||'')?'The catalogue is taking too long to load.':'Couldn\u2019t load the catalogue. Check your connection.'})
-    .then(function(){CAT.loading=false;if(S.sheet&&S.sheet.kind==='catalog')renderSheet()});
+  catSnapshot().then(function(snap){
+    var gone=catGone();
+    CAT.all=snap.w.filter(function(x){return !gone[x._id]&&catIsWine(x)});
+    CAT.list=CAT.all;CAT.show=CAT_PAGE;CAT.at=Date.now();
+    CAT.loading=false;if(S.sheet&&S.sheet.kind==='catalog')renderSheet();
+    /* wines added since the copy was made: a small question to the database */
+    return catDb().then(function(db){
+      return catTimed(db.collection('catalog').where('updated','>',new Date(snap.at)).orderBy('updated','desc').limit(300).get());
+    }).then(function(qs){
+      var seen={},fresh=[];
+      qs.forEach(function(d){var x=d.data();x._id=d.id;seen[d.id]=1;if(!gone[d.id]&&catIsWine(x))fresh.push(x)});
+      if(!fresh.length&&!qs.size)return;
+      CAT.all=fresh.concat(CAT.all.filter(function(x){return !seen[x._id]}));CAT.list=CAT.all;
+      if(S.sheet&&S.sheet.kind==='catalog'&&!String(S.catSearch||'').trim()){var cl=$('#catList');if(cl)cl.innerHTML=catListInner()}
+    }).catch(function(){});
+  }).catch(function(){
+    CAT.err='Couldn’t load the catalogue. Check your connection.';CAT.loading=false;
+    if(S.sheet&&S.sheet.kind==='catalog')renderSheet();
+  });
 }
-/* the next page, when you scroll near the bottom or tap "Show more" */
+/* "Show more" just shows the next hundred: they're already on the phone */
 function catMore(){
-  if(CAT.loading||!CAT.more||!CAT.lastSnap)return;
-  CAT.loading=true;
-  catDb().then(function(db){return catTimed(db.collection('catalog').orderBy('updated','desc').startAfter(CAT.lastSnap).limit(CAT_PAGE).get({source:'server'}))})
-    .then(function(snap){var n=0,seen={};CAT.list.forEach(function(x){seen[x._id]=1});snap.forEach(function(d){n++;CAT.lastSnap=d;if(seen[d.id])return;var x=d.data();x._id=d.id;CAT.list.push(x)});CAT.more=n===CAT_PAGE})
-    .then(function(){CAT.moreErr=false;CAT.moreTries=0},function(err){CAT.moreErr=true;CAT.moreWhy=String(err&&(err.code||err.message)||err||'').slice(0,80);
-      /* try once more by itself before asking */
-      if((CAT.moreTries=(CAT.moreTries||0)+1)<2)setTimeout(function(){CAT.moreErr=false;catMore()},1500)})
-    .then(function(){CAT.loading=false;var cl=$('#catList');if(cl&&!String(S.catSearch||'').trim())cl.innerHTML=catListInner()});
+  if(!CAT.list)return;
+  CAT.show=(CAT.show||CAT_PAGE)+CAT_PAGE;
+  var cl=$('#catList');if(cl&&!String(S.catSearch||'').trim())cl.innerHTML=catListInner();
 }
-/* searching asks the database for one word, then checks the rest here */
+/* searching looks through the copy on the phone: instant, and no database reads */
 function catSearchRun(){
   var q=String(S.catSearch||'').trim(),words=catSearchWords(q);
   if(!words.length){CAT.sq='';CAT.sres=null;return}
   if(CAT.sq===q)return;
-  CAT.sq=q;CAT.sres=null;CAT.sbusy=true;
-  var digits=q.replace(/\D/g,''),key=words.slice().sort(function(a,b){return b.length-a.length})[0].slice(0,15);
-  var tok=++CAT.stok;
-  catDb().then(function(db){
-    var jobs=[db.collection('catalog').where('kw','array-contains',key).limit(200).get()];
-    if(digits.length>=8&&validBarcode(digits))jobs.push(db.collection('catalog').doc(catId({barcode:digits})).get());
-    return Promise.all(jobs);
-  }).then(function(r){
-    if(tok!==CAT.stok)return;
-    var out=[],seen={};
-    r[0].forEach(function(d){var x=d.data();x._id=d.id;if(!seen[d.id]&&catMatches(x,words)){seen[d.id]=1;out.push(x)}});
-    if(r[1]&&r[1].exists&&!seen[r[1].id]){var y=r[1].data();y._id=r[1].id;out.unshift(y)}
-    /* wines loaded already that haven't been indexed yet still show up */
-    (CAT.list||[]).forEach(function(x){if(!seen[x._id]&&catMatches(x,words)){seen[x._id]=1;out.push(x)}});
-    CAT.sres=out;
-  }).catch(function(){if(tok!==CAT.stok)return;CAT.sres=(CAT.list||[]).filter(function(x){return catMatches(x,words)})})
-    .then(function(){if(tok!==CAT.stok)return;CAT.sbusy=false;var cl=$('#catList');if(cl)cl.innerHTML=catListInner()});
+  CAT.sq=q;var digits=q.replace(/\D/g,''),out=[];
+  (CAT.all||[]).forEach(function(x){
+    if(out.length>=200)return;
+    if((digits.length>=8&&x.barcode&&String(x.barcode).replace(/\D/g,'').indexOf(digits)>=0)||catMatches(x,words))out.push(x);
+  });
+  CAT.sres=out;CAT.sbusy=false;
 }
 CAT.stok=0;
 function draftFromCat(c){
@@ -8497,6 +8511,16 @@ function catIsWine(c){
   /* colour words alone ("White Modern Vase") don't count for shop entries */
   var nameStyle=CAT_WINE.test(nm.replace(/\b(wines?|winery|vino|vin|red|white|ros[eé]|rouge|blanc|pink|dry|mead)(?![a-z])/ig,''))||/\b(red|white|ros[eé]|blanc|rouge)\s+(wine|blend)\b/i.test(nm)||/\bwine\s*$/i.test(nm.trim());
   if(CAT_NOT.test(nmClean)&&!(nameStyle&&!/\b(glass(es)?|glass pack|opener|stopper|aerator|decanter|rack|bags?|\d+ ?% ?off|discounts?|promo|pies?|cupcakes?|cookies?|trays?|baguettes?|breads?|scrapple|cookbooks?|find our wine|other wine|(port |wine |sherry )?barrel (bourbon|whisk(e)?y|rum|gin|vodka)|powders?|packets?|cultures?|agents?|extracts?|gelatin|isinglass|arabinol|liquagel|fermentation|fining|stabili[sz]ation|fillers?|burets?|bidules|capsules?|foils?|corks?|w\/ ?skins|\d+ ?l(?![a-z])|stain remover|vinaigrettes?|charms?|ketchup|ice cubes|savers?|jell(y|ies)|juices?|spices|sprays?|teas?|guides?|abcs|from scratch|eats|cherries|vacu-?vin|tap|heavy weight|flat bottom|closures?|wire hoods?|enzymes?|yeast|indicator|solution|phenolphthalein|cellaring tannin|reduless|pectic|cellaring wine|per gallon|pick ?up only|bouquets?|flowers?|wax|beads|sandwich(es)?|panini|wraps?|salads?|soups?|chili|pot pie|platters?|plates?|boards?|bowls?|menus?|lunch|breakfast|ceviche|flights?|enjoy box|sets?|rillettes|gift basket|gift card|labels|carriers?|kits?|pads?|corkers?|chips|acids?|flavou?rings?|demos?|yoga|class|concerts?|trivia|tickets?|events?|tastings?|class|club|vinegar|jams?|jell|chocolates?|sauces?|mix|cheeses?|non-?alcoholic|dealcoholi[sz]ed|alcohol-free|book|candles?|soaps?|shirts?|hats?|mugs?)\b/i.test(nmClean)))return false;
+  /* shop category pages and collections ("Dessert & Ports", "Creekbend Collection Wines", "Shop Our Wines") aren't one wine */
+  if(!c.barcode){
+    var nt=nm.trim(),path=String(c.link||'').replace(/^https?:\/\/[^\/]+/i,'').replace(/[?#].*$/,'').replace(/\/+$/,'').toLowerCase(),seg=path.split('/').pop()||'';
+    if(/\bseries( pack)?$/i.test(nt)||/\b(collections?|clubs?|cocktails?|shop|try our|our wines|award wines|favou?rites|gift (cards?|sets?|boxes?)|bundles?|samplers?|variety packs?)\b/i.test(nt))return false;
+    if(!c.vintage&&/\b(wines|moscatos|cabernets|merlots|chardonnays|rieslings|pinots|reds|whites|ros[eé]s|ports|semis|sweets)$/i.test(nt))return false;
+    if(/^[a-z ]+\s(&|and)\s[a-z ]+s$/i.test(nt)&&!c.vintage)return false;
+    if(/^(new|all|featured|bubbles|pink bubbles|dry|sweet|semi-?sweet|semi-?dry|dessert|semis|fruit|specialty|seasonal|library|current releases?)$/i.test(nt))return false;
+    if(/\/(collections?|product-category|product_cat|categories|category|shop-category)\//.test(path+'/')&&!/\/products?\//.test(path))return false;
+    if(/^(dry|sweet|semis?|semi-?sweet|semi-?dry|sparkling|dessert|reds?|whites?|ros[eé]s?|fruit|all|new|featured)$/.test(seg)&&/\/wines?(\/|$)/.test(path.slice(0,path.length-seg.length)))return false;
+  }
   /* entries copied from winery online shops (no barcode) need some sign of being a wine: shops list sandwiches and merch too */
   var evid=nameStyle||/^(\S+\s){0,2}(ros[eé]|red|white|blanc|rouge|bianco|rosso|rosado)\s*$/i.test(nm.trim())||!!c.vintage||!!c.grapes||CAT_WINEDESC.test(desc)||/\b(wines?|vintage|grapes?|barrel|vineyard|estate grown|bottled?|tasting notes|bodied|blend|semi-?sparkling|sangria|sweet red|sweet white|dry red|dry white|crisp|residual sugar|rs:)\b/i.test(desc);
   if(c.type)return !!c.barcode||evid;
@@ -8509,13 +8533,11 @@ function catListInner2(){
   if(CAT.err)return '<p class="note" style="color:var(--danger)">'+esc(CAT.err)+'</p><div class="sheet-actions" style="justify-content:flex-start"><button class="btn small" data-action="cat-retry">Try again</button></div>';
   if(!CAT.list)return skelCards(4);
   var q=String(S.catSearch||'').trim(),searching=catSearchWords(q).length>0;
-  if(searching&&(CAT.sbusy||CAT.sq!==q||!CAT.sres))return skelCards(3);
-  var list=(searching?CAT.sres:CAT.list).filter(catIsWine);
-  /* a page that was mostly shop items leaves few wines: fetch the next page straight away instead of looking empty */
-  if(!searching&&list.length<24&&CAT.more&&!CAT.moreErr){setTimeout(catMore,0);if(!list.length)return skelCards(4)}
+  if(searching&&(CAT.sq!==q||!CAT.sres)){catSearchRun();if(!CAT.sres)return skelCards(3)}
+  var full=searching?CAT.sres:CAT.list,list=searching?full:full.slice(0,CAT.show||CAT_PAGE);CAT.more=!searching&&full.length>list.length;
   if(!list.length)return '<p class="note">'+(searching?'No wines match \u201c'+esc(q)+'\u201d.':'The catalogue is empty so far. Wines appear here as people add them to their cellars.')+'</p>';
   var foot=searching?(list.length>=200?'<p class="note">Showing the first 200 matches. Add more words to narrow it down.</p>':'<p class="note">'+plural(list.length,'match')+'</p>'):
-    (CAT.more?'<div class="catmore"'+(CAT.moreErr?'':' id="catMoreSentinel"')+'><button class="btn" data-action="cat-more">'+(CAT.loading?'Loading\u2026':CAT.moreErr?'Couldn\u2019t load more. Try again':'Show more wines')+'</button>'+(CAT.moreErr&&CAT.moreWhy?'<p class="note" style="margin:6px 0 0">('+esc(CAT.moreWhy)+')</p>':'')+'</div>':'<p class="note">That\u2019s every wine in the catalogue ('+list.length+').</p>');
+    (CAT.more?'<div class="catmore" id="catMoreSentinel"><button class="btn" data-action="cat-more">Show more wines ('+(full.length-list.length).toLocaleString()+' more)</button></div>':'<p class="note">That\u2019s every wine in the catalogue ('+list.length.toLocaleString()+').</p>');
   setTimeout(catWatchMore,50);
   return list.map(function(c){
     var t=wtype(c.type),mine=catInMine(c),sub=[c.producer,c.vintage].filter(Boolean).join(' \u00b7 ');
@@ -8535,7 +8557,7 @@ function catWatchMore(){
   catWatchMore.obs.observe(el);
 }
 function catalogSheetHTML(){
-  if(!CAT.list||!S.catKeep)catLoad(false);S.catKeep=true;
+  if((!CAT.list&&!CAT.err)||!S.catKeep)catLoad(false);S.catKeep=true;
   return '<div class="sheet-head"><h2 id="sheetTitle">Wine catalogue</h2><button class="btn icon" data-action="close" aria-label="Close">'+I.x+'</button></div>'+
     '<p class="note" style="margin-top:0">Every wine added to a FatRaisin cellar, shared by everyone who uses the app. Tap Add to put one in your cellar. Only the wine\u2019s details and description are shared, never anyone\u2019s bottles, prices, ratings or photos.</p>'+
     (isOwner()?'<div class="sheet-actions" style="justify-content:flex-start;margin:0 0 10px;flex-wrap:wrap"><button class="btn small" data-action="cimp-open">Add many wines from a spreadsheet</button><button class="btn small" data-action="cat-clean">Remove everything that isn\u2019t a wine</button></div>':'')+
@@ -8558,34 +8580,33 @@ function catAdd(id){
 /* owner: take everything that isn't a wine (food, shop items, spirits, tickets) out of the shared catalogue for good */
 function catCleanNonWines(){
   if(!isOwner()||catCleanNonWines.busy)return;
-  catCleanNonWines.busy=true;toast('Checking the whole catalogue\u2026');
-  var bad=[];
-  catDb().then(function(db){
-    function page(after){
-      var q=db.collection('catalog').orderBy(firebase.firestore.FieldPath.documentId()).limit(500);if(after)q=q.startAfter(after);
-      return catTimed(q.get({source:'server'})).then(function(snap){
-        var last=null;snap.forEach(function(d){last=d;var x=d.data();if(!catIsWine(x))bad.push(d.id)});
-        return snap.size===500?page(last):null;
-      });
-    }
-    return page(null).then(function(){
-      if(!bad.length){toast('Everything in the catalogue is a wine.');return}
-      if(!confirm('Remove '+bad.length+' items that aren\u2019t wines (food, shop items, spirits, tickets) from the shared catalogue? Wines already in anyone\u2019s cellar stay there.'))return;
+  catCleanNonWines.busy=true;
+  catSnapshot().then(function(snap){
+    var gone=catGone(),bad=(snap.x||[]).filter(function(id){return !gone[id]});
+    (snap.w||[]).forEach(function(x){if(!gone[x._id]&&!catIsWine(x))bad.push(x._id)});
+    if(!bad.length){toast('Everything in the catalogue is a wine.');return}
+    if(!confirm('Remove '+bad.length.toLocaleString()+' items that aren’t wines (food, shop items, spirits, tickets) from the shared catalogue? Wines already in anyone’s cellar stay there.'))return;
+    return catDb().then(function(db){
       var i=0;
       function next(){
-        if(i>=bad.length){toast('Removed '+bad.length+' items. The catalogue is wines only now.');CAT.at=0;CAT.list=null;if(S.sheet&&S.sheet.kind==='catalog'){renderSheet();catLoad(true)}return}
-        var b=db.batch();bad.slice(i,i+400).forEach(function(id){b.delete(db.collection('catalog').doc(id))});
-        return b.commit().then(function(){i+=400;toast('Removing\u2026 '+Math.min(i,bad.length)+' of '+bad.length);return next()});
+        if(i>=bad.length){toast('Done: removed '+bad.length.toLocaleString()+' items. The catalogue is wines only now.');return}
+        var part=bad.slice(i,i+300),b=db.batch();part.forEach(function(id){b.delete(db.collection('catalog').doc(id))});
+        /* deleting doesn't count against the daily reads; each batch gets two minutes on a slow connection */
+        return Promise.race([b.commit(),new Promise(function(r,j){setTimeout(function(){j(new Error('slow connection'))},120000)})]).then(function(){
+          part.forEach(function(id){gone[id]=1});try{localStorage.setItem(CAT_GONE_KEY,JSON.stringify(gone))}catch(e){}
+          i+=part.length;toast('Removing… '+i.toLocaleString()+' of '+bad.length.toLocaleString());return next();
+        });
       }
       return next();
     });
-  }).catch(function(err){toast('Couldn\u2019t finish: '+(err&&err.message||''))}).then(function(){catCleanNonWines.busy=false});
+  }).catch(function(err){toast('Stopped part way: '+(err&&err.message||err)+'. Tap the button again to carry on.')}).then(function(){catCleanNonWines.busy=false});
 }
 function catDel(id){
   if(!isOwner())return;
   if(!confirm('Remove this wine from the shared catalogue? It stays in anyone\u2019s own cellar.'))return;
   catDb().then(function(db){return db.collection('catalog').doc(id).delete()}).then(function(){
-    CAT.list=(CAT.list||[]).filter(function(x){return x._id!==id});CAT.sres=CAT.sres&&CAT.sres.filter(function(x){return x._id!==id});toast('Removed from the catalogue');if(S.sheet&&S.sheet.kind==='catalog')renderSheet();
+    var g=catGone();g[id]=1;try{localStorage.setItem(CAT_GONE_KEY,JSON.stringify(g))}catch(e){}
+    CAT.all=(CAT.all||[]).filter(function(x){return x._id!==id});CAT.list=CAT.all;CAT.sres=CAT.sres&&CAT.sres.filter(function(x){return x._id!==id});toast('Removed from the catalogue');if(S.sheet&&S.sheet.kind==='catalog')renderSheet();
   }).catch(function(err){toast('Couldn\u2019t remove it: '+(err&&err.message||''))});
 }
 /* ----- owner: add many wines to the shared catalogue at once, from a spreadsheet (CSV or Excel) or pasted text ----- */
@@ -10872,7 +10893,7 @@ document.addEventListener('click',function(ev){
     case 'ig-retry':S.wineries.forEach(function(w){var g=S.ghours[w.id];if(g&&!placeIg(w))delete g.igTried});saveGHours();IGF.msg='';renderSheet();break;
     case 'about-open':S.sheet={kind:'about'};renderSheet();break;
     case 'cat-add':catAdd(id);break;
-    case 'cat-more':CAT.moreErr=false;CAT.moreTries=0;t.textContent='Loading\u2026';t.disabled=true;catMore();break;
+    case 'cat-more':catMore();break;
     case 'cimp-open':S.sheet={kind:'catimport'};renderSheet();break;
     case 'cimp-pick':var cf=$('#cimpFile');if(cf)cf.click();break;
     case 'cimp-paste':var cp=$('#cimpPaste');if(cp&&cp.value.trim()){CIMP.file='';var rr=cimpFromTable(parseDelimited(cp.value));CIMP.rows=rr.rows;CIMP.msg=rr.error||((rr.skipped?plural(rr.skipped,'row')+' without a wine name skipped. ':'')+(rr.warn||''));renderSheet()}else toast('Paste some rows first');break;
