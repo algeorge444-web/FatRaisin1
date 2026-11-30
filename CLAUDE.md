@@ -23,6 +23,7 @@ The owner is not a programmer: explain changes in plain language, and push finis
 - `privacy.html` and `terms.html` copy the text of `LEGAL_PRIVACY` / `LEGAL_TERMS` and `LEGAL_DATE` in index.html. When the policy changes, update index.html first, then rebuild those two pages from it.
 - Side menu style: `var MENU_STYLE='solid'` in index.html. The owner chose solid but wants the see-through frosted-glass version kept; set it to `'glass'` to switch.
 - The wine catalogue (Firestore `catalog`) is wines only (owner, Nov 29): `catIsWine()` in index.html hides non-wines, blocks them from being shared/imported, and the owner's "Remove everything that isn't a wine" button deletes them. Backup of the non-wine items (about 3,250): `tools/catalog-nonwine-backup.json.gz`.
+- The cellar's catalogue list loads from `catalog-snapshot.js` (`window.FR_CAT` = {at, w: wines, x: ids of non-wines}), rebuilt nightly by `.github/workflows/catalog-snapshot.yml` (`tools/catalog-snapshot.mjs`, uses `catIsWine()` from index.html; `node tools/catalog-snapshot.mjs saved.json` builds from a saved copy). Only entries newer than the copy are asked from Firestore; search runs on the phone. Firestore's free 50k reads/day ran out on Nov 29 from phones paging the catalogue; avoid whole-collection reads from the app.
 - Badges, the Secret Sip and the passport are worked out on the phone from the visitor's stamps; nothing extra is stored online.
 
 
