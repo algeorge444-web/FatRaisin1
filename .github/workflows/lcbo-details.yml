@@ -1,0 +1,54 @@
+name: LCBO wine details
+# Reads LCBO product pages for the wines in lcbo-wines.js (description, flavours, alcohol, region, grape, style,
+# sugar, price) into lcbo/00.js … lcbo/99.js, which the cellar uses to fill in empty details. Free.
+# First run reads every page; after that each week only new wines plus the 1,500 oldest are read again.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 11 * * 4'
+permissions:
+  contents: write
+concurrency:
+  group: lcbo-details
+  cancel-in-progress: false
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/lcbo-details.mjs --shard ${{ matrix.shard }} --of 8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lcbo-part-${{ matrix.shard }}
+          path: tools/lcbo/part-${{ matrix.shard }}.json
+          if-no-files-found: ignore
+          retention-days: 2
+  save:
+    needs: read
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/download-artifact@v4
+        with: { path: parts, pattern: lcbo-part-*, merge-multiple: true }
+      - run: |
+          mkdir -p tools/lcbo
+          cp parts/*.json tools/lcbo/ 2>/dev/null || true
+          git fetch -q origin main && git reset -q --hard origin/main
+          cp parts/*.json tools/lcbo/ 2>/dev/null || true
+          node tools/lcbo-details.mjs --merge
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add tools/lcbo/details.json.gz lcbo/; git diff --cached --quiet && exit 0
+          git commit -m "LCBO wine details updated"
+          git push || (git pull --rebase && git push)

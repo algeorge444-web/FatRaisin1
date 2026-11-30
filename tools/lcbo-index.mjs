@@ -15,11 +15,19 @@ else {
 const locs = [...xml.matchAll(/<loc>https:\/\/www\.lcbo\.com\/en\/([a-z0-9-]+-\d{3,7})<\/loc>/g)].map(m => m[1]);
 // not wine: beer, spirits, coolers, cider, gift sets and accessories
 const NOT = /\b(beer|lager|ale|ipa|stout|porter|pilsner|pils|radler|seltzer|cooler|vodka|whisky|whiskey|bourbon|scotch|rye|gin|rum|tequila|mezcal|brandy|cognac|armagnac|liqueur|schnapps|soju|sake|cider|mead|hard|cocktail|caesar|spritz-can|bitters|glass|glasses|decanter|opener|corkscrew|gift-card|gift-set|tumbler|shaker|mixer|tonic|soda|water|calvados|grappa|absinthe|ouzo|baijiu|shochu|amaro|aperitivo|vermouth-can|can|cans|pack|x-355|355|473)\b/;
+// products already read by lcbo-details that turned out not to be wine (beer, cans, spirits) are left out
+let notWine = new Set();
+try {
+  const zlib = await import('node:zlib');
+  const c = JSON.parse(zlib.gunzipSync(fs.readFileSync('tools/lcbo/details.json.gz')));
+  for (const [sku, o] of Object.entries(c)) if (o && !o.x && !((o.k || o.v) && !/\bcan\b/i.test(o.sz || ''))) notWine.add(sku);
+} catch (e) {}
 const seen = new Set(), out = [];
 for (const slug of locs) {
   if (seen.has(slug)) continue; seen.add(slug);
   const words = slug.replace(/-\d+$/, '').split('-');
   if (words.some(w => NOT.test(w))) continue;
+  if (notWine.has(/-(\d+)$/.exec(slug)[1])) continue;
   out.push(slug);
 }
 if (out.length < 3000) throw new Error('Only ' + out.length + ' LCBO wines found; not saving');
