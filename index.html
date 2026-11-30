@@ -1248,6 +1248,29 @@ div.eirow{cursor:default}
 .setgt{color:#8A5F1A}
 .choice.gold{border:1px solid rgba(92,16,39,.14);box-shadow:0 2px 8px -6px rgba(60,8,24,.35)}
 .choice.gold svg{color:#A47424}
+
+.stampshot{margin:8px 0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}.stampshot img{display:block;width:100%;max-height:340px;object-fit:cover}
+.medalcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+.medalcard .mct{font-family:var(--serif);font-size:16px}
+.medals{display:flex;justify-content:space-between;gap:4px;margin:8px 0 6px}
+.medals .md{flex:1;text-align:center;font-size:11px;color:var(--muted);line-height:1.25}.medals .md b{display:block;color:var(--ink);font-size:12px;margin-top:4px}
+.medals .md.off .medal{opacity:.35;filter:grayscale(1)}
+.medal{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:3px solid;font:700 15px var(--serif);vertical-align:middle}
+.medal.sm{width:22px;height:22px;border-width:2px;font-size:11px}
+.medal.m1{border-color:#A9683A;background:#F3D9C4;color:#7a4320}.medal.m2{border-color:#8E9AA6;background:#E9EDF1;color:#55606b}
+.medal.m3{border-color:#B8862B;background:#F7E3AE;color:#7a5513}.medal.m4{border-color:#6E8FA8;background:linear-gradient(135deg,#eef5fa,#cfe0ec);color:#3a5568}
+.tsl{list-style:none;padding:0;margin:8px 0}.tstop{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}.tstop:first-child{border-top:0}
+.tstop .ck{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;color:#fff;flex:none;margin-top:2px}.tstop .ck.on{background:#2f7d4a;border-color:#2f7d4a}
+.tsmain{flex:1;min-width:0;display:flex;flex-direction:column}.tsbtns{display:flex;flex-direction:column;gap:5px;align-items:flex-end;flex:none}
+.tsbtns .cam{font:600 12px var(--sans);color:var(--accent-text);border:1px solid var(--line);border-radius:99px;padding:4px 9px;background:var(--surface)}.tsbtns .cam.on{background:#2f7d4a;color:#fff;border-color:#2f7d4a}
+.perk{font-size:12px;color:var(--gold);margin-top:3px}.perk.off{color:var(--muted)}
+.chalban{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 10px}
+.tcard .tmedal{position:absolute;top:10px;right:10px;z-index:2}
+.tcard.tlock{background:linear-gradient(135deg,#1F2A44,#3E5480);color:#fff}.tcard.tlock .tq{position:absolute;top:10px;right:12px;font-size:28px}
+.mcount{display:flex;gap:14px;margin:4px 0 8px;font-weight:700}
+.ltdb .ltdi{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:26px;flex:none;border:3px dashed var(--gold);background:#FFF6DD}.ltdb .ltdi.off{filter:grayscale(.6);opacity:.7}
+.badge .ltdtag,.ltdtag{display:inline-block!important;width:auto!important;color:#fff!important;line-height:1.5;font:700 10px var(--sans);letter-spacing:.08em;color:#fff;background:#A3262F;border-radius:99px;padding:2px 7px;margin-bottom:3px;text-transform:uppercase}
+.collgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.coll{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px}.coll b{font-family:var(--serif);font-size:15px;display:block}
 </style>
 </head>
 <body>
@@ -1596,6 +1619,7 @@ function savePinOk(){try{localStorage.setItem(PINOKKEY,JSON.stringify(PINOK))}ca
   loadCellar();
   try{loadProfile()}catch(e){S.profile={}}
   try{loadVisited()}catch(e){S.visited={}}
+  try{loadPlay()}catch(e){S.play={};playFix()}
   /* old built-in events and events that have already happened are cleared away */
   (function(){
     var today=todayStr(),old={},before=S.events.length;OLD_SEED_EVENT_IDS.forEach(function(id){old[id]=1});
@@ -2288,6 +2312,11 @@ function checkOwnerHash(){
     try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}
     if(winery(pid)){S.detailEventId=null;S.detailId=pid;S.detailBack='home';render();window.scrollTo(0,0)}
     else if(US_PENDING)US_HASH='#p='+encodeURIComponent(pid);
+  }else if(location.hash.indexOf('#c=')===0){
+    var cr=decodeURIComponent(location.hash.slice(3));
+    try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}
+    if(US_PENDING){US_HASH='#c='+encodeURIComponent(cr);return}
+    setTimeout(function(){try{chalOpen(cr)}catch(e){}},300);
   }else if(location.hash.indexOf('#e=')===0){
     var id=decodeURIComponent(location.hash.slice(3));
     try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}
@@ -4734,6 +4763,7 @@ function fbApplyCloud(data){
   S.favorites=data.favorites||[];
   if(data.profile&&typeof data.profile==='object'&&(!S.profile||!S.profile.updated||(data.profile.updated||0)>S.profile.updated)){S.profile=data.profile;try{localStorage.setItem(PROFKEY,JSON.stringify(S.profile))}catch(e){}}
   if(data.visited&&typeof data.visited==='object'){S.visited=Object.assign({},data.visited,S.visited||{});try{localStorage.setItem(VISKEY,JSON.stringify(S.visited))}catch(e){}}
+  if(data.play)try{playMerge(data.play)}catch(e){}
   if(Array.isArray(data.attending)){var at={};(S.attending||[]).concat(data.attending).forEach(function(x){at[x]=1});S.attending=Object.keys(at);try{localStorage.setItem(ATKEY,JSON.stringify(S.attending))}catch(e){}}
   if(Array.isArray(data.cellar)){
     var cb={};(S.cellar||[]).forEach(function(w){cb[w.id]=w});
@@ -4769,6 +4799,7 @@ function fbPushNow(){
     attending:S.attending||[],
     profile:S.profile||{},
     visited:S.visited||{},
+    play:S.play||{},
     updated:Date.now()
   }).catch(function(e){S.fbSyncErr='Could not save to your account: '+e.message});
 }
@@ -4997,7 +5028,9 @@ function isVisited(id){return !!(S.visited&&S.visited[id])}
 function toggleVisited(id){
   S.visited=S.visited||{};
   var w=winery(id);if(!w)return;
-  if(S.visited[id]){delete S.visited[id];saveVisited();render();toast('Removed from your passport');return}
+  if(S.visited[id]){if(!confirm('Take '+w.name+' out of your passport?'))return;delete S.visited[id];saveVisited();render();toast('Removed from your passport');return}
+  /* a stamp needs a photo of the building or the sign */
+  if(typeof openStamp==='function'){openStamp(id,'stamp');return}
   var bBefore=badgesEarned();
   S.visited[id]=todayStr();saveVisited();render();stampThunk(w);announceBadges(bBefore);
   if(LM.ready&&LM.markers[id])LM.markers[id].setIcon(markerIconFor(w));
@@ -9828,6 +9861,299 @@ function fallEventsByPlace(){
 THEME_TRAILS.unshift({id:'theme-fall',name:'Fall for the Pour',kick:'Seasonal',emoji:'🍁',blurb:'Harvest celebrations and seasonal releases coming up at places near you this fall.',seasonal:true,
   test:function(w){return !!fallEventsByPlace()[w.id]}});
 
+/* ===== Play: stamp photos, trail medals, photo missions, secret trails, limited-edition badges, regional collections,
+   friend challenges and perks. Everything here is worked out on the phone; photos are kept on the phone (IndexedDB). ===== */
+var PLAYKEY='cellardoor:play:v1';
+function loadPlay(){try{S.play=JSON.parse(localStorage.getItem(PLAYKEY))||{}}catch(e){S.play={}}playFix()}
+function playFix(){var p=S.play=S.play||{};['visits','shots','medals','ltd','chal'].forEach(function(k){if(!p[k]||typeof p[k]!=='object')p[k]={}})}
+function savePlay(){playFix();try{localStorage.setItem(PLAYKEY,JSON.stringify(S.play))}catch(e){}try{fbPushDebounced()}catch(e){}}
+/* the cloud copy and this phone's copy are combined, never one replacing the other */
+function playMerge(c){
+  playFix();if(!c||typeof c!=='object')return;var p=S.play;
+  ['visits','shots'].forEach(function(k){var src=c[k]||{};Object.keys(src).forEach(function(id){var a=(p[k][id]||[]).concat(src[id]||[]),seen={};p[k][id]=a.filter(function(x){if(seen[x])return false;seen[x]=1;return true})})});
+  Object.keys(c.medals||{}).forEach(function(id){var m=c.medals[id],l=p.medals[id];if(m&&(!l||(m.l||0)>(l.l||0)))p.medals[id]=m});
+  ['ltd','chal'].forEach(function(k){Object.keys(c[k]||{}).forEach(function(id){if(!p[k][id])p[k][id]=c[k][id]})});
+  try{localStorage.setItem(PLAYKEY,JSON.stringify(p))}catch(e){}
+}
+/* every day a place was stamped or checked into */
+function visitDays(id){var d=((S.play&&S.play.visits&&S.play.visits[id])||[]).slice();if(S.visited&&S.visited[id]&&d.indexOf(S.visited[id])<0)d.push(S.visited[id]);return d}
+/* stamp photos live on the phone, in its own small database */
+var SHOTDB=null;
+function shotDb(){
+  if(SHOTDB)return SHOTDB;
+  SHOTDB=new Promise(function(res,rej){
+    try{var r=indexedDB.open('fatraisin-shots',1);
+      r.onupgradeneeded=function(){var db=r.result;if(!db.objectStoreNames.contains('shots')){var st=db.createObjectStore('shots',{autoIncrement:true});st.createIndex('pid','pid')}};
+      r.onsuccess=function(){res(r.result)};r.onerror=function(){SHOTDB=null;rej(r.error)};
+    }catch(e){SHOTDB=null;rej(e)}
+  });
+  return SHOTDB;
+}
+function shotAdd(pid,kind,img){return shotDb().then(function(db){return new Promise(function(res,rej){var tx=db.transaction('shots','readwrite');tx.objectStore('shots').add({pid:pid,kind:kind,at:Date.now(),img:img});tx.oncomplete=function(){res(true)};tx.onerror=function(){rej(tx.error)}})})}
+function shotList(pid){return shotDb().then(function(db){return new Promise(function(res){var out=[],rq=db.transaction('shots').objectStore('shots').index('pid').openCursor(IDBKeyRange.only(pid));rq.onsuccess=function(){var c=rq.result;if(c){out.push(c.value);c.continue()}else res(out)};rq.onerror=function(){res([])}})}).catch(function(){return []})}
+var SHOT_KINDS=[['sign','The sign'],['building','The building'],['vineyard','The vineyard'],['room','Tasting room']];
+function shotKindName(k){var x=SHOT_KINDS.filter(function(s){return s[0]===k})[0];return x?x[1]:'Photo'}
+
+/* ----- stamping: Been here asks for a photo of the building or the sign ----- */
+function openStamp(id,mode,kind){
+  var w=winery(id);if(!w)return;
+  S.sheet={kind:'stamp',id:id,mode:mode||'stamp',shotKind:kind||'sign',back:S.sheet&&S.sheet.kind==='trail'?S.sheet:null};renderSheet();
+}
+function stampSheetHTML(s){
+  var w=winery(s.id);if(!w)return '';
+  var title=s.mode==='mission'?'Photo mission':s.mode==='again'?'Check in again':'Stamp your passport';
+  var lead=s.mode==='mission'?'Snap '+esc(shotKindName(s.shotKind).toLowerCase())+' at <b>'+esc(w.name)+'</b> to finish this mission.':
+    s.mode==='again'?'Back at <b>'+esc(w.name)+'</b>? Snap the building or the sign to check in today. It counts towards one-day trail medals.':
+    'Snap the building or the sign at <b>'+esc(w.name)+'</b> to stamp it in your passport.';
+  return '<div class="sheet-head"><h2 id="sheetTitle">'+title+'</h2><button class="btn icon" data-action="stamp-cancel" aria-label="Close">'+I.x+'</button></div>'+
+    '<p style="margin-top:0">'+lead+'</p>'+
+    '<div class="field"><label>What’s in the photo?</label><div class="cfilters" role="group" aria-label="What is in the photo">'+SHOT_KINDS.map(function(k){return '<button class="cchip" data-action="stamp-kind" data-val="'+k[0]+'" aria-pressed="'+(s.shotKind===k[0])+'">'+esc(k[1])+'</button>'}).join('')+'</div></div>'+
+    (s.img?'<div class="stampshot"><img src="'+esc(s.img)+'" alt="Your photo"></div>':'')+
+    '<input type="file" id="stampIn" accept="image/*" capture="environment" hidden>'+
+    '<div class="sheet-actions" style="flex-wrap:wrap">'+
+      (s.img?'<button class="btn" data-action="stamp-photo">Retake</button><button class="btn primary" data-action="stamp-save"'+(s.busy?' disabled':'')+'>'+(s.mode==='mission'?'Done':'Stamp it')+'</button>':
+        '<button class="btn primary" data-action="stamp-photo">'+CAM_ICON+'<span>Take the photo</span></button>')+
+    '</div>'+
+    '<p class="note">'+(isSignedIn()&&lbOn()?'Your photo is sent to FatRaisin so the place can get a photo in the app. Please keep people out of it.':'Your photo stays on this phone.')+'</p>';
+}
+function isSignedIn(){return !!(FB.auth&&FB.auth.currentUser)}
+function stampPhotoPicked(file){
+  var s=S.sheet;if(!s||s.kind!=='stamp'||!file)return;
+  s.busy=true;renderSheet();
+  imageToJpeg(file,1100,.8).then(function(du){if(S.sheet!==s)return;s.img=du;s.busy=false;renderSheet()})
+    .catch(function(){s.busy=false;renderSheet();toast('That photo couldn’t be opened. Try again.')});
+}
+function stampSave(){
+  var s=S.sheet;if(!s||s.kind!=='stamp'||!s.img)return;
+  var id=s.id,w=winery(id),today=todayStr(),kind=s.shotKind||'sign',first=!isVisited(id);
+  var bBefore=badgesEarned(),mBefore=JSON.stringify(S.play.medals);
+  playFix();
+  var v=S.play.visits[id]=S.play.visits[id]||[];if(v.indexOf(today)<0)v.push(today);
+  var k=S.play.shots[id]=S.play.shots[id]||[];if(k.indexOf(kind)<0)k.push(kind);
+  if(first){S.visited=S.visited||{};S.visited[id]=today;saveVisited()}
+  ltdCheck(id,today);
+  savePlay();
+  shotAdd(id,kind,s.img).catch(function(){});
+  try{lbAfterStamp(id,kind,s.img)}catch(e){}
+  var back=s.back;S.sheet=back||null;renderSheet();render();
+  if(first){stampThunk(w);if(LM.ready&&LM.markers[id])LM.markers[id].setIcon(markerIconFor(w))}
+  announceBadges(bBefore);medalCheck(mBefore);
+  var n=Object.keys(S.visited).length;
+  toast(s.mode==='mission'?'📸 Mission done!':first?'Stamped! '+n+' place'+(n===1?'':'s')+' in your passport':'Checked in today');
+}
+
+/* ----- trail medals ----- */
+var MEDALS=[['','',''],['bronze','Bronze','B'],['silver','Silver','S'],['gold','Gold','G'],['platinum','Platinum','P']];
+/* each stop gets a photo mission: the sign, the vineyard (wineries) or the tasting room */
+function stopMission(t,w){var opts=isWineType(w)?['sign','vineyard','room']:['sign','room'];return opts[hashNum(String(t.id)+w.id)%opts.length]}
+function missionDone(t,w){var k=(S.play.shots&&S.play.shots[w.id])||[],m=stopMission(t,w);return k.indexOf(m)>-1||(m==='sign'&&k.indexOf('building')>-1)}
+function trailProgress(x){
+  playFix();var st=x.stops,n=st.length,got=st.filter(function(w){return isVisited(w.id)}).length;
+  var level=got>=Math.ceil(n/2)&&got?1:0;
+  if(got===n&&n)level=2;
+  var day='';
+  if(level===2){
+    var days={};st.forEach(function(w){visitDays(w.id).forEach(function(d){days[d]=(days[d]||0)+1})});
+    Object.keys(days).forEach(function(d){if(days[d]===n)day=d});
+    if(day)level=3;
+  }
+  var mis=st.filter(function(w){return missionDone(x.t,w)}).length;
+  if(level===3&&mis===n)level=4;
+  return {n:n,got:got,level:level,day:day,mis:mis};
+}
+function medalOf(id){var m=S.play&&S.play.medals&&S.play.medals[id];return m?m.l||0:0}
+function medalHTML(level,small){if(!level)return '';var m=MEDALS[level];return '<span class="medal m'+level+(small?' sm':'')+'" title="'+m[1]+' medal" aria-label="'+m[1]+' medal">'+m[2]+'</span>'}
+/* all trails someone can see, so medals can be checked after each stamp */
+function allTrailsForMedals(){
+  var mode=trailMode(),out=[];
+  try{out=out.concat(trailsAvailable(),funTrailsAvailable(mode),themeTrailsAvailable(mode),weeklyLetterTrails(mode,6),secretTrailsOpen(),chalTrails())}catch(e){}
+  return out;
+}
+function medalCheck(before){
+  playFix();var won=[];
+  allTrailsForMedals().forEach(function(x){
+    if(!x||!x.t||!x.stops||!x.stops.length)return;
+    var p=trailProgress(x),old=medalOf(x.t.id);
+    if(p.level>old){S.play.medals[x.t.id]={l:p.level,n:x.t.name,at:todayStr(),s:x.stops.map(function(w){return w.id})};won.push([p.level,x.t.name])}
+  });
+  if(won.length){savePlay();won.sort(function(a,b){return b[0]-a[0]});
+    setTimeout(function(){toast((won[0][0]>=3?'🥇 ':won[0][0]===2?'🥈 ':'🥉 ')+MEDALS[won[0][0]][1]+' medal: '+won[0][1]+(won.length>1?' (+'+(won.length-1)+' more)':''))},2600)}
+}
+function trailsDone(){var n=0;Object.keys((S.play&&S.play.medals)||{}).forEach(function(k){if((S.play.medals[k].l||0)>=2&&!/^secret-/.test(k))n++});return n}
+function medalCardHTML(x){
+  var p=trailProgress(x),lv=Math.max(p.level,medalOf(x.t.id));
+  var rules=[[1,'Bronze','Half the stops'],[2,'Silver','Every stop'],[3,'Gold','All in one day'],[4,'Platinum','+ every photo mission']];
+  var next=lv>=4?'Platinum! Every stop, one day, every photo mission.':
+    lv===3?'Gold! Finish the photo missions ('+p.mis+' of '+p.n+') for Platinum.':
+    lv===2?'Silver! Stamp or check in at all '+p.n+' on the same day for Gold.':
+    lv===1?'Bronze! '+(p.n-p.got)+' more stop'+(p.n-p.got===1?'':'s')+' for Silver.':
+    'Stamp '+Math.ceil(p.n/2)+' of the '+p.n+' stops for Bronze.';
+  var pct=Math.round(((Math.min(p.got,p.n)/p.n)*2+(lv>=3?1:0)+(p.mis/p.n))*25);
+  return '<div class="medalcard"><b class="mct">Your medal</b><div class="medals">'+rules.map(function(r){return '<div class="md'+(lv>=r[0]?'':' off')+'">'+medalHTML(r[0])+'<b>'+r[1]+'</b><span>'+r[2]+'</span></div>'}).join('')+'</div>'+
+    '<div class="bprog"><i style="width:'+Math.max(3,Math.min(100,pct))+'%"></i></div><p class="note" style="margin:4px 0 0">'+esc(next)+'</p></div>';
+}
+function trailStopRowHTML(x,w){
+  var on=isVisited(w.id),m=stopMission(x.t,w),md=missionDone(x.t,w),today=visitDays(w.id).indexOf(todayStr())>-1;
+  return '<li class="tstop"><span class="ck'+(on?' on':'')+'" aria-hidden="true">'+(on?'✓':'')+'</span>'+
+    '<div class="tsmain"><button class="hlink" data-action="viewplace" data-id="'+w.id+'" style="margin:0;text-align:left">'+esc(w.name)+'</button><span class="note">'+esc(w.type==='winery'||!w.type?'Winery':w.type.charAt(0).toUpperCase()+w.type.slice(1))+(w.area?' · '+esc(String(w.area).replace(/,\s*[A-Z]{2}$/,'')):'')+'</span>'+perkLineHTML(w,x)+'</div>'+
+    '<div class="tsbtns">'+(on?(today?'':'<button class="btn small" data-action="stamp-again" data-id="'+w.id+'">Check in</button>'):'<button class="btn small primary" data-action="visit-toggle" data-id="'+w.id+'">Been here</button>')+
+    '<button class="cam'+(md?' on':'')+'" data-action="stamp-mission" data-id="'+w.id+'" data-val="'+m+'"'+(md?' disabled':'')+' aria-label="Photo mission: '+esc(shotKindName(m))+'">📷 '+esc(shotKindName(m).replace(/^The /,''))+(md?' ✓':'')+'</button></div></li>';
+}
+/* ----- secret trails: hidden until you've finished (Silver or better) enough other trails ----- */
+var SECRET_TRAILS=[
+ {id:'secret-cellar',need:2,name:'Cellar Door Society',emoji:'🗝️',blurb:'Small, family-run places most people drive right past. Unlocked because you finished 2 trails.',
+  test:function(w){return hasTag(w,'h')||/\b(family|farm|homestead|estate cellars|cellars)\b/i.test(w.name)}},
+ {id:'secret-roads',need:4,name:'The Road Less Poured',emoji:'🧭',blurb:'Places with no other trail running through them. Unlocked because you finished 4 trails.',
+  test:function(w){return !(TRAILMEMO.use&&TRAILMEMO.use[w.id])}},
+ {id:'secret-collector',need:6,name:'The Collector’s Cut',emoji:'💎',blurb:'A winery, a brewery, a cidery and a distillery close together: the full set. Unlocked because you finished 6 trails.',
+  mix:true,test:function(w){return true}}
+];
+function secretTrailsAll(){
+  var mode=trailMode(),done=trailsDone();
+  return SECRET_TRAILS.map(function(f){
+    var open=done>=f.need||medalOf(f.id)>0,st=[];
+    if(open){
+      if(f.mix){
+        var near=funStops(function(w){return !isWineType(w)},'mix',f.id+'-o');
+        var vines=funStops(function(w){return isWineType(w)&&near.length&&haversineKm(near[0],w)<15},'wine',f.id+'-w');
+        var seen={},pick=[];vines.slice(0,2).concat(near).forEach(function(w){var t=w.type||'winery';if(pick.length<5&&(!seen[t]||pick.length>=4)){pick.push(w);seen[t]=1}});
+        st=pick.length>=3?pick:[];
+      }else st=funStops(function(w){return inCountry(w)&&f.test(w)},mode,f.id);
+    }
+    var x={t:Object.assign({fun:true,secret:true,area:'',prov:''},f),stops:st,open:open};
+    if(st.length){x.t.area=String(st[0].area||'').replace(/,\s*[A-Z]{2}$/,'');x.t.prov=provOf(st[0]);if(!fitTrail(x))x.stops=[]}
+    return x;
+  });
+}
+function secretTrailsOpen(){return secretTrailsAll().filter(function(x){return x.open&&x.stops.length>=3})}
+function secretCardHTML(x){
+  if(x.open&&x.stops.length>=3)return trailCardHTML(x,'Unlocked · Secret trail');
+  var done=trailsDone();
+  return '<button class="tcard tlock" data-action="secret-locked" data-val="'+x.t.need+'"><span class="tq" aria-hidden="true">🔒</span><span class="tk">Secret trail</span><b>'+(x.open?esc(x.t.name):'???')+'</b>'+
+    '<small>'+(x.open?'Not enough places near you yet':'Finish '+x.t.need+' trails to unlock · '+Math.min(done,x.t.need)+' of '+x.t.need)+'</small></button>';
+}
+
+/* ----- limited-edition badges: stamp a place on the day it hosts a festival or seasonal event ----- */
+var LTD=[
+ {id:'icewine',name:'Icewine Festival',emoji:'❄️',re:/ice ?wine (festival|fest|celebration|village|weekend)|icewine/i},
+ {id:'grapewine',name:'Grape & Wine Festival',emoji:'🍇',re:/grape (and|&) wine|wine (and|&) food festival|wine festival|winefest/i},
+ {id:'harvest',name:'Harvest Season',emoji:'🍂',re:/harvest|crush|grape stomp|stomp/i},
+ {id:'oktober',name:'Oktoberfest',emoji:'🥨',re:/okto?berfest/i},
+ {id:'holiday',name:'Holiday Sips',emoji:'🎄',re:/holiday|christmas|festive|winter wonderland|ugly sweater|santa/i},
+ {id:'sweet',name:'Sweetheart Sips',emoji:'💘',re:/valentine/i},
+ {id:'release',name:'Release Party',emoji:'🍾',re:/release (party|weekend|day|celebration)|new release|barrel tasting/i},
+ {id:'cider',name:'Cider Week',emoji:'🍎',re:/cider (week|fest|festival|days)/i},
+ {id:'beerfest',name:'Craft Beer Fest',emoji:'🍺',re:/beer (fest|festival|week)|brewfest|craft beer (fest|week)/i}
+];
+function ltdMatch(e){if(!e||!e.title)return null;for(var i=0;i<LTD.length;i++)if(LTD[i].re.test(e.title))return LTD[i];return null}
+/* on a stamp: does this place have a matching event today? */
+function ltdCheck(id,day){
+  playFix();
+  (S.events||[]).forEach(function(e){
+    if(!e||e.date!==day||placeAlias(e.wid)!==id)return;var f=ltdMatch(e);if(!f)return;
+    var key=f.id+'-'+day.slice(0,4);
+    if(!S.play.ltd[key]){S.play.ltd[key]={d:day,p:id,t:String(e.title).slice(0,80)};setTimeout(function(){toast(f.emoji+' Limited-edition badge: '+f.name+' '+day.slice(0,4))},3400)}
+  });
+}
+/* badges you can still get: events coming up in the next 45 days near you (or anywhere in your country) */
+function ltdOpen(){
+  var today=todayStr(),lim=new Date(Date.now()+45*864e5).toISOString().slice(0,10),by={};
+  (S.events||[]).forEach(function(e){
+    if(!e||!e.date||e.date<today||e.date>lim)return;var f=ltdMatch(e);if(!f)return;
+    var w=winery(placeAlias(e.wid));if(!w||!inCountry(w))return;
+    if(S.me&&hasCoord(w)&&haversineKm(S.me,w)>150)return;
+    var key=f.id+'-'+e.date.slice(0,4);if(S.play.ltd[key])return;
+    var b=by[key]=by[key]||{f:f,key:key,last:e.date,n:0,places:{}};b.n++;b.places[w.id]=1;if(e.date>b.last)b.last=e.date;
+  });
+  return Object.keys(by).map(function(k){return by[k]}).sort(function(a,b){return a.last<b.last?-1:1});
+}
+function ltdSectionHTML(){
+  playFix();var got=Object.keys(S.play.ltd).sort().reverse(),open=ltdOpen();
+  if(!got.length&&!open.length)return '<h3 class="bsub">Limited edition</h3><p class="note">Festival and seasonal badges show up here while the events are on. Stamp a place on the day it hosts one to collect it.</p>';
+  return '<h3 class="bsub">Limited edition</h3><div class="badges">'+
+    got.map(function(k){var f=LTD.filter(function(x){return k.indexOf(x.id+'-')===0})[0]||{emoji:'🎟️',name:'Special event'},r=S.play.ltd[k],w=winery(r.p);
+      return '<div class="badge on ltdb"><span class="ltdi">'+f.emoji+'</span><div><b>'+esc(f.name)+' '+esc(k.slice(-4))+'</b><span>'+esc(w?w.name:'')+(r.d?' · '+esc(dayFmt(r.d)):'')+'</span><small>✓ Collected</small></div></div>'}).join('')+
+    open.map(function(b){var ids=Object.keys(b.places);
+      return '<div class="badge ltdb"><span class="ltdi off">'+b.f.emoji+'</span><div><span class="ltdtag">Only until '+esc(dayFmt(b.last))+'</span><b>'+esc(b.f.name)+' '+esc(b.key.slice(-4))+'</b><span>Stamp '+(ids.length===1?esc(winery(ids[0]).name):'one of '+ids.length+' places')+' on the day of its event.</span>'+
+        (ids.length<=3?'':'')+'<button class="link" data-action="ltd-where" data-val="'+esc(b.key)+'">Where and when →</button></div></div>'}).join('')+'</div>';
+}
+
+/* ----- regional collections: every winery in a region ----- */
+function collRegion(w){
+  var a=String(w.area||'');if(!a)return '';
+  if(/^(Niagara Escarpment|Niagara-on-the-Lake|Niagara Falls|Twenty Valley|St\. Catharines|Lincoln|Grimsby|Niagara)/i.test(a)&&/, ON$/.test(a))return 'Niagara, ON';
+  return a;
+}
+function collections(){
+  return trailMemo('coll',function(){
+    var by={};S.wineries.forEach(function(w){if(!isWineType(w))return;var r=collRegion(w);if(!r)return;(by[r]=by[r]||[]).push(w.id)});
+    Object.keys(by).forEach(function(k){if(by[k].length<8)delete by[k]});return by;
+  });
+}
+var COLL_TIERS=[[25,'Bronze'],[50,'Silver'],[75,'Gold'],[100,'Platinum']];
+function collSectionHTML(){
+  var by=collections(),home=ppHome(),rows=Object.keys(by).map(function(r){var ids=by[r],got=ids.filter(isVisited).length;return {r:r,n:ids.length,got:got}});
+  var mine=rows.filter(function(x){return x.got}).sort(function(a,b){return b.got/b.n-a.got/a.n||b.got-a.got});
+  var near=rows.filter(function(x){return !x.got&&(x.r.slice(-2)===home||S.me&&false)}).sort(function(a,b){return b.n-a.n}).slice(0,Math.max(0,4-mine.length));
+  var list=mine.concat(near).slice(0,S.collAll?99:8);
+  return '<h3 class="bsub">Regional collections</h3><p class="note" style="margin-top:-4px">Collect every winery in a region. Bronze at 25%, Silver 50%, Gold 75%, Platinum: every one.</p><div class="collgrid">'+
+    list.map(function(x){var pct=Math.round(x.got*100/x.n),tier=COLL_TIERS.filter(function(t){return pct>=t[0]}).pop(),nx=COLL_TIERS.filter(function(t){return pct<t[0]})[0];
+      return '<div class="coll"><b>'+esc(x.r.replace(/,\s*[A-Z]{2}$/,''))+'</b><div class="bprog"><i style="width:'+Math.max(2,pct)+'%"></i></div><small class="note">'+x.got+' of '+x.n+(tier?' · '+medalHTML(COLL_TIERS.indexOf(tier)+1,true)+' '+tier[1]:'')+(nx&&!tier?' · Bronze at '+Math.ceil(x.n*.25):'')+'</small></div>'}).join('')+'</div>'+
+    (mine.length+near.length>8&&!S.collAll?'<button class="link" data-action="coll-all">See all your regions</button>':'');
+}
+
+/* ----- friend challenges: a link with the trail's stops, the challenger's name and medal ----- */
+function chalLink(x){
+  var nm=(S.profile&&S.profile.name)||'A friend',lv=Math.max(trailProgress(x).level,medalOf(x.t.id));
+  return OFFICIAL_URL+'#c='+encodeURIComponent([x.t.name,nm,lv,x.stops.map(function(w){return w.id}).join('.')].join('~'));
+}
+function chalShare(id){
+  var x=findTrail(id);if(!x)return;var url=chalLink(x),lv=Math.max(trailProgress(x).level,medalOf(x.t.id));
+  var text='🍷 I challenge you to the '+x.t.name+' trail on FatRaisin!'+(lv?' I got '+MEDALS[lv][1]+'. Can you beat it?':' First to finish wins.');
+  if(navigator.share){navigator.share({title:'FatRaisin trail challenge',text:text,url:url}).catch(function(){});return}
+  try{navigator.clipboard.writeText(text+' '+url);toast('Challenge link copied. Paste it to a friend.')}catch(e){prompt('Copy this link for your friend',url)}
+}
+function chalOpen(raw){
+  var p=String(raw||'').split('~');if(p.length<4)return;
+  var ids=p[3].split('.').map(function(i){return placeAlias(i)}).filter(function(i){return winery(i)});
+  if(ids.length<2){toast('That challenge’s places aren’t in FatRaisin any more');return}
+  playFix();var id='chal-'+hashNum(p[3]);
+  S.play.chal[id]={name:String(p[0]).slice(0,60),from:String(p[1]).slice(0,40),l:+p[2]||0,stops:ids,at:todayStr()};savePlay();
+  S.sheet={kind:'trail',id:id};renderSheet();
+}
+function chalTrails(){
+  playFix();return Object.keys(S.play.chal).map(function(id){var c=S.play.chal[id];
+    return {t:{id:id,name:c.name,emoji:'⚔️',fun:true,chal:c,area:'',prov:'',blurb:'The same stops '+c.from+' was given. Stamp them all to beat their medal.'},stops:c.stops.map(winery).filter(Boolean)}}).filter(function(x){return x.stops.length});
+}
+
+/* ----- perks: offered by a winery and added by the owner (PERKS in place-lists.js); hidden until one exists ----- */
+var PERKS=FRL.PERKS||{};   /* {"Place name": {text:"10% off a bottle", medal:2, until:"2027-12-31"}} */
+function perkFor(w){var p=w&&PERKS[w.name];if(!p||!p.text)return null;if(p.until&&p.until<todayStr())return null;return p}
+function perkLineHTML(w,x){
+  var p=perkFor(w);if(!p)return '';var need=+p.medal||2,have=x?Math.max(trailProgress(x).level,medalOf(x.t.id)):0;
+  return have>=need?'<span class="perk">🎁 '+esc(p.text)+' <small>Show this screen to staff.</small></span>':'<span class="perk off">🎁 Perk for a '+MEDALS[need][1]+' medal on this trail</span>';
+}
+
+function dayFmt(d){return d?fmtDate(String(d).slice(0,10)+'T12:00:00'):''}
+function medalSummaryHTML(){
+  playFix();var ms=Object.keys(S.play.medals).map(function(k){return [k,S.play.medals[k]]}).sort(function(a,b){return (b[1].l||0)-(a[1].l||0)||String(b[1].at).localeCompare(String(a[1].at))});
+  var c=[0,0,0,0,0];ms.forEach(function(m){c[m[1].l||0]++});
+  return '<h3 class="bsub">Trail medals</h3>'+(ms.length?'<div class="mcount">'+[4,3,2,1].map(function(l){return '<span>'+medalHTML(l,true)+' '+c[l]+'</span>'}).join('')+'</div>'+
+    '<div class="wvlist">'+ms.slice(0,12).map(function(m){return '<div class="wvrow"><span>'+medalHTML(m[1].l,true)+' '+esc(m[1].n||'Trail')+'</span><span class="note">'+esc(dayFmt(m[1].at))+'</span></div>'}).join('')+'</div>':
+    '<p class="note">Do a trail to earn Bronze, Silver, Gold or Platinum. Trails are on the Map tab.</p>');
+}
+function ltdWhereHTML(s){
+  var key=s.key,f=LTD.filter(function(x){return key.indexOf(x.id+'-')===0})[0];if(!f)return '';
+  var today=todayStr(),lim=new Date(Date.now()+45*864e5).toISOString().slice(0,10);
+  var ev=(S.events||[]).filter(function(e){if(!e||!e.date||e.date<today||e.date>lim)return false;var m=ltdMatch(e);if(!m||m.id!==f.id)return false;var w=winery(placeAlias(e.wid));return w&&inCountry(w)&&!(S.me&&hasCoord(w)&&haversineKm(S.me,w)>150)}).sort(function(a,b){return a.date<b.date?-1:1}).slice(0,40);
+  return '<div class="sheet-head"><h2 id="sheetTitle">'+f.emoji+' '+esc(f.name)+'</h2><button class="btn icon" data-action="ltd-back" aria-label="Back">'+I.x+'</button></div>'+
+    '<p style="margin-top:0">Stamp (or check in at) one of these places on the day of its event to collect this limited-edition badge.</p>'+
+    '<div class="wvlist">'+ev.map(function(e){var w=winery(placeAlias(e.wid));return '<div class="wvrow"><span><button class="hlink" data-action="viewplace" data-id="'+w.id+'" style="margin:0;text-align:left">'+esc(w.name)+'</button><br><span class="note">'+esc(e.title)+'</span></span><span class="note">'+esc(dayFmt(e.date))+'</span></div>'}).join('')+'</div>'+
+    '<div class="sheet-actions"><button class="btn primary" data-action="ltd-back">Back</button></div>';
+}
+/* leaderboard and stamp-photo sharing (part 2) */
+function lbOn(){return false}
+function lbAfterStamp(){}
 /* ===== Challenges: the Great Pour badges, the Secret Sip mystery trail and the Ultimate Flight Challenge ===== */
 function greatPourName(){return S.country==='US'?'The Great American Pour':'The Great Canadian Pour'}
 var PACIFIC={BC:1,WA:1,OR:1,CA:1,AK:1,HI:1},ATLANTIC={NS:1,NB:1,PE:1,NL:1,ME:1,NH:1,MA:1,RI:1,CT:1,NY:1,NJ:1,DE:1,MD:1,VA:1,NC:1,SC:1,GA:1,FL:1};
@@ -9895,6 +10221,7 @@ function badgesSheetHTML(){
       '<div class="sbprog"><i style="width:'+Math.max(Math.round(done*100/list.length),2)+'%"></i></div><small><b>'+done+' of '+list.length+'</b> badges earned</small></div></div>'+
     '<h3 class="bsub">Badges</h3><div class="badges">'+main.map(card).join('')+'</div>'+
     '<h3 class="bsub">Regional challenges</h3><div class="badges">'+reg.map(card).join('')+'</div>'+
+    medalSummaryHTML()+ltdSectionHTML()+collSectionHTML()+
     '<div class="sheet-actions" style="margin-top:12px"><button class="btn" data-action="passport-open">My passport</button><button class="btn primary" data-action="close">Close</button></div>';
 }
 function announceBadges(before){
@@ -10147,6 +10474,8 @@ function fitTrail(x){
 }
 function fitAll(list){return list.map(fitTrail).filter(Boolean)}
 function findTrail(id){
+  if(/^chal-/.test(id))return chalTrails().filter(function(r){return r.t.id===id})[0]||null;
+  if(/^secret-/.test(id))return secretTrailsOpen().filter(function(r){return r.t.id===id})[0]||null;
   if(/^letter-/.test(id))return fitTrail(letterTrail(id.slice(7),trailMode()));
   var f=funTrailsAvailable(trailMode()).filter(function(r){return r.t.id===id})[0];if(f)return f;
   var th=themeTrailsAvailable(trailMode()).filter(function(r){return r.t.id===id})[0];if(th)return th;
@@ -10166,7 +10495,7 @@ function trailCardHTML(x,kicker){
   var w=fit||x.stops.filter(function(z){return hasPic(z)&&!pics[z.id]})[0]||x.stops.filter(hasPic)[0]||x.stops.filter(isWineType)[0]||x.stops[0],img=w?placeImg(w):'';
   if(w)pics[w.id]=1;
   return '<button class="tcard" data-action="trail-open" data-id="'+esc(x.t.id)+'"'+(w?' data-pid="'+w.id+'"':'')+' style="--img:url(&quot;'+esc(img)+'&quot;)'+(w?photoFrame(w):'')+'">'+(w?gCreditHTML(w):'')+
-    '<span class="tk">'+esc(kicker)+'</span><b>'+esc(x.t.name)+'</b><small>'+esc((x.t.area||'').replace(/,\s*[A-Z]{2}$/,''))+'</small><small class="tm">'+esc(trailMixText(x.stops))+'</small></button>';
+    (medalOf(x.t.id)?'<span class="tmedal">'+medalHTML(medalOf(x.t.id),true)+'</span>':'')+'<span class="tk">'+esc(kicker)+'</span><b>'+esc(x.t.name)+'</b><small>'+esc((x.t.area||'').replace(/,\s*[A-Z]{2}$/,''))+'</small><small class="tm">'+esc(trailMixText(x.stops))+'</small></button>';
 }
 function trailsStripHTML(){
   setTimeout(function(){try{observeCardPhotos()}catch(e){}},60);
@@ -10181,20 +10510,25 @@ function trailsStripHTML(){
     challengeCardsHTML()+
     (themes.length?'<div class="section-title" style="margin:14px 0 8px"><h2 style="font-size:18px">Themed trails <span class="sectsub">near you</span></h2></div>'+
       '<div class="hgrid trails">'+themes.map(function(x){return trailCardHTML(x,x.t.kick)}).join('')+'</div>':'')+
+    (function(){var sec=secretTrailsAll(),ch=chalTrails();return '<div class="section-title" style="margin:14px 0 8px"><h2 style="font-size:18px">Secret trails <span class="sectsub">'+trailsDone()+' trails finished</span></h2></div>'+
+      '<div class="hgrid trails">'+ch.map(function(x){return trailCardHTML(x,'Challenge from '+x.t.chal.from)}).join('')+sec.map(secretCardHTML).join('')+'</div>'})()+
     (fun.length?'<div class="section-title" style="margin:14px 0 8px"><h2 style="font-size:18px">Just for fun <span class="sectsub">new every week</span></h2></div>'+
       '<div class="hgrid trails">'+fun.map(function(f){return trailCardHTML(f[0],f[1])}).join('')+'</div>':'')+
     '</div>';
 }
 function trailSheetHTML(s){
-  var found=findTrail(s.id);if(!found)return '<div class="sheet-head"><h2 id="sheetTitle">Trail</h2><button class="btn icon" data-action="close" aria-label="Close">'+I.x+'</button></div><p class="note">This trail isn\u2019t available in this mode.</p>';
+  var found=findTrail(s.id);if(!found)return '<div class="sheet-head"><h2 id="sheetTitle">Trail</h2><button class="btn icon" data-action="close" aria-label="Close">'+I.x+'</button></div><p class="note">This trail isn’t available in this mode.</p>';
   var t=found.t,stops=orderStops(found.stops),km=0;for(var i=1;i<stops.length;i++)km+=haversineKm(stops[i-1],stops[i]);
-  var done=stops.filter(function(w){return isVisited(w.id)}).length;
+  var x={t:t,stops:stops},done=stops.filter(function(w){return isVisited(w.id)}).length;
   return '<div class="sheet-head"><h2 id="sheetTitle">'+esc(t.name)+'</h2><button class="btn icon" data-action="close" aria-label="Close">'+I.x+'</button></div>'+
-    '<p style="margin-top:0">'+esc(t.blurb)+'</p>'+(t.theme?'<p class="note" style="margin-top:-4px">Picked from what each place\u2019s own website says, so check with them before you set out.</p>':'')+
-    '<p class="note">'+plural(stops.length,'stop')+' \u00b7 about '+Math.max(1,Math.round(km*1.3))+' km of driving'+(done?' \u00b7 '+done+' already stamped':'')+'</p>'+
-    '<ol class="trailstops">'+stops.map(function(w){return '<li><button class="hlink" data-action="viewplace" data-id="'+w.id+'" style="margin:0;text-align:left">'+esc(w.name)+'</button><span class="note">'+esc(w.type==='winery'||!w.type?'Winery':w.type.charAt(0).toUpperCase()+w.type.slice(1))+(isVisited(w.id)?' \u00b7 \u2713 stamped':'')+'</span>'+(t.id==='theme-fall'&&fallEventsByPlace()[w.id]?(function(e){return '<span class="note">\ud83c\udf41 '+esc(e.title)+' \u00b7 '+esc(fmtLong(e.date))+'</span>'})(fallEventsByPlace()[w.id][0]):'')+'</li>'}).join('')+'</ol>'+
-    '<p class="note">Please plan a designated driver or book a tour \u2014 tasting fees and hours vary, so check each place before you go.</p>'+
-    '<div class="sheet-actions" style="flex-wrap:wrap"><button class="btn" data-action="close">Close</button><button class="btn primary" data-action="trail-start" data-id="'+t.id+'">Start this trail</button></div>';
+    (t.chal?'<div class="chalban">⚔️ <b>'+esc(t.chal.from)+' challenged you</b> to this trail'+(t.chal.l?' and got <b>'+MEDALS[t.chal.l][1]+'</b>. Can you beat it?':'. First to finish wins.')+'</div>':'')+
+    '<p style="margin-top:0">'+esc(t.blurb)+'</p>'+(t.theme?'<p class="note" style="margin-top:-4px">Picked from what each place’s own website says, so check with them before you set out.</p>':'')+
+    '<p class="note">'+plural(stops.length,'stop')+' · about '+Math.max(1,Math.round(km*1.3))+' km of driving'+(done?' · '+done+' stamped':'')+'</p>'+
+    medalCardHTML(x)+
+    '<ol class="trailstops tsl">'+stops.map(function(w){return trailStopRowHTML(x,w)}).join('')+'</ol>'+
+    '<p class="note">📷 Photo missions: snap the sign, the vineyard or the tasting room at each stop. Stamps need a photo of the building or the sign.</p>'+
+    '<p class="note">Please plan a designated driver or book a tour — tasting fees and hours vary, so check each place before you go.</p>'+
+    '<div class="sheet-actions" style="flex-wrap:wrap"><button class="btn" data-action="trail-chal" data-id="'+esc(t.id)+'">⚔️ Challenge a friend</button><button class="btn primary" data-action="trail-start" data-id="'+esc(t.id)+'">Start this trail</button></div>';
 }
 function startTrail(id){
   var found=findTrail(id);if(!found)return;
@@ -10394,6 +10728,10 @@ function renderSheet(){
     h=cellarStatsHTML();
   }else if(s.kind==='letters'){
     h=letterSheetHTML();
+  }else if(s.kind==='stamp'){
+    h=stampSheetHTML(s);
+  }else if(s.kind==='ltdwhere'){
+    h=ltdWhereHTML(s);
   }else if(s.kind==='trail'){
     h=trailSheetHTML(s);
   }else if(s.kind==='osmpins'){
@@ -10929,6 +11267,17 @@ document.addEventListener('click',function(ev){
     case 'ev-allcanada':setEvProvince('all');S.fWinery='all';render();window.scrollTo(0,0);break;
     case 'trail-open':S.sheet={kind:'trail',id:id};renderSheet();break;
     case 'trail-start':startTrail(id);break;
+    case 'stamp-photo':var spi=$('#stampIn');if(spi)spi.click();break;
+    case 'stamp-kind':if(S.sheet&&S.sheet.kind==='stamp'){S.sheet.shotKind=t.dataset.val;renderSheet()}break;
+    case 'stamp-save':stampSave();break;
+    case 'stamp-cancel':S.sheet=(S.sheet&&S.sheet.back)||null;renderSheet();break;
+    case 'stamp-again':openStamp(id,'again');break;
+    case 'stamp-mission':openStamp(id,'mission',t.dataset.val);break;
+    case 'secret-locked':toast('Finish '+t.dataset.val+' trails (Silver or better) to unlock this secret trail');break;
+    case 'trail-chal':chalShare(id);break;
+    case 'coll-all':S.collAll=true;renderSheet();break;
+    case 'ltd-where':S.sheet={kind:'ltdwhere',key:t.dataset.val,back:S.sheet};renderSheet();break;
+    case 'ltd-back':S.sheet=(S.sheet&&S.sheet.back)||{kind:'badges'};renderSheet();break;
     case 'trail-showall':setTrailOnly(null);if(LM.ready&&LM.map){var bb=new google.maps.LatLngBounds();routeStops().forEach(function(w){bb.extend({lat:w.lat,lng:w.lng})});if(!bb.isEmpty())LM.map.fitBounds(bb,60)}toast('Showing all places');break;
     case 'letter-open':S.sheet={kind:'letters'};renderSheet();break;
     case 'letter-pick':S.sheet={kind:'trail',id:'letter-'+t.dataset.val};renderSheet();break;
@@ -11252,6 +11601,7 @@ document.addEventListener('change',function(ev){
   else if(t.id==='profPhotoIn'||t.id==='profCamIn'){var pf=t.files&&t.files[0];t.value='';if(pf&&S.sheet&&S.sheet.kind==='profile'){profKeep();squarePhoto(pf,256).then(function(src){if(S.sheet&&S.sheet.kind==='profile'){S.sheet.draft.avatar=src;renderSheet()}}).catch(function(){toast('Couldn\u2019t use that photo')})}}
   else if(t.id==='cimpFile'){cimpReadFile(t.files&&t.files[0]);t.value=''}
   else if(t.id==='labelIn'){readLabelPhotos(t.files);t.value=''}
+  else if(t.id==='stampIn'){stampPhotoPicked(t.files&&t.files[0]);t.value=''}
   else if(t.id==='scanPhotoIn'){decodeBarcodePhoto(t.files&&t.files[0]);t.value=''}
   else if(t.id==='cSort'){S.cSort=t.value;refreshCellarList()}
   else if(t.id==='fromMe'){S.routeFromMe=t.checked;S.sheet={kind:'route'};renderSheet();routeChanged()}
