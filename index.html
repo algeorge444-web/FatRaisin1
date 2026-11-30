@@ -2251,7 +2251,7 @@ var OWNER_ACTIONS={'data':1,'import':1,'copy':1,'reset':1,'clear-samples':1,'hou
   'pin-find':1,'pin-fix':1,'pin-here':1,'pin-place':1,'pin-place-cancel':1,'pin-reset':1,'pin-stop':1,'pinreview-open':1,
   'pins-copy':1,'pins-download':1,'pins-download-all':1,'review-back':1,'review-copy-list':1,'review-more':1,'review-show':1,
   'edit-winery':1,'del-winery':1,'save-winery':1,'edit-event':1,'del-event':1,'save-event':1,'sheetkind':1,
-  'helper-setup':1,'sph-open':1,'sph-tab':1,'sph-use':1,'sph-unuse':1,'sph-del':1,'sph-more':1,'helper-save':1,'helper-remove':1,'add':1,'cimp-open':1,'addr-open':1,'addr-again':1,'addr-copymiss':1,'gchk-open':1,'gchk-ok':1,'gchk-ncall':1,'gchk-okall':1,'town-ok':1,'town-undo':1,'town-dl':1,'info-dl':1,'gchk-dl-town':1,'osm-open':1,'tool-country':1,'osm-run':1,'osm-stop':1,'osm-all':1,'p50-run':1,'review-p50':1,'p50-stop':1,'p50-dl':1,'p50-all':1,'p50-ok':1,'p50-google':1,'p50-show':1,'nostreet-dl':1,'gchk-dl-contact':1,'gchk-cok':1,'gchk-full':1,'gchk-run':1,'ph-run':1,'ph-stop':1,'ph-save':1,'gchk-reset':1,'gchk-stop':1,'gchk-copy':1,'addr-run':1,'addr-web':1,'addr-stop':1,'addr-none':1,'addr-save':1,'shfb-publish':1,'disc-open':1,'disc-run':1,'disc-add':1,'disc-type':1,'disc-save':1,'disc-back':1,'rpt-open':1,'rpt-remove':1,'rpt-keep':1,'rpt-view':1,'rev-remove':1,'fap-run':1,'fap-stop':1,'site-find':1,'site-stop':1,'ev-clean':1,'ev-find':1,'ev-stop':1,'ev-reset':1,'crx-run':1,'bc-run':1,'bc-stop':1,'shop-run':1,'shop-stop':1,'shop-reset':1,'off-run':1,'off-stop':1,'ig-find':1,'ig-stop':1,'ig-retry':1,'verify-pins':1,'verify-stop':1,'sug-open':1,'sug-copy':1,'sug-copyall':1,'sug-del':1,'sug-add':1,'cimp-pick':1,'cimp-paste':1,'cimp-run':1,'cimp-stop':1};
+  'helper-setup':1,'cat-clean':1,'cat-del':1,'gchk-dl-nc':1,'gchk-dl-wrong':1,'sph-open':1,'sph-tab':1,'sph-use':1,'sph-unuse':1,'sph-del':1,'sph-more':1,'helper-save':1,'helper-remove':1,'add':1,'cimp-open':1,'addr-open':1,'addr-again':1,'addr-copymiss':1,'gchk-open':1,'gchk-ok':1,'gchk-ncall':1,'gchk-okall':1,'town-ok':1,'town-undo':1,'town-dl':1,'info-dl':1,'gchk-dl-town':1,'osm-open':1,'tool-country':1,'osm-run':1,'osm-stop':1,'osm-all':1,'p50-run':1,'review-p50':1,'p50-stop':1,'p50-dl':1,'p50-all':1,'p50-ok':1,'p50-google':1,'p50-show':1,'nostreet-dl':1,'gchk-dl-contact':1,'gchk-cok':1,'gchk-full':1,'gchk-run':1,'ph-run':1,'ph-stop':1,'ph-save':1,'gchk-reset':1,'gchk-stop':1,'gchk-copy':1,'addr-run':1,'addr-web':1,'addr-stop':1,'addr-none':1,'addr-save':1,'shfb-publish':1,'disc-open':1,'disc-run':1,'disc-add':1,'disc-type':1,'disc-save':1,'disc-back':1,'rpt-open':1,'rpt-remove':1,'rpt-keep':1,'rpt-view':1,'rev-remove':1,'fap-run':1,'fap-stop':1,'site-find':1,'site-stop':1,'ev-clean':1,'ev-find':1,'ev-stop':1,'ev-reset':1,'crx-run':1,'bc-run':1,'bc-stop':1,'shop-run':1,'shop-stop':1,'shop-reset':1,'off-run':1,'off-stop':1,'ig-find':1,'ig-stop':1,'ig-retry':1,'verify-pins':1,'verify-stop':1,'sug-open':1,'sug-copy':1,'sug-copyall':1,'sug-del':1,'sug-add':1,'cimp-pick':1,'cimp-paste':1,'cimp-run':1,'cimp-stop':1};
 function ownerOnlyAction(a){return OWNER_ACTIONS[a]&&!(a==='add'&&S.tab==='cellar')}
 function openOwnerTools(){
   ensureFirebase();
@@ -5774,6 +5774,11 @@ function eventsHTML(){
     return h+out+'</div>'+evMoreHTML();
   }
   /* the month: event days filled, coloured dots by type, past days faded, today ringed */
+  /* when the rest of this month is empty (the last days of a month), open on next month instead, once */
+  if(!S.calAuto){S.calAuto=true;var now0=new Date();
+    if(S.cal.y===now0.getFullYear()&&S.cal.m===now0.getMonth()){
+      var me=now0.getFullYear()+'-'+pad(now0.getMonth()+1)+'-31';
+      if(!evs.some(function(e){return e.date>=t&&e.date<=me})&&evs.some(function(e){return e.date>me})){S.cal={y:S.cal.m===11?S.cal.y+1:S.cal.y,m:(S.cal.m+1)%12}}}}
   var y=S.cal.y,m=S.cal.m,first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
   var by={};evs.forEach(function(e){(by[e.date]=by[e.date]||[]).push(e)});
   var cells='',monthCount=0;
