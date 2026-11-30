@@ -8423,20 +8423,22 @@ function catMatches(c,words){
   return words.every(function(w){return hay.indexOf(' '+w.slice(0,15))>-1});
 }
 var CAT_PAGE=100;
+/* a catalogue request that hangs (it happens on iPhones after the app sat in the background) gives up after 15 seconds */
+function catTimed(p){return Promise.race([p,new Promise(function(r,j){setTimeout(function(){j(new Error('slow'))},15000)})])}
 function catLoad(force){
   if(CAT.loading)return;
   if(!force&&CAT.list&&Date.now()-CAT.at<5*60000)return;
   CAT.loading=true;CAT.err='';
-  catDb().then(function(db){return db.collection('catalog').orderBy('updated','desc').limit(CAT_PAGE).get()})
+  catDb().then(function(db){return catTimed(db.collection('catalog').orderBy('updated','desc').limit(CAT_PAGE).get())})
     .then(function(snap){CAT.list=[];CAT.lastSnap=null;snap.forEach(function(d){var x=d.data();x._id=d.id;CAT.list.push(x);CAT.lastSnap=d});CAT.more=CAT.list.length===CAT_PAGE;CAT.at=Date.now()})
-    .catch(function(err){CAT.err=/permission/i.test(err&&err.message||'')?'The catalogue is locked. The owner needs to update the Firebase rules.':'Couldn\u2019t load the catalogue. Check your connection.'})
+    .catch(function(err){CAT.err=/permission/i.test(err&&err.message||'')?'The catalogue is locked. The owner needs to update the Firebase rules.':/slow/.test(err&&err.message||'')?'The catalogue is taking too long to load.':'Couldn\u2019t load the catalogue. Check your connection.'})
     .then(function(){CAT.loading=false;if(S.sheet&&S.sheet.kind==='catalog')renderSheet()});
 }
 /* the next page, when you scroll near the bottom or tap "Show more" */
 function catMore(){
   if(CAT.loading||!CAT.more||!CAT.lastSnap)return;
   CAT.loading=true;
-  catDb().then(function(db){return db.collection('catalog').orderBy('updated','desc').startAfter(CAT.lastSnap).limit(CAT_PAGE).get()})
+  catDb().then(function(db){return catTimed(db.collection('catalog').orderBy('updated','desc').startAfter(CAT.lastSnap).limit(CAT_PAGE).get())})
     .then(function(snap){var n=0,seen={};CAT.list.forEach(function(x){seen[x._id]=1});snap.forEach(function(d){n++;CAT.lastSnap=d;if(seen[d.id])return;var x=d.data();x._id=d.id;CAT.list.push(x)});CAT.more=n===CAT_PAGE})
     .catch(function(){CAT.more=false})
     .then(function(){CAT.loading=false;var cl=$('#catList');if(cl&&!String(S.catSearch||'').trim())cl.innerHTML=catListInner()});
@@ -8491,8 +8493,9 @@ function catIsWine(c){
   var specific=CAT_WINE.test(nm.replace(/\b(wines?|winery|vino|vin)\b/ig,''))||/\bwine\s*$/i.test(nm.trim());
   return specific||!!c.vintage||!!c.grapes||CAT_WINEDESC.test(desc);
 }
-function catListInner(){
-  if(CAT.err)return '<p class="note" style="color:var(--danger)">'+esc(CAT.err)+'</p>';
+function catListInner(){try{return catListInner2()}catch(e){return '<p class="note" style="color:var(--danger)">The catalogue couldn\u2019t be shown ('+esc(String(e&&e.message||e).slice(0,120))+').</p>'}}
+function catListInner2(){
+  if(CAT.err)return '<p class="note" style="color:var(--danger)">'+esc(CAT.err)+'</p><div class="sheet-actions" style="justify-content:flex-start"><button class="btn small" data-action="cat-retry">Try again</button></div>';
   if(!CAT.list)return skelCards(4);
   var q=String(S.catSearch||'').trim(),searching=catSearchWords(q).length>0;
   if(searching&&(CAT.sbusy||CAT.sq!==q||!CAT.sres))return skelCards(3);
@@ -10731,6 +10734,7 @@ document.addEventListener('click',function(ev){
     case 'cellar-add':openWineSheet(null);break;
     case 'cellar-label':openWineSheet(null);var li=$('#labelIn');if(li)li.click();break;
     case 'cellar-label-again':var li2=$('#labelIn');if(li2)li2.click();break;
+    case 'cat-retry':CAT.err='';CAT.list=null;renderSheet();catLoad(true);break;
     case 'cat-open':S.sheet={kind:'catalog'};renderSheet();catLoad(true);catBackfill();break;
     case 'cat-share':CAT.lastErr='';catBackfill.busy=false;(S.cellar||[]).forEach(function(w){if(!w.catAt)w.catAt=0});catBackfill();toast('Sharing your wines\u2026');setTimeout(function(){if(S.sheet&&S.sheet.kind==='catalog')renderSheet()},4000);break;
     case 'suggest-open':closeDrawer();S.sheet={kind:'suggest',draft:{type:'winery'}};renderSheet();break;
