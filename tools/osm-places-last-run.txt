@@ -12,11 +12,11 @@ canada/quebec: 1493 places
 canada/saskatchewan: 195 places
 canada/yukon: 23 places
 us/alabama: 417 places
-us/alaska: 339 places
+us/alaska: 341 places
 us/arizona: 1051 places
 us/arkansas: 269 places
-us/california: 6559 places
-us/colorado: 1894 places
+us/california: 6560 places
+us/colorado: 1895 places
 us/connecticut: 516 places
 us/delaware: 135 places
 us/district-of-columbia: 365 places
@@ -24,7 +24,7 @@ us/florida: 2615 places
 us/georgia: 1112 places
 us/hawaii: 224 places
 us/idaho: 413 places
-us/illinois: 3157 places
+us/illinois: 3161 places
 us/indiana: 1097 places
 us/iowa: 969 places
 us/kansas: 485 places
@@ -32,13 +32,13 @@ us/kentucky: 701 places
 us/louisiana: 639 places
 us/maine: 360 places
 us/maryland: 1197 places
-us/massachusetts: 1058 places
+us/massachusetts: 1057 places
 us/michigan: 2500 places
 us/minnesota: 1593 places
 us/mississippi: 139 places
-us/missouri: 1069 places
+us/missouri: 1068 places
 us/montana: 869 places
-us/nebraska: 529 places
+us/nebraska: 530 places
 us/nevada: 1075 places
 us/new-hampshire: 352 places
 us/new-jersey: 1295 places
@@ -49,17 +49,17 @@ us/north-dakota: 277 places
 us/ohio: 3106 places
 us/oklahoma: 601 places
 us/oregon: 2571 places
-us/pennsylvania: 3531 places
+us/pennsylvania: 3532 places
 us/rhode-island: 183 places
-us/south-carolina: 877 places
+us/south-carolina: 866 places
 us/south-dakota: 381 places
 us/tennessee: 853 places
-us/texas: 3803 places
+us/texas: 3804 places
 us/utah: 409 places
 us/vermont: 274 places
-us/virginia: 1296 places
+us/virginia: 1295 places
 us/washington: 3031 places
 us/west-virginia: 337 places
-us/wisconsin: 3721 places
+us/wisconsin: 3722 places
 us/wyoming: 210 places
-53396 places written to /home/runner/work/_temp/osm-places.json
+53402 places written to /home/runner/work/_temp/osm-places.json
