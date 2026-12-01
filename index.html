@@ -6904,6 +6904,34 @@ function pdfBottle(pdfUrl){
 }
 /* the words of a link's file or page name, so a PDF named Legacy_Quatrain_2016.pdf can be checked against the wine */
 function urlWords(u){try{return decodeURIComponent(new URL(u).pathname.split('/').pop()).replace(/\.[a-z0-9]+$/i,'').replace(/[_\-+.]+/g,' ')}catch(e){return ''}}
+/* Winery tech sheets (techsheets/NN.js, built on GitHub from the Internet Archive's index of winery websites):
+   free and instant, so they're checked before any web search. tsKey must match tools/techsheets.mjs. */
+function tsKey(d){var h=0;for(var i=0;i<d.length;i++)h=(h*31+d.charCodeAt(i))%100000;return ('0'+(h%100)).slice(-2)}
+function tsDomainFor(d){
+  var id=(d.wid&&winery(d.wid))?d.wid:(d.producer?matchPlace(d.producer):'');var pl=id&&winery(id);
+  if(!pl||!pl.website)return '';
+  try{return new URL(/^https?:/i.test(pl.website)?pl.website:'https://'+pl.website).hostname.toLowerCase().replace(/^www\./,'')}catch(e){return ''}
+}
+function tsWords(u){return urlWords(u).replace(/([a-z])([A-Z])/g,'$1 $2').replace(/(\d)([A-Za-z])/g,'$1 $2').replace(/([A-Za-z])(\d)/g,'$1 $2').toLowerCase()}
+function techSheetPics(d,yr){
+  var dom=tsDomainFor(d);if(!dom)return Promise.resolve([]);
+  var k=tsKey(dom);
+  return loadScriptOnce('techsheets/'+k+'.js').then(function(){
+    var list=((window.FR_TS||{})[k]||{})[dom]||[];
+    var prodW=lcboWords(d.producer),want=lcboWords(d.name).filter(function(w){return !/^\d+$/.test(w)&&prodW.indexOf(w)<0});
+    if(!want.length)return [];
+    var re=new RegExp('(^|\\D)'+yr+'(\\D|$)');
+    var hits=list.filter(function(e){
+      var f=tsWords(e[0]);if(!re.test(f))return false;
+      var fw=f.split(/\s+/),n=want.filter(function(w){return fw.indexOf(w)>=0}).length;
+      return n>=want.length-(want.length>=3?1:0);
+    }).slice(0,2);
+    /* the winery's own copy first; archive.org's saved copy if the site no longer has it */
+    return Promise.all(hits.map(function(e){
+      return pdfBottle(e[0]).then(function(img){return img||pdfBottle('https://web.archive.org/web/'+e[1]+'id_/'+e[0])});
+    })).then(function(r){return r.filter(Boolean)});
+  }).catch(function(){return []});
+}
 /* a bottle picture of this exact vintage from other websites: one web search (counts toward the 1,000 a month),
    then the top pages are read (free) and only pictures from pages that name the same year are offered */
 function vintPicFind(s){
@@ -6935,7 +6963,7 @@ function vintPicFind(s){
     });
   };
   /* worded like a tech-sheet search first: it finds pages about one year; the plain search only if that finds nothing */
-  look((d.name||'')+' tech sheet').then(function(p){return p.length?p:look(d.name||'')}).then(function(pics){
+  techSheetPics(d,yr).then(function(p){return p.length?p:look((d.name||'')+' tech sheet').then(function(p2){return p2.length?p2:look(d.name||'')})}).then(function(pics){
     if(S.sheet!==s)return;
     s.vint={state:pics.length?'found':'none',year:yr,pics:pics};
     winePicsRefresh(s);
@@ -6963,7 +6991,7 @@ function vintPicHTML(s,d){
     v.state==='none'?'No '+yr+' bottle picture found on other websites.':(v.msg||'Couldn\u2019t search right now.');
   return '<div class="vintpic'+(mism?' hl':'')+'">'+(mism&&!v?'<p class="note" style="margin:0 0 8px">The LCBO picture is their '+lcY+'. Look for your '+yr+' bottle elsewhere?</p>':'')+
     (msg?'<p class="note" style="margin:0 0 8px">'+esc(msg)+'</p>':'')+
-    (v&&v.state!=='err'?'':'<button class="btn small" data-action="cellar-vintpic">'+I.globe+'<span>Find a '+yr+' bottle picture</span></button><small style="display:block;margin-top:4px;color:var(--muted)">Uses one or two web searches.</small>')+'</div>';
+    (v&&v.state!=='err'?'':'<button class="btn small" data-action="cellar-vintpic">'+I.globe+'<span>Find a '+yr+' bottle picture</span></button><small style="display:block;margin-top:4px;color:var(--muted)">Checks the winery\u2019s tech sheets first, then uses one or two web searches if needed.</small>')+'</div>';
 }
 function winePicsHTML0(s,d,pics){
   return (pics.all.length?

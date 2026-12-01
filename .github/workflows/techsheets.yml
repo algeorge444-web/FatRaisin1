@@ -1,0 +1,52 @@
+name: Winery tech sheets
+# Lists winery tech-sheet PDFs (wine + year in the file name) from the Internet Archive's public index of each
+# winery website, into techsheets/00.js … 99.js. The cellar's "Find a <year> bottle picture" checks these first
+# (free) before using a web search. archive.org is slow (~30 s a site), so each run does a batch; Canada first.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 6 * * 2'
+permissions:
+  contents: write
+concurrency:
+  group: techsheets
+  cancel-in-progress: false
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/techsheets.mjs --shard ${{ matrix.shard }} --of 6 --max 450
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ts-part-${{ matrix.shard }}
+          path: tools/techsheets/part-${{ matrix.shard }}.json
+          if-no-files-found: ignore
+          retention-days: 2
+  save:
+    needs: ask
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/download-artifact@v4
+        with: { path: parts, pattern: ts-part-*, merge-multiple: true }
+      - run: |
+          git fetch -q origin main && git reset -q --hard origin/main
+          mkdir -p tools/techsheets && cp parts/*.json tools/techsheets/ 2>/dev/null || true
+          node tools/techsheets.mjs --merge
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add tools/techsheets/state.json.gz techsheets/; git diff --cached --quiet && exit 0
+          git commit -m "Winery tech sheets updated"
+          git push || (git pull --rebase && git push)
