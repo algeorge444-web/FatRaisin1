@@ -1,1 +1,1 @@
-window.FR_TS=window.FR_TS||{};window.FR_TS["66"]={};
+window.FR_TS=window.FR_TS||{};window.FR_TS["66"]={"autumnharvestwinery.com":[["https://autumnharvestwinery.com/wp-content/uploads/2015/04/AH-Retailers-List_Dec2020.pdf","20210120120830"],["https://autumnharvestwinery.com/wp-content/uploads/2016/04/Autumn-Harvest-Retailers-Apr2016.pdf","20170222162326"]],"threeoakwines.com":[["https://www.threeoakwines.com:80/uploads/1/2/0/7/120747613/wine_list-tasting_room_summer_2020_website_list.pdf","20200719192939"]]};
