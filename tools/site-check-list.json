@@ -1,111 +1,127 @@
 [
 {
-"name": "Redline Brewhouse",
-"web": "redlinebrewhouse.com"
+"name": "Mono Centre Brewing Co",
+"web": "https://monocentrebrewing.ca/"
 },
 {
-"name": "The New Ontario Brewing Company",
-"web": "newontariobrewing.com"
+"name": "4 Degrees Brewing",
+"web": "https://4degreesbrewing.com/"
 },
 {
-"name": "One Time Brew Co",
-"web": "onetimebrew.co"
-},
-{
-"name": "Stalwart Brewing Company",
-"web": "stalwartbrewing.ca"
+"name": "5 Paddles Brewing Co.",
+"web": "https://www.5paddlesbrewing.ca/"
 },
 {
 "name": "Ashton Brewing Co.",
-"web": "ashtonbrewpub.ca"
+"web": "https://www.ashtonbrewingcompany.com/"
 },
 {
-"name": "Ferm Farm Brewing & Blending",
-"web": "fermfarmbrewing.ca"
+"name": "Black Swan Brewing Co.",
+"web": "https://blackswanbrewing.ca/"
 },
 {
-"name": "Breakwall Brewing Company",
-"web": "breakwallbrewery.ca"
+"name": "Braumeister Brewing Co.",
+"web": "https://braumeister.ca/"
 },
 {
-"name": "The Brew House on the Grand",
-"web": "brewhouseonthegrand.ca"
+"name": "Brunswick Bierworks",
+"web": "https://www.brunswickbierworks.com/"
 },
 {
-"name": "Caledon Hills Brewing Company",
-"web": "caledonhillsbrewing.com"
+"name": "Cecil's Brewhouse & Kitchen",
+"web": "https://cecils.ca/"
 },
 {
-"name": "Indie Alehouse",
-"web": "indiealehouse.com"
+"name": "Charlotteville Brewing Co.",
+"web": "https://charlottevillebrewingcompany.ca/"
 },
 {
-"name": "Midtown Brewing Co.",
-"web": "midtownbrewingcompany.com"
+"name": "Conspiracy Theory Brewing Co.",
+"web": "https://ctbrewing.ca/"
 },
 {
-"name": "Growler directory p1",
-"web": "https://on.thegrowler.ca/ontario-breweries/",
-"full": true
+"name": "Copperworks Brewpub",
+"web": "https://copperworkspub.com/"
 },
 {
-"name": "Growler directory p2",
-"web": "https://on.thegrowler.ca/ontario-breweries/page/2/",
-"full": true
+"name": "Creemore Springs Brewery",
+"web": "https://www.creemoresprings.com/en-CA"
 },
 {
-"name": "Growler directory p3",
-"web": "https://on.thegrowler.ca/ontario-breweries/page/3/",
-"full": true
+"name": "Dune Hopper Brewing",
+"web": "https://dunehopper.ca/"
 },
 {
-"name": "Growler directory p4",
-"web": "https://on.thegrowler.ca/ontario-breweries/page/4/",
-"full": true
+"name": "Goldenfield Brewery",
+"web": "https://goldenfieldbrewery.com/"
 },
 {
-"name": "Growler directory p5",
-"web": "https://on.thegrowler.ca/ontario-breweries/page/5/",
-"full": true
+"name": "Hometown Brew Co.",
+"web": "https://www.hometownbrew.com/"
 },
 {
-"name": "Growler directory p6",
-"web": "https://on.thegrowler.ca/ontario-breweries/page/6/",
-"full": true
+"name": "Ingersoll Rails House of Brews",
+"web": "https://ingersollrails.beer/"
+},
+{
+"name": "Innocente Brewing Co.",
+"web": "https://www.innocente.ca/"
+},
+{
+"name": "Longslice Brewery",
+"web": "https://longslice.com/"
+},
+{
+"name": "Longtooth Beverage Company",
+"web": "https://www.longtooth.ca/"
+},
+{
+"name": "Lost Villages Brewery",
+"web": "https://www.lostvillagesbrewery.com/"
+},
+{
+"name": "MadMash Brewery",
+"web": "https://www.madmash.ca/"
+},
+{
+"name": "Northwinds Brewhouse",
+"web": "https://northwindsbrewery.com/"
+},
+{
+"name": "Great Lakes Brewery Brewpub",
+"web": "https://www.greatlakesbrewpub.com/"
+},
+{
+"name": "Stalwart Brewing Company",
+"web": "https://www.stalwartbrewing.ca/"
+},
+{
+"name": "Redline Brewhouse",
+"web": "http://redlinebrewhouse.com/"
+},
+{
+"name": "New Ontario Brewing",
+"web": "https://www.newontariobrewing.com/"
+},
+{
+"name": "Neustadt Springs Brewery",
+"web": "https://neustadtsprings.com/"
+},
+{
+"name": "555 Brewing Co",
+"web": "https://www.555beer.com/"
+},
+{
+"name": "Pistols Brewing",
+"web": "https://pistolsbrew.com/"
+},
+{
+"name": "Stack Brewing",
+"web": "https://stackbrewing.ca/"
 },
 {
 "name": "Growler directory p7",
 "web": "https://on.thegrowler.ca/ontario-breweries/page/7/",
-"full": true
-},
-{
-"name": "Growler directory p8",
-"web": "https://on.thegrowler.ca/ontario-breweries/page/8/",
-"full": true
-},
-{
-"name": "Growler directory p9",
-"web": "https://on.thegrowler.ca/ontario-breweries/page/9/",
-"full": true
-},
-{
-"name": "Growler directory p10",
-"web": "https://on.thegrowler.ca/ontario-breweries/page/10/",
-"full": true
-},
-{
-"name": "Growler directory p11",
-"web": "https://on.thegrowler.ca/ontario-breweries/page/11/",
-"full": true
-},
-{
-"name": "Growler directory p12",
-"web": "https://on.thegrowler.ca/ontario-breweries/page/12/",
-"full": true
-},
-{
-"name": "Growler directory p13",
-"web": "https://on.thegrowler.ca/ontario-breweries/page/13/",
 "full": true
 }
 ]
