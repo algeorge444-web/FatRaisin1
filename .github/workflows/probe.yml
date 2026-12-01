@@ -1,0 +1,9 @@
+name: probe (temporary)
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          time curl -s -m 120 "https://web.archive.org/cdx/search/cdx?url=missionhillwinery.com/wp-content/uploads/&matchType=prefix&filter=original:.*%5C.pdf&filter=statuscode:200&collapse=urlkey&fl=original,timestamp" > a.txt; wc -l a.txt; grep -i quatrain a.txt | head -40; echo ----; head -20 a.txt
+          echo ==== tawse; time curl -s -m 120 "https://web.archive.org/cdx/search/cdx?url=tawsewinery.ca&matchType=domain&filter=original:.*%5C.pdf&filter=statuscode:200&collapse=urlkey&fl=original" | head -20
