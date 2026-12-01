@@ -651,6 +651,7 @@ main{max-width:920px;margin:0 auto;padding:16px 16px 110px}
 .wrow:last-child{border-bottom:0}.wrow.done{opacity:.5}
 .wlist .wthumb{flex:none;width:52px;height:66px;border-radius:12px;overflow:hidden;background:var(--wine-soft);border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .wthumb img{width:100%;height:100%;object-fit:cover;display:block}.wthumb svg{width:24px;height:50px}
+.wthumb.web img{object-fit:contain;background:#fff}
 .wmain{flex:1;min-width:0;cursor:pointer}
 .wmain b{display:block;font-size:15.5px;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
 .wmain small{display:block;color:var(--muted);font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -6862,6 +6863,47 @@ function lcboInfoCellar(){
     if(n){saveCellar();if(S.tab==='cellar'&&!S.sheet)refreshCellarList();toast('Added LCBO details to '+plural(n,'wine')+': description, grapes, region, alcohol and price where they were missing.')}
   });
 }
+/* Tech sheets (PDF): wsrv.nl draws the PDF's first page as a picture; the bottle is found on it (the tallest unbroken
+   upright shape, which text lines never are) and cut out by wsrv.nl at a sharper size. Gives a picture address, nothing stored. */
+function isPdfUrl(u){return /\.pdf(\?|#|$)/i.test(String(u||''))}
+function pdfBottle(pdfUrl){
+  return new Promise(function(res){
+    var base='https://wsrv.nl/?url='+encodeURIComponent(pdfUrl)+'&page=0',W=600,img=new Image(),done=false;
+    var fin=function(v){if(!done){done=true;res(v)}};setTimeout(function(){fin(null)},20000);
+    img.crossOrigin='anonymous';
+    img.onerror=function(){fin(null)};
+    img.onload=function(){
+      try{
+        var w=img.naturalWidth,h=img.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;
+        var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(img,0,0);
+        var px=g.getImageData(0,0,w,h).data,cols=[];
+        for(var x=0;x<w;x++){
+          var best=0,bs=0,be=0,run=0,rs=0;
+          for(var y=0;y<h;y++){var i=(y*w+x)*4,ink=px[i]+px[i+1]+px[i+2]<690;
+            if(ink){if(!run)rs=y;run++;if(run>best){best=run;bs=rs;be=y}}else run=0}
+          cols.push(best>h*0.28?[bs,be]:null);
+        }
+        var groups=[],cur=null,gap=0;
+        cols.forEach(function(r,x){
+          if(r){if(cur&&gap<=3){cur.x1=x;cur.y0=Math.min(cur.y0,r[0]);cur.y1=Math.max(cur.y1,r[1]);cur.n++}else{cur={x0:x,x1:x,y0:r[0],y1:r[1],n:1};groups.push(cur)}gap=0}
+          else if(cur){gap++;if(gap>3)cur=null}
+        });
+        var hits=cols.filter(Boolean).length;
+        if(!groups.length||hits>w*0.5)return fin(null);   /* a full-page photo, not a bottle on a page */
+        groups.sort(function(a,b){return (b.y1-b.y0)*(b.x1-b.x0)-(a.y1-a.y0)*(a.x1-a.x0)});
+        var b=groups[0],bw=b.x1-b.x0+1,bh=b.y1-b.y0+1;
+        if(bw<w*0.04||bh<bw*1.8)return fin(null);
+        var k=1600/w,pad=Math.round(bw*0.08);
+        var cx=Math.max(0,Math.round((b.x0-pad)*k)),cy=Math.max(0,Math.round((b.y0-pad)*k));
+        var cw=Math.min(Math.round((bw+2*pad)*k),1600-cx),ch=Math.min(Math.round((bh+2*pad)*k),Math.round(h*k)-cy);
+        fin(base+'&w=1600&cx='+cx+'&cy='+cy+'&cw='+cw+'&ch='+ch+'&bg=white&output=jpg&q=85');
+      }catch(e){fin(null)}
+    };
+    img.src=base+'&w='+W;
+  });
+}
+/* the words of a link's file or page name, so a PDF named Legacy_Quatrain_2016.pdf can be checked against the wine */
+function urlWords(u){try{return decodeURIComponent(new URL(u).pathname.split('/').pop()).replace(/\.[a-z0-9]+$/i,'').replace(/[_\-+.]+/g,' ')}catch(e){return ''}}
 /* a bottle picture of this exact vintage from other websites: one web search (counts toward the 1,000 a month),
    then the top pages are read (free) and only pictures from pages that name the same year are offered */
 function vintPicFind(s){
@@ -6870,23 +6912,31 @@ function vintPicFind(s){
   if(!yr||(!d.name&&!d.producer))return;
   s.vint={state:'busy',year:yr};winePicsRefresh(s);
   var pl=d.wid&&winery(d.wid),site=pl&&pl.website?hostOfUrl(/^https?:/.test(pl.website)?pl.website:'https://'+pl.website):'';
-  helperGet('/find',{name:d.name||'',producer:d.producer||'',vintage:yr,site:site,ctry:(pl&&countryOf(pl)==='US')?'US':''}).then(function(info){
-    var urls=[];if(info&&info.url)urls.push(info.url);(info&&info.results||[]).forEach(function(r){if(r.url&&urls.indexOf(r.url)<0)urls.push(r.url)});
-    urls=urls.filter(function(u){return !/lcbo\.com/i.test(u)}).slice(0,5);
-    var first=info&&info.found&&info.image?[{url:info.url,image:info.image,title:info.title}]:[];
-    return Promise.all(urls.map(function(u){
-      if(first[0]&&first[0].url===u)return first[0];
-      return helperGet('/meta',{url:u}).then(function(m){return m&&m.image?{url:u,image:m.image,title:m.title}:null}).catch(function(){return null});
-    }));
-  }).then(function(list){
-    if(S.sheet!==s)return;
-    var re=new RegExp('\\b'+yr+'\\b'),pics=[];
-    (list||[]).forEach(function(m){
-      if(!m||!m.image||pics.indexOf(m.image)>=0)return;
-      if(!re.test(String(m.title||'')+' '+String(m.url||'')))return;  /* the page must be about this year */
-      if(!webNameAgrees(d.name||d.producer,m.title,d.producer))return;
-      pics.push(m.image);
+  var ctry=(pl&&countryOf(pl)==='US')?'US':'',re=new RegExp('(^|\\D)'+yr+'(\\D|$)');
+  var look=function(nm){
+    return helperGet('/find',{name:nm,producer:d.producer||'',vintage:yr,ctry:ctry}).then(function(info){
+      var urls=[];if(info&&info.url)urls.push(info.url);(info&&info.results||[]).forEach(function(r){if(r.url&&urls.indexOf(r.url)<0)urls.push(r.url)});
+      urls=urls.filter(function(u){return !/lcbo\.com/i.test(u)}).slice(0,6);
+      var first=info&&info.found&&info.image?{url:info.url,image:info.image,title:info.title}:null;
+      return Promise.all(urls.map(function(u){
+        if(isPdfUrl(u))return pdfBottle(u).then(function(img){return img?{url:u,image:img,title:urlWords(u)}:null});
+        if(first&&first.url===u)return first;
+        return helperGet('/meta',{url:u}).then(function(m){return m&&m.image?{url:u,image:m.image,title:m.title}:null}).catch(function(){return null});
+      }));
+    }).then(function(list){
+      var pics=[];
+      (list||[]).forEach(function(m){
+        if(!m||!m.image||pics.indexOf(m.image)>=0)return;
+        if(!re.test(String(m.title||'')+' '+String(m.url||'')))return;  /* the page must be about this year */
+        if(!webNameAgrees(d.name||d.producer,String(m.title||'')+' '+urlWords(m.url),d.producer))return;
+        pics.push(m.image);
+      });
+      return pics;
     });
+  };
+  /* worded like a tech-sheet search first: it finds pages about one year; the plain search only if that finds nothing */
+  look((d.name||'')+' tech sheet').then(function(p){return p.length?p:look(d.name||'')}).then(function(pics){
+    if(S.sheet!==s)return;
     s.vint={state:pics.length?'found':'none',year:yr,pics:pics};
     winePicsRefresh(s);
   }).catch(function(e){if(S.sheet!==s)return;s.vint={state:'err',year:yr,msg:(e&&e.msg)||''};winePicsRefresh(s)});
@@ -6913,13 +6963,13 @@ function vintPicHTML(s,d){
     v.state==='none'?'No '+yr+' bottle picture found on other websites.':(v.msg||'Couldn\u2019t search right now.');
   return '<div class="vintpic'+(mism?' hl':'')+'">'+(mism&&!v?'<p class="note" style="margin:0 0 8px">The LCBO picture is their '+lcY+'. Look for your '+yr+' bottle elsewhere?</p>':'')+
     (msg?'<p class="note" style="margin:0 0 8px">'+esc(msg)+'</p>':'')+
-    (v&&v.state!=='err'?'':'<button class="btn small" data-action="cellar-vintpic">'+I.globe+'<span>Find a '+yr+' bottle picture</span></button><small style="display:block;margin-top:4px;color:var(--muted)">Uses one web search.</small>')+'</div>';
+    (v&&v.state!=='err'?'':'<button class="btn small" data-action="cellar-vintpic">'+I.globe+'<span>Find a '+yr+' bottle picture</span></button><small style="display:block;margin-top:4px;color:var(--muted)">Uses one or two web searches.</small>')+'</div>';
 }
 function winePicsHTML0(s,d,pics){
   return (pics.all.length?
       '<div class="field"><label>Pictures of this wine found online \u2014 tap one to use it</label><div class="wgallery" style="margin-bottom:4px">'+pics.all.map(function(u){
         var on=d.cover==='web'&&d.img===u,isL=pics.lcbo.indexOf(u)>=0,isV=(pics.vint||[]).indexOf(u)>=0;
-        return '<div class="wthumb web'+(on?' cov':'')+'"><button class="wpick" data-action="cellar-webimg" data-url="'+esc(u)+'" aria-label="Use this picture"><img src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth<160||this.naturalWidth>this.naturalHeight*1.25)this.closest(\'.wthumb\').style.display=\'none\'" onerror="if(!frImgErr(this))this.closest(\'.wthumb\').style.display=\'none\'"></button>'+(on?'<span class="tag">Picture</span>':isV?'<span class="tag">'+esc(String(d.vintage))+'</span>':isL?'<span class="tag">LCBO</span>':'')+'</div>';
+        return '<div class="wthumb web'+(on?' cov':'')+'"><button class="wpick" data-action="cellar-webimg" data-url="'+esc(u)+'" aria-label="Use this picture"><img src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if((this.naturalWidth<160&&!(this.naturalWidth>=60&&this.naturalHeight>=240))||this.naturalWidth>this.naturalHeight*1.25)this.closest(\'.wthumb\').style.display=\'none\'" onerror="if(!frImgErr(this))this.closest(\'.wthumb\').style.display=\'none\'"></button>'+(on?'<span class="tag">Picture</span>':isV?'<span class="tag">'+esc(String(d.vintage))+'</span>':isL?'<span class="tag">LCBO</span>':'')+'</div>';
       }).join('')+'</div><small>Pictures found online'+(pics.lcbo.length?' (LCBO pictures load from lcbo.com)':'')+'. They can be of a different wine, so they\u2019re only used if you tap one'+(d.cover==='web'?'. <button class="link" data-action="cellar-webimg-off">Use my photo instead</button>':'')+'. If a site won\u2019t share its picture, your own label photo is used instead.</small></div>':'')+
     ((d.name||d.producer)?'<p class="note" style="margin:-4px 0 12px"><a href="https://www.lcbo.com/en/catalogsearch/result/?q='+encodeURIComponent([d.producer,d.name].filter(Boolean).join(' '))+'" target="_blank" rel="noopener">Look for it on LCBO.com</a>'+(pics.lcbo.length?'':': paste the wine\u2019s LCBO link into \u201cWeb page\u201d below to use its picture')+'.</p>':'');
 }
@@ -7891,6 +7941,18 @@ function webFromLink(s){
   if(!s||s.kind!=='wine')return;
   keepWineForm();var u=safeUrl(s.draft&&s.draft.link);
   if(!u){s.webStatus={state:'err',msg:'Paste the wine\u2019s web page link into \u201cWeb page\u201d first.'};renderSheet();return}
+  if(isPdfUrl(u)){
+    s.webStatus={state:'busy'};renderSheet();
+    pdfBottle(u).then(function(img){
+      if(S.sheet!==s)return;
+      if(img){s.webImgs=[img].concat((s.webImgs||[]).filter(function(x){return x!==img}));keepWineForm();var dd=s.draft||{};
+        if(!dd.img||dd.cover!=='web'){dd.img=img;dd.cover='web';s.coverChosen=true}
+        s.webStatus=null;s.lookup='lcbo';s.note='Picture taken from the PDF. Tap another picture above if you\u2019d rather use that.'}
+      else s.webStatus={state:'err',msg:'Couldn\u2019t find a bottle picture in that PDF.'};
+      renderSheet();
+    });
+    return;
+  }
   var lsku=lcboSkuOf(u);if(lsku){var li=lcboImg(lsku);s.webImgs=[li].concat((s.webImgs||[]).filter(function(x){return x!==li}));lcboFillDraft(s,lsku)}
   s.webStatus={state:'busy'};renderSheet();
   helperGet('/meta',{url:u}).then(function(info){if(S.sheet!==s)return;applyWebInfo(s,info,true)})
@@ -12203,6 +12265,7 @@ document.addEventListener('change',function(ev){
   else if(t.dataset&&t.dataset.addr!==undefined){var af=ADDRF.found[+t.dataset.addr];if(af){af.ok=t.checked;var sb=document.querySelector('[data-action="addr-save"]');if(sb)sb.textContent='Save '+ADDRF.found.filter(function(x){return x.ok}).length+' addresses'}}
   else if(t.id==='profPhotoIn'||t.id==='profCamIn'){var pf=t.files&&t.files[0];t.value='';if(pf&&S.sheet&&S.sheet.kind==='profile'){profKeep();squarePhoto(pf,256).then(function(src){if(S.sheet&&S.sheet.kind==='profile'){S.sheet.draft.avatar=src;renderSheet()}}).catch(function(){toast('Couldn\u2019t use that photo')})}}
   else if(t.id==='cimpFile'){cimpReadFile(t.files&&t.files[0]);t.value=''}
+  else if(t.id==='cLink'&&S.sheet&&S.sheet.kind==='wine'){var lk=safeUrl(t.value);if(lk&&lk!==S.sheet.linkRead){S.sheet.linkRead=lk;webFromLink(S.sheet)}}
   else if((t.id==='cName'||t.id==='cProducer')&&S.sheet&&S.sheet.kind==='wine'){var ws0=S.sheet;LCBO.tried=true;lcboLoad().then(function(){winePicsRefresh(ws0)}).catch(function(){})}
   else if(t.id==='labelIn'){readLabelPhotos(t.files);t.value=''}
   else if(t.id==='stampIn'){stampPhotoPicked(t.files&&t.files[0]);t.value=''}
