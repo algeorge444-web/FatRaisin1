@@ -717,7 +717,43 @@ main{max-width:920px;margin:0 auto;padding:16px 16px 110px}
 .wvglab{display:block;font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--wgold)}
 .wvpairs p{margin:4px 0 0;font-size:16px;font-weight:600;color:var(--ink)}
 .wvaboutc{margin-top:16px}
-.vintpic{margin:-2px 0 14px}.vintpic .note:last-child{margin-bottom:0!important}.vintpic.hl{background:var(--surface);border:1px solid rgba(201,151,62,.55);border-radius:14px;padding:10px 12px}
+.vintpic{margin:-2px 0 14px}
+/* guided adding */
+.gsub{margin:-4px 0 14px;color:var(--muted);font-size:15px}
+.gnote{margin:-4px 0 14px;background:var(--soft);color:var(--accent-text);border-radius:12px;padding:10px 12px;font-size:14px}
+.gbtn{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;color:var(--ink);font:inherit;cursor:pointer}
+.gbtn>svg,.gbtn>.i{flex:none;width:24px;height:24px;margin-top:2px;color:var(--accent-text)}
+.gbtn>span{flex:1;min-width:0}.gbtn b{display:block;font-size:16px}.gbtn small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.gbtn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.gbtn.main>svg,.gbtn.main>.i{color:var(--accent-ink)}.gbtn.main small{color:var(--accent-ink);opacity:.85}
+.gtype{cursor:default}.gtype input{width:100%;margin-top:8px;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.gtype .wfind{margin-top:6px}
+.glink{display:block;margin:6px auto 0;background:none;border:0;color:var(--accent-text);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:8px}
+.gphotos{display:flex;gap:8px;margin:0 0 12px}.gphotos img{width:58px;height:78px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.gback{background:var(--surface);border:1px solid rgba(201,151,62,.6);border-radius:16px;padding:12px 14px;margin:0 0 12px}.gback p{margin:0;font-size:14px}
+.gprog{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px 14px;margin-bottom:6px}
+.gck{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:15px;border-bottom:1px solid var(--line)}.gck:last-child{border-bottom:0}
+.gck small{margin-left:auto;color:var(--muted);font-size:12px}.gck.dim{color:var(--muted)}
+.gok{width:20px;height:20px;border-radius:50%;background:#2e7d4f;color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.gno{width:20px;height:20px;border-radius:50%;background:var(--line);color:var(--muted);font-size:13px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.gwait{width:20px;height:20px;border-radius:50%;border:2px dashed var(--line);flex:none;box-sizing:border-box}
+.gspin{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--soft);border-top-color:var(--accent);animation:gspin .8s linear infinite;flex:none;box-sizing:border-box}
+@keyframes gspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.gspin{animation-duration:2.4s}}
+.gcard{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px}
+.gpic{flex:none;width:86px;height:150px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.gpic img{width:100%;height:100%;object-fit:contain}.gpic svg{width:40px;height:90px}
+.gtxt{min-width:0;flex:1}.gtxt b{display:block;font-family:var(--serif);font-size:20px;line-height:1.2;color:var(--ink)}
+.gtxt span{display:block;color:var(--muted);font-size:14px;margin-top:3px}.gtxt .g3{color:var(--ink);font-size:13px;margin-top:6px}
+.gtxt p{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
+.gsrc{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.gsrc span{display:inline-block;margin:0;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--accent-text)}
+.glab{font-size:14px;font-weight:600;margin:0 0 6px}.glab small{font-weight:400;color:var(--muted)}
+.gstrip{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
+.gch{flex:none;width:56px;height:76px;border-radius:10px;border:2px solid var(--line);background:#fff;padding:0;overflow:hidden;cursor:pointer}
+.gch.on{border-color:var(--accent-text);box-shadow:0 0 0 2px var(--soft)}.gch img{width:100%;height:100%;object-fit:contain;display:block}
+.grow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:end}
+.gqty{display:flex;align-items:center;gap:6px}.gqty input{width:52px;text-align:center}
+.gadd{width:100%;justify-content:center;font-size:17px;padding:14px;margin-top:4px}
+.gfoot{display:flex;justify-content:space-between;flex-wrap:wrap;margin-top:4px}.gfoot .glink{margin:0}.vintpic .note:last-child{margin-bottom:0!important}.vintpic.hl{background:var(--surface);border:1px solid rgba(201,151,62,.55);border-radius:14px;padding:10px 12px}
 .wvlcbo{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(180deg,rgba(201,151,62,.10),rgba(201,151,62,.03)),var(--surface);border:1px solid rgba(201,151,62,.55);border-radius:16px;padding:12px 14px;margin:4px 0 12px}
 .wvlcbo-t{min-width:0}.wvlcbo-t b{display:block;font-family:var(--serif);font-size:26px;font-weight:700;line-height:1.15;color:var(--ink);margin-top:2px;font-variant-numeric:tabular-nums}
 .wvlcbo-t small{display:block;font-size:13px;color:var(--muted);margin-top:1px}
@@ -2165,7 +2201,7 @@ function supportSheetHTML(){
     '<p class="note">'+esc(SUPPORT_EMAIL)+'</p>'+
     '<div class="legaltext">'+
     qa('Do I need an account?','No. You can browse places, events and the map without one. Signing in saves your favourites, route and cellar to your account so they appear on any device.')+
-    qa('How do I add a wine to my cellar?','Open the Cellar tab and tap <b>Snap the label</b> (front and back labels work best), <b>Scan barcode</b>, or <b>Add by hand</b>. You can also add wines from the shared catalogue.')+
+    qa('How do I add a wine to my cellar?','Open the Cellar tab and tap <b>Snap the label</b> (front, then back), <b>Scan barcode</b>, or <b>Type the name</b>. FatRaisin looks up the rest (picture, grapes, region, description) and shows you the wine to check before it\u2019s added. <b>Edit details</b> lets you change anything. You can also add wines from the shared catalogue.')+
     qa('A place is closed or its details are wrong','Tap <b>Report a problem</b> above and tell me which place. You can also suggest a new place from the Account tab.')+
     qa('How do I delete my account?','Sign in, open the Account tab and tap <b>Delete my account</b>. Your account and everything synced to it are deleted.')+
     qa('Is my location shared?','No. Your location is only used on your device to show what\u2019s near you.')+
@@ -6418,7 +6454,7 @@ function cellarHTML(){
     (all.length?'<button class="csum" data-action="cstats-open" aria-label="See cellar stats"><span><b>'+bottles.toLocaleString()+'</b><small>bottle'+(bottles===1?'':'s')+'</small></span><span><b>'+all.length.toLocaleString()+'</b><small>wine'+(all.length===1?'':'s')+'</small></span><span class="csumgo">Stats'+I.r+'</span></button>'+
       (needN?'<button class="cfillbar" data-action="cfill-all">✨<span>'+plural(needN,'wine')+' could use more details</span><b>Fill in</b></button>':''):'')+
     '<div class="cactions"><button class="btn primary" data-action="cellar-label">'+CAM_ICON+'<span>Snap the label</span></button><button class="btn primary" data-action="cellar-scan">'+BARCODE_ICON+'<span>Scan barcode</span></button></div>'+
-    '<div class="csub"><button class="btn" data-action="cellar-add">'+I.plus+'<span>Add by hand</span></button><button class="btn" data-action="cat-open">'+BOOK_ICON+'<span>Browse catalogue</span></button></div>';
+    '<div class="csub"><button class="btn" data-action="cellar-add">'+I.search+'<span>Type the name</span></button><button class="btn" data-action="cat-open">'+BOOK_ICON+'<span>Browse catalogue</span></button></div>';
   if(!all.length)return h+emptyHTML('glass','Your cellar is empty','Snap a bottle\u2019s label and FatRaisin fills in the name, producer, vintage and type for you. You can also scan a barcode or browse the catalogue.','');
   var types={};all.forEach(function(w){types[w.type||'other']=1});
   h+='<div class="cfilters" role="group" aria-label="Filter by type"><button class="cchip" data-action="cellar-filter" data-val="all" aria-pressed="'+(f==='all')+'">All</button>'+
@@ -6786,7 +6822,9 @@ function lcboMatch(d){
   return LCBO.memo[key]=res.map(function(r){return lcboImg(r.sku)});
 }
 function winePicsRefresh(s){
-  var el=document.getElementById('wPics');if(!el||S.sheet!==s)return;
+  var el=document.getElementById('wPics');
+  if(!el&&S.sheet===s&&s.step&&s.step!=='form'){var a=document.activeElement;if(!(a&&/INPUT|TEXTAREA/.test(a.tagName)))renderSheet();return}
+  if(!el||S.sheet!==s)return;
   keepWineForm();el.innerHTML=winePicsHTML(s,s.draft||{},winePicChoices(s));
 }
 /* LCBO details (lcbo/<last two digits of the item number>.js, built weekly on GitHub by tools/lcbo-details.mjs) */
@@ -6826,10 +6864,20 @@ var LCBO_LABELS={notes:'description',grapes:'grapes',region:'region',abv:'alcoho
 /* fills the add-wine form's empty details from an LCBO item */
 function lcboFillDraft(s,sku){
   if(!s||!sku)return;
+  lcboFillDraftP(s,sku).then(function(r){
+    if(!r||S.sheet!==s)return;
+    if(!r.o){s.lookup='lcbo';s.note='LCBO details for this wine aren\u2019t in the app yet; the picture is set.';renderSheet();return}
+    s.lookup='lcbo';s.note=(r.got.length?'Filled in from LCBO: '+r.got.join(', ')+'. Check it over.':'Picture from LCBO set. Your other details were already filled in.')+
+      (r.other?' The LCBO sells the '+r.other+', not your '+(s.draft||{}).vintage+', so its tasting notes, flavours, sugar, alcohol and price weren\u2019t added.':'');
+    renderSheet();
+  });
+}
+/* fills the form's empty details from an LCBO item; resolves {o, got:[labels], other: LCBO's year when it isn't yours} */
+function lcboFillDraftP(s,sku){
   var go=LCBO.list?Promise.resolve():lcboLoad().catch(function(){});
-  go.then(function(){return lcboDetails(sku)}).then(function(o){
-    if(S.sheet!==s||s.kind!=='wine')return;
-    if(!o){s.lookup='lcbo';s.note='LCBO details for this wine aren\u2019t in the app yet; the picture is set.';renderSheet();return}
+  return go.then(function(){return lcboDetails(sku)}).then(function(o){
+    if(S.sheet!==s||s.kind!=='wine')return null;
+    if(!o)return {o:null,got:[],other:0};
     keepWineForm();
     var d=s.draft||(s.draft={}),f=lcboFields(o,sku,d.vintage),got=[],oth=f.lcboOther;s.auto=s.auto||{};
     d.lcbo=f.lcbo;d.lcboPrice=f.lcboPrice||'';d.lcboYear=f.lcboYear||'';delete f.lcbo;delete f.lcboPrice;delete f.lcboYear;delete f.lcboOther;
@@ -6837,9 +6885,7 @@ function lcboFillDraft(s,sku){
       var cur=d[k];
       if(cur===undefined||cur===null||cur===''||(k==='type'&&!s.typeTouched&&String(cur)===String(s.auto.type))){if(String(cur)!==String(f[k]))got.push(LCBO_LABELS[k]);d[k]=f[k];s.auto[k]=f[k]}
     });
-    s.lookup='lcbo';s.note=(got.length?'Filled in from LCBO: '+got.join(', ')+'. Check it over.':'Picture from LCBO set. Your other details were already filled in.')+
-      (oth?' The LCBO sells the '+oth+', not your '+d.vintage+', so its tasting notes, flavours, sugar, alcohol and price weren\u2019t added.':'');
-    renderSheet();
+    return {o:o,got:got,other:oth||0};
   });
 }
 /* wines already in the cellar with an LCBO picture: fill their empty details once */
@@ -7002,6 +7048,89 @@ function winePicsHTML0(s,d,pics){
     ((d.name||d.producer)?'<p class="note" style="margin:-4px 0 12px"><a href="https://www.lcbo.com/en/catalogsearch/result/?q='+encodeURIComponent([d.producer,d.name].filter(Boolean).join(' '))+'" target="_blank" rel="noopener">Look for it on LCBO.com</a>'+(pics.lcbo.length?'':': paste the wine\u2019s LCBO link into \u201cWeb page\u201d below to use its picture')+'.</p>':'');
 }
 /* ----- wine form sheet ----- */
+/* ===== Guided adding: 1 choose how (start), 2 the app looks it up (find), 3 "Is this your wine?" (confirm).
+   The full form ("Edit details", step 'form') is always there underneath, hidden, so saving works the same way. ===== */
+function webState(s){
+  var st=s.st||{},ws=s.webStatus||{};
+  if(st.web==='skip')return 'skip';
+  if(ws.state==='busy'&&st.cat!=='busy')return 'busy';
+  if(ws.state==='found')return 'hit';
+  if(ws.state==='none'||ws.state==='err')return 'miss';
+  return st.web||'';
+}
+function guidedBusy(s){
+  var st=s.st||{};
+  return !!(s.pending>0||s.lookup==='busy'||s.lookup==='label-busy'||s.waitBack||st.cat==='busy'||st.lcbo==='busy'||st.ts==='busy'||(s.webStatus&&s.webStatus.state==='busy'));
+}
+function guidedSettle(s){
+  var d=s.draft||{};
+  if(d.name||d.producer){if(!d.name)d.name=d.producer;s.step='confirm';s.startNote='';return}
+  s.step='start';s.findGo=false;
+  s.startNote=s.lookup==='miss'?'That barcode isn\u2019t in our lists yet. Snap the label instead, or type the name.':
+    'Couldn\u2019t read the label clearly. Try a closer, straight-on photo in good light, or type the name.';
+}
+function guidedGo(s){if(s&&!s.id&&s.step&&s.step!=='form'){s.step='find';s.findGo=true;s.startNote=''}}
+function guidedRows(s){
+  var d=s.draft||{},st=s.st||{},nl=(s.labelResps||[]).length,rows=[];
+  if((s.photos&&s.photos.length)||s.pending||nl)rows.push(['Reading the label'+((nl+(s.pending||0))>1?'s':''),s.pending>0?'busy':nl?'hit':'miss']);
+  if(s.bcFlow)rows.push(['Looking up the barcode',s.lookup==='busy'?'busy':(s.lookup==='cat'||s.lookup==='hit')?'hit':'miss']);
+  rows.push(['FatRaisin catalogue',st.cat||'']);
+  rows.push(['LCBO: picture and details',st.lcbo||'']);
+  rows.push(['Winery tech sheets',st.ts||'']);
+  rows.push(['Web search, only if needed',webState(s)]);
+  return rows;
+}
+function guidedHTML(s,d,pics){
+  var head=function(t){return '<div class="sheet-head"><h2 id="sheetTitle">'+t+'</h2><button class="btn icon" data-action="close" aria-label="Close">'+I.x+'</button></div>'};
+  if(s.step==='start'){
+    return head('Add a wine')+
+      (s.startNote?'<p class="gnote">'+esc(s.startNote)+'</p>':'<p class="gsub">How would you like to add it?</p>')+
+      '<button class="gbtn main" data-action="cellar-label-again">'+CAM_ICON+'<span><b>Snap the label</b><small>Front, then back. FatRaisin does the rest.</small></span></button>'+
+      '<button class="gbtn" data-action="cellar-scan">'+BARCODE_ICON+'<span><b>Scan the barcode</b><small>Point your camera at the bottle\u2019s barcode.</small></span></button>'+
+      '<div class="gbtn gtype">'+I.search+'<span><b>Type the name</b>'+
+        '<input id="cFind" type="search" autocomplete="off" placeholder="Winery or wine, e.g. Tawse Riesling" value="'+esc(s.findQ||'')+'" aria-label="Type the winery or wine name">'+
+        '<div id="cFindList" class="wfind" role="listbox">'+wnListHTML(s.findQ||'')+'</div></span></div>'+
+      '<button class="glink" data-action="wine-step" data-step="form">Fill in everything myself</button>';
+  }
+  if(s.step==='find'){
+    var rows=guidedRows(s);
+    return head('Finding your wine\u2026')+
+      ((s.photos||[]).length?'<div class="gphotos">'+s.photos.map(function(ph){return '<img src="'+esc(ph)+'" alt="">'}).join('')+'</div>':'')+
+      (s.waitBack?'<div class="gback"><p><b>Got the front.</b> Now snap the back label: it usually has the description and grapes.</p>'+
+        '<div class="sheet-actions" style="margin:8px 0 0;justify-content:flex-start;flex-wrap:wrap"><button class="btn primary" data-action="cellar-label-again">'+CAM_ICON+'<span>Snap the back label</span></button><button class="btn" data-action="guided-skipback">Skip</button></div></div>':'')+
+      '<div class="gprog">'+rows.map(function(r){
+        var st=r[1],ic=st==='busy'?'<span class="gspin" aria-hidden="true"></span>':st==='hit'||st==='pic'?'<span class="gok" aria-hidden="true">\u2713</span>':st==='miss'?'<span class="gno" aria-hidden="true">\u2013</span>':st==='skip'?'<span class="gno" aria-hidden="true">\u00b7</span>':'<span class="gwait" aria-hidden="true"></span>';
+        var tail=st==='miss'?'not found':st==='skip'?'not needed':st==='pic'?'picture only':'';
+        return '<div class="gck'+(st===''?' dim':'')+'">'+ic+'<span>'+esc(r[0])+'</span>'+(tail?'<small>'+tail+'</small>':'')+'</div>';
+      }).join('')+'</div>'+
+      '<button class="glink" data-action="wine-step" data-step="form">Fill in the details myself instead</button>';
+  }
+  /* confirm */
+  var own=s.photos||[],cur=(d.cover==='web'&&d.img)?d.img:(own[0]||d.img||'');
+  var srcs=[];if((s.labelResps||[]).length)srcs.push('Label');if(s.bcFlow&&(s.lookup==='cat'||s.lookup==='hit'))srcs.push('Barcode');
+  var st=s.st||{};if(st.cat==='hit'||s.fromCat)srcs.push('FatRaisin');if(st.lcbo==='hit'||st.lcbo==='pic')srcs.push('LCBO');if(st.ts==='hit')srcs.push('Tech sheet');if(webState(s)==='hit')srcs.push('Web');
+  var tnames={};WTYPES.forEach(function(t){tnames[t[0]]=t[1]});
+  var line2=[d.producer&&d.producer!==d.name?d.producer:'',d.vintage||'',tnames[d.type]||''].filter(Boolean).join(' \u00b7 ');
+  var price=+d.price||(+d.lcboYear&&+d.vintage&&+d.lcboYear!==+d.vintage?0:+d.lcboPrice);
+  var line3=[d.grapes,d.region,+d.abv?(+d.abv)+'%':'',price?'$'+price.toFixed(2):''].filter(Boolean).join(' \u00b7 ');
+  var choices=[];own.forEach(function(ph,i){choices.push({u:ph,own:true,i:i})});(pics.all||[]).forEach(function(u){if(!choices.some(function(c){return c.u===u}))choices.push({u:u})});
+  var qty=d.qty!==undefined&&d.qty!==''?d.qty:1;
+  return head('Is this your wine?')+
+    '<div class="gcard"><div class="gpic">'+(cur?'<img src="'+esc(cur)+'" alt="" referrerpolicy="no-referrer" '+IMGERR+'>':bottleSVG(d.type))+'</div>'+
+      '<div class="gtxt"><b>'+esc(d.name||'')+'</b>'+(line2?'<span>'+esc(line2)+'</span>':'')+(line3?'<span class="g3">'+esc(line3)+'</span>':'')+
+      (d.notes?'<p>'+esc(String(d.notes).slice(0,150))+(String(d.notes).length>150?'\u2026':'')+'</p>':'')+
+      (srcs.length?'<div class="gsrc">'+srcs.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>':'')+'</div></div>'+
+    (choices.length>1?'<div class="glab">Picture <small>(tap to change)</small></div><div class="gstrip">'+choices.slice(0,8).map(function(c){
+      var on=c.u===cur;
+      return '<button class="gch'+(on?' on':'')+'" data-action="'+(c.own?'cellar-photo-cover':'cellar-webimg')+'" '+(c.own?'data-i="'+c.i+'"':'data-url="'+esc(c.u)+'"')+' aria-label="Use this picture"><img src="'+esc(c.u)+'" alt="" referrerpolicy="no-referrer" '+IMGERR+'></button>';
+    }).join('')+'</div>':'')+
+    '<div class="grow"><div class="field"><label for="cQty">Bottles</label><div class="gqty"><button class="btn icon" data-action="guided-qty" data-d="-1" aria-label="One fewer">\u2212</button>'+
+      '<input id="cQty" type="number" min="0" inputmode="numeric" value="'+esc(String(qty))+'"><button class="btn icon" data-action="guided-qty" data-d="1" aria-label="One more">+</button></div></div>'+
+      field('cLoc','Where it\u2019s stored',d.location||'',{ph:'e.g. Rack B'})+'</div>'+
+    '<div class="err" id="err" role="alert"></div>'+
+    '<button class="btn primary gadd" data-action="cellar-save">Add to my cellar</button>'+
+    '<div class="gfoot"><button class="glink" data-action="wine-step" data-step="form">Not quite right? Edit details</button><button class="glink" data-action="guided-restart">Start over</button></div>';
+}
 function wineSheetHTML(s){
   var d=s.draft||{},isNew=!s.id;
   if(!s.photos)s.photos=s.id?cphList(s.id).slice():[];
@@ -7010,6 +7139,28 @@ function wineSheetHTML(s){
   var typeOpts=WTYPES.map(function(t){return '<option value="'+t[0]+'"'+((d.type||'red')===t[0]?' selected':'')+'>'+esc(t[1])+'</option>'}).join('');
   var rateOpts=['No rating','\u2605','\u2605\u2605','\u2605\u2605\u2605','\u2605\u2605\u2605\u2605','\u2605\u2605\u2605\u2605\u2605'].map(function(l,i){return '<option value="'+i+'"'+((+d.rating||0)===i?' selected':'')+'>'+l+'</option>'}).join('');
   var nl=s.labelResps.length,pics=winePicChoices(s);
+  /* guided adding (new wines): start -> find -> confirm; the full form is "Edit details" */
+  if(isNew&&s.step&&s.step!=='form'){
+    if(s.step==='find'&&!guidedBusy(s)&&s.findGo)guidedSettle(s);
+  }
+  var guided=isNew&&s.step&&s.step!=='form',onCard=guided&&s.step==='confirm';
+  var fieldsHTML=
+    field('cName','Wine name *',d.name||'',{ph:'e.g. Cabernet Franc Reserve'})+
+    field('cProducer','Winery or producer',d.producer||'',{ph:'e.g. Peller Estates'})+
+    '<div class="fieldrow">'+field('cVintage','Vintage',d.vintage||'',{type:'number',ph:'2021'})+
+      '<div class="field"><label for="cType">Type</label><select id="cType">'+typeOpts+'</select></div></div>'+
+    (onCard?'':'<div class="fieldrow">'+field('cQty','Bottles',d.qty!==undefined&&d.qty!==''?d.qty:1,{type:'number'})+'</div>')+
+    '<div class="fieldrow">'+(onCard?'':field('cLoc','Where it\u2019s stored',d.location||'',{ph:'e.g. Rack B, top shelf'}))+field('cDrinkBy','Drink by (year)',d.drinkBy||'',{type:'number',ph:'2028'})+'</div>'+
+    '<div class="fieldrow">'+field('cGrapes','Grapes',d.grapes||'',{ph:'e.g. Cabernet Franc, Merlot'})+field('cRegion','Region',d.region||'',{ph:'e.g. Niagara Peninsula'})+'</div>'+
+    '<div class="fieldrow">'+field('cAbv','Alcohol (%)',d.abv||'',{type:'number',ph:'12.5'})+'<div class="field"><label for="cRating">Your rating</label><select id="cRating">'+rateOpts+'</select></div></div>'+
+    '<div class="fieldrow">'+field('cStyle','Style',d.style||'',{ph:'e.g. Full-bodied & firm'})+field('cSugar','Sugar',d.sugar||'',{ph:'e.g. 6 g/L'})+'</div>'+
+    '<div class="fieldrow">'+field('cApp','Appellation',d.appellation||'',{ph:'e.g. VQA Niagara Peninsula'})+field('cSize','Bottle size',d.size||'',{ph:'e.g. 750 ml'})+'</div>'+
+    field('cFlav','Flavours',d.flavours||'',{ph:'e.g. Cherry, Vanilla, Spice'})+
+    field('cNotes','About this wine',d.notes||'',{tag:'textarea',ph:'The description from the label or the winery: flavours, how it\u2019s made, food pairings\u2026'})+
+    field('cLink','Web page',d.link||'',{type:'url',ph:'https://\u2026'})+
+    (safeUrl(d.link)?'<p style="margin:-6px 0 12px"><a href="'+esc(safeUrl(d.link))+'" target="_blank" rel="noopener noreferrer">Open this page</a></p>':'')+
+    field('cBarcode','Barcode',d.barcode||'',{ph:'Filled in when you scan'});
+  if(guided)return guidedHTML(s,d,pics)+'<input type="file" id="labelIn" accept="image/*" multiple hidden><div hidden>'+fieldsHTML+'</div>';
   var note=s.lookup==='label-busy'?'Reading '+(s.pending>1?plural(s.pending,'photo'):'the label')+'\u2026'+(nl+s.pending<2?' You can snap the back label now; no need to wait.':''):s.lookup==='label-hit'?'Read '+plural(nl,'photo')+'. Filled in: '+(s.filled||[]).join(', ')+'. Check it over'+(nl<2?', and add the back label too if anything is missing.':'.'):
     s.lookup==='label-same'?'Read '+plural(nl,'photo')+'. Nothing new to add from that one.':
     s.lookup==='label-none'?(nl+(s.photos||[]).length<2?'Couldn\u2019t pick out the details from that photo. Snap the back label too, or try a closer, straight-on photo of the front.':'Couldn\u2019t pick out the details from those photos. Try closer, straight-on photos in good light, or type the name in.'):s.lookup==='label-err'?(s.labelErr||''):
@@ -7029,21 +7180,7 @@ function wineSheetHTML(s){
     webBlockHTML(s)+
     '<div class="field wfindf"><label for="cFind">Find this wine</label><input id="cFind" type="search" autocomplete="off" placeholder="Type the winery or wine name" value="'+esc(s.findQ||'')+'"><div id="cFindList" class="wfind" role="listbox">'+wnListHTML(s.findQ||'')+'</div>'+
       '<small>Searches free wine lists (Liv-ex LWIN, US label approvals, BC Liquor Stores, VinoFYI). Pick one to fill in the name, winery, type and region.</small></div>'+
-    field('cName','Wine name *',d.name||'',{ph:'e.g. Cabernet Franc Reserve'})+
-    field('cProducer','Winery or producer',d.producer||'',{ph:'e.g. Peller Estates'})+
-    '<div class="fieldrow">'+field('cVintage','Vintage',d.vintage||'',{type:'number',ph:'2021'})+
-      '<div class="field"><label for="cType">Type</label><select id="cType">'+typeOpts+'</select></div></div>'+
-    '<div class="fieldrow">'+field('cQty','Bottles',d.qty!==undefined&&d.qty!==''?d.qty:1,{type:'number'})+'</div>'+
-    '<div class="fieldrow">'+field('cLoc','Where it\u2019s stored',d.location||'',{ph:'e.g. Rack B, top shelf'})+field('cDrinkBy','Drink by (year)',d.drinkBy||'',{type:'number',ph:'2028'})+'</div>'+
-    '<div class="fieldrow">'+field('cGrapes','Grapes',d.grapes||'',{ph:'e.g. Cabernet Franc, Merlot'})+field('cRegion','Region',d.region||'',{ph:'e.g. Niagara Peninsula'})+'</div>'+
-    '<div class="fieldrow">'+field('cAbv','Alcohol (%)',d.abv||'',{type:'number',ph:'12.5'})+'<div class="field"><label for="cRating">Your rating</label><select id="cRating">'+rateOpts+'</select></div></div>'+
-    '<div class="fieldrow">'+field('cStyle','Style',d.style||'',{ph:'e.g. Full-bodied & firm'})+field('cSugar','Sugar',d.sugar||'',{ph:'e.g. 6 g/L'})+'</div>'+
-    '<div class="fieldrow">'+field('cApp','Appellation',d.appellation||'',{ph:'e.g. VQA Niagara Peninsula'})+field('cSize','Bottle size',d.size||'',{ph:'e.g. 750 ml'})+'</div>'+
-    field('cFlav','Flavours',d.flavours||'',{ph:'e.g. Cherry, Vanilla, Spice'})+
-    field('cNotes','About this wine',d.notes||'',{tag:'textarea',ph:'The description from the label or the winery: flavours, how it\u2019s made, food pairings\u2026'})+
-    field('cLink','Web page',d.link||'',{type:'url',ph:'https://\u2026'})+
-    (safeUrl(d.link)?'<p style="margin:-6px 0 12px"><a href="'+esc(safeUrl(d.link))+'" target="_blank" rel="noopener noreferrer">Open this page</a></p>':'')+
-    field('cBarcode','Barcode',d.barcode||'',{ph:'Filled in when you scan'})+
+    fieldsHTML+
     '<div class="err" id="err" role="alert"></div>'+
     '<div class="sheet-actions" style="flex-wrap:wrap">'+
       '<button class="btn primary" data-action="cellar-save">'+(isNew?'Add to cellar':'Save')+'</button>'+
@@ -7062,6 +7199,7 @@ function keepWineForm(){var s=S.sheet;if(!s||s.kind!=='wine')return;var f=readWi
 function openWineSheet(id){
   var w=id?cellarWine(id):null;
   S.sheet={kind:'wine',id:w?w.id:null,draft:w?Object.assign({},w):{qty:1,type:'red'}};
+  if(!w)S.sheet.step='start';
   renderSheet();
 }
 function saveWine(){
@@ -7733,9 +7871,12 @@ function applyLabelResults(s){
   /* an earlier version picked a web picture automatically; undo that if it was never chosen by hand */
 
   s.filled=filled;s.lookup=filled.length?'label-hit':(s.labelErr?'label-err':'label-same');
+  /* guided adding: after the front label, ask for the back (it usually has the description) */
+  if(s.step==='find'&&s.labelResps.length===1&&!s.pending&&!s.backAsked&&(d.name||d.producer)){s.backAsked=true;s.waitBack=true}
   renderSheet();
   /* the search works best with details from both sides: wait a little for the back label, then look it up anyway */
   clearTimeout(s.lookTimer);
+  if(s.waitBack)return;
   if(s.labelResps.length>=2)autoWebLookup(s);
   else if(s.labelResps.length===1)s.lookTimer=setTimeout(function(){if(S.sheet===s&&!s.pending&&s.labelResps.length===1)autoWebLookup(s)},20000);
 }
@@ -7744,7 +7885,9 @@ function readLabelPhotos(files){
   var s=S.sheet;if(!files.length||!s||s.kind!=='wine')return;
   keepWineForm();
   s.photos=s.photos||[];s.labelResps=s.labelResps||[];s.labelErr='';
-  s.pending=(s.pending||0)+files.length;s.lookup='label-busy';renderSheet();
+  s.pending=(s.pending||0)+files.length;s.lookup='label-busy';
+  if(s.step==='start'||s.step==='find'){guidedGo(s);if(s.labelResps.length+s.pending>=2)s.waitBack=false}
+  renderSheet();
   files.forEach(function(file){
     var bigP=imageToJpeg(file,1600,.85);
     var thumbP=imageToJpeg(file,560,.75).then(function(th){if(S.sheet!==s)return th;keepWineForm();if(s.photos.length<6)s.photos.push(th);renderSheet();return th}).catch(function(){return null});
@@ -7943,20 +8086,59 @@ function autoWebLookup(s){
   if(s.webStatus&&s.webStatus.state==='found')return;
   if(s.catTried!==[d0.name,d0.producer,d0.vintage].join('|')){
     s.catTried=[d0.name,d0.producer,d0.vintage].join('|');
+    s.st=s.st||{};s.st.cat='busy';
     s.webPrev=s.webStatus;s.webStatus={state:'busy'};renderSheet();
     catSnapshot().then(function(){
       if(S.sheet!==s)return;
-      var c=catFindForDraft(s.draft||{});
-      if(c&&catFillDraft(s,c))return;   /* the catalogue had it all: no web search needed */
-      s.webStatus={state:'busy'};
+      var c=catFindForDraft(s.draft||{});s.st=s.st||{};
+      if(c&&catFillDraft(s,c)){s.st.cat='hit';s.st.lcbo=s.st.lcbo||'skip';s.st.ts=s.st.ts||'skip';s.st.web='skip';renderSheet();return}   /* the catalogue had it all: no web search needed */
+      s.st.cat=c?'hit':'miss';
       /* the catalogue knew the wine's own page: reading a page is free, searching isn't */
-      if(c&&c.link&&helperUrl()){helperGet('/meta',{url:c.link}).then(function(info){if(S.sheet===s)applyWebInfo(s,info,false)}).catch(function(){webAfterCat(s)});return}
-      webAfterCat(s);
-    },function(){if(S.sheet===s){s.webStatus=null;webAfterCat(s)}});
+      if(c&&c.link&&helperUrl()){s.webStatus={state:'busy'};helperGet('/meta',{url:c.link}).then(function(info){if(S.sheet===s)applyWebInfo(s,info,false)}).catch(function(){webAfterCat(s)});return}
+      s.webStatus=null;
+      freeSources(s).then(function(enough){
+        if(S.sheet!==s)return;
+        if(enough){s.st.web='skip';renderSheet();return}
+        webAfterCat(s);
+      });
+    },function(){if(S.sheet===s){s.webStatus=null;s.st=s.st||{};s.st.cat='miss';freeSources(s).then(function(en){if(S.sheet!==s)return;if(en){s.st.web='skip';renderSheet()}else webAfterCat(s)})}});
     return;
   }
   webAfterCat(s);
 }
+function freeSources(s){
+  var d0=s.draft||{};s.st=s.st||{};
+  if(s.freeKey===[d0.name,d0.producer,d0.vintage].join('|'))return Promise.resolve(freeEnough(s));
+  s.freeKey=[d0.name,d0.producer,d0.vintage].join('|');
+  s.st.lcbo='busy';renderSheet();
+  return lcboLoad().catch(function(){}).then(function(){
+    if(S.sheet!==s)return null;
+    keepWineForm();var d=s.draft||{},m=lcboMatch(d);
+    if(!m.length){s.st.lcbo='miss';return null}
+    var sku=lcboSkuOfImg(m[0]);
+    return lcboFillDraftP(s,sku).then(function(r){
+      if(S.sheet!==s)return;
+      var dd=s.draft||{};
+      s.webImgs=[m[0]].concat((s.webImgs||[]).filter(function(u){return u!==m[0]}));
+      /* LCBO's bottle is the picture unless it's another year, or you've already picked one */
+      if(!(r&&r.other)&&!(dd.cover==='web'&&dd.img)&&!s.coverPicked){dd.img=m[0];dd.cover='web'}
+      s.st.lcbo=r&&r.o?'hit':'pic';
+    });
+  }).then(function(){
+    if(S.sheet!==s)return false;
+    var d=s.draft||{},yr=+d.vintage;
+    if(!yr||(d.cover==='web'&&d.img)){s.st.ts='skip';return freeEnough(s)}
+    s.st.ts='busy';renderSheet();
+    return techSheetPics(d,yr).then(function(pics){
+      if(S.sheet!==s)return false;
+      if(pics.length){s.vint={state:'found',year:yr,pics:pics};var dd=s.draft||{};if(!s.coverPicked){dd.img=pics[0];dd.cover='web'}s.st.ts='hit'}
+      else s.st.ts='miss';
+      return freeEnough(s);
+    });
+  }).catch(function(){s.st.lcbo=s.st.lcbo==='busy'?'miss':s.st.lcbo;s.st.ts=s.st.ts==='busy'?'miss':s.st.ts;return freeEnough(s)});
+}
+/* a description and a bottle picture: no need to spend a web search */
+function freeEnough(s){var d=s.draft||{};return !!(d.notes&&String(d.notes).length>=40&&((d.cover==='web'&&d.img)||(s.photos&&s.photos.length)))}
 function webAfterCat(s){
   if(!s||S.sheet!==s||!helperUrl()||!WEB_SEARCH){if(s&&s.webStatus&&s.webStatus.state==='busy'){s.webStatus=null;renderSheet()}return}
   var d=s.draft||{};if(!d.name&&!d.producer){s.webStatus=null;renderSheet();return}
@@ -9033,10 +9215,11 @@ function wnPick(i){
   if(o.link&&!d.link)d.link=o.link;
   if(o.style&&!d.notes){d.notes=o.style.charAt(0).toUpperCase()+o.style.slice(1)+'.';s.auto=s.auto||{};s.auto.notes=d.notes}
   s.findQ='';WN.res=[];s.lookup='';
+  if(s.step==='start')guidedGo(s);
   s.note='Filled in from '+(WN_SRC[o.src]||'a wine list')+'. Add the vintage and anything else on the label, then check it over.';
-  renderSheet();
   /* then look up the description, grapes and picture by itself */
   if(String(d.notes||'').length<40){s.webStatus=null;s.webKey=null;autoWebLookup(s)}
+  renderSheet();
 }
 /* wine barcodes from BC's open product list, in their own file that loads only when a barcode is scanned */
 var BCW={p:null};
@@ -9233,11 +9416,11 @@ function catAdd(id){
   var mine=catInMine(c);
   if(mine){mine.qty=(+mine.qty||0)+1;mine.updated=Date.now();saveCellar();if(S.tab==='cellar')render();toast('Added a bottle. You have '+plural(mine.qty,'bottle')+'.');renderSheet();return}
   var d=draftFromCat(c);
-  S.sheet={kind:'wine',id:null,draft:d,lookup:'cat',auto:{type:d.type},src:{},fromCat:true};
+  S.sheet={kind:'wine',id:null,draft:d,lookup:'cat',auto:{type:d.type},src:{},fromCat:true,step:d.notes?'confirm':'find',findGo:true};
   if(d.img){S.sheet.webImgs=[d.img];S.sheet.officialImg=d.img}
   if(d.notes){S.sheet.auto.notes=d.notes;S.sheet.src.notes='web'}
-  renderSheet();
   if(!d.notes)autoWebLookup(S.sheet);
+  renderSheet();
 }
 /* owner: take everything that isn't a wine (food, shop items, spirits, tickets) out of the shared catalogue for good */
 function catCleanNonWines(){
@@ -9419,7 +9602,7 @@ function handleBarcode(code){
     S.sheet={kind:'wine',id:ex.id,draft:Object.assign({},ex),note:'Already in your cellar, so one more bottle was added. You now have '+plural(ex.qty,'bottle')+'.'};
     renderSheet();return;
   }
-  S.sheet={kind:'wine',id:null,draft:{barcode:code,qty:1,type:'red'},lookup:'busy'};
+  S.sheet={kind:'wine',id:null,draft:{barcode:code,qty:1,type:'red'},lookup:'busy',step:'find',findGo:true,bcFlow:true};
   renderSheet();
   Promise.all([catGet(code),bcWineGet(code)]).then(function(a){
     /* BC's official list has the cleanest name, producer and vintage for its barcodes; the shared catalogue adds anything else it knows */
@@ -11915,7 +12098,11 @@ document.addEventListener('click',function(ev){
     case 'route-select':selectRouteStop(id,true);break;
     case 'cellar-scan':S.sheet={kind:'scan'};renderSheet();break;
     case 'scan-photo':var spi=$('#scanPhotoIn');if(spi)spi.click();break;
-    case 'cellar-add':openWineSheet(null);break;
+    case 'cellar-add':openWineSheet(null);setTimeout(function(){var f=$('#cFind');if(f)f.focus()},60);break;
+    case 'wine-step':if(S.sheet&&S.sheet.kind==='wine'){keepWineForm();S.sheet.step=t.dataset.step||'form';S.sheet.waitBack=false;renderSheet()}break;
+    case 'guided-skipback':if(S.sheet&&S.sheet.kind==='wine'){S.sheet.waitBack=false;renderSheet();autoWebLookup(S.sheet)}break;
+    case 'guided-qty':var gq=$('#cQty');if(gq){gq.value=Math.max(0,(parseInt(gq.value,10)||0)+(+t.dataset.d||0))}break;
+    case 'guided-restart':openWineSheet(null);break;
     case 'cellar-label':openWineSheet(null);var li=$('#labelIn');if(li)li.click();break;
     case 'cellar-label-again':var li2=$('#labelIn');if(li2)li2.click();break;
     case 'cat-retry':CAT.err='';CAT.list=null;renderSheet();catLoad(true);break;
@@ -12081,9 +12268,9 @@ document.addEventListener('click',function(ev){
     })();break;
     case 'cellar-photo-uncrop':keepWineForm();if(S.sheet&&S.sheet.photos&&S.sheet.fullOf){var ui=+t.dataset.i,cp=S.sheet.photos[ui];if(S.sheet.fullOf[cp])S.sheet.photos[ui]=S.sheet.fullOf[cp]}renderSheet();break;
     case 'cellar-photo-del':keepWineForm();if(S.sheet&&S.sheet.photos){S.sheet.photos.splice(+t.dataset.i,1)}renderSheet();break;
-    case 'cellar-photo-cover':keepWineForm();if(S.sheet&&S.sheet.photos){var pi=+t.dataset.i,pp=S.sheet.photos.splice(pi,1)[0];if(pp)S.sheet.photos.unshift(pp);S.sheet.draft.cover='mine';S.sheet.coverChosen=true}renderSheet();break;
+    case 'cellar-photo-cover':keepWineForm();if(S.sheet&&S.sheet.photos){S.sheet.coverPicked=true;var pi=+t.dataset.i,pp=S.sheet.photos.splice(pi,1)[0];if(pp)S.sheet.photos.unshift(pp);S.sheet.draft.cover='mine';S.sheet.coverChosen=true}renderSheet();break;
     case 'cellar-find-pick':wnPick(t.dataset.i);break;
-    case 'cellar-webimg':keepWineForm();if(S.sheet&&S.sheet.draft){S.sheet.draft.img=t.dataset.url;S.sheet.draft.cover='web';S.sheet.coverChosen=true}renderSheet();if(lcboSkuOfImg(t.dataset.url))lcboFillDraft(S.sheet,lcboSkuOfImg(t.dataset.url));break;
+    case 'cellar-webimg':keepWineForm();if(S.sheet&&S.sheet.draft){S.sheet.draft.img=t.dataset.url;S.sheet.draft.cover='web';S.sheet.coverChosen=true;S.sheet.coverPicked=true}renderSheet();if(lcboSkuOfImg(t.dataset.url))lcboFillDraft(S.sheet,lcboSkuOfImg(t.dataset.url));break;
     case 'cellar-webimg-off':keepWineForm();if(S.sheet&&S.sheet.draft){S.sheet.draft.cover='mine';S.sheet.coverChosen=true}renderSheet();break;
     case 'scan-lookup':var sci=$('#scanCode'),scv=sci?sci.value.replace(/\s/g,''):'';if(!scv){toast('Type the barcode number first');break}stopScan();handleBarcode(scv);break;
     case 'share-route':S.sheet={kind:'routeshare'};renderSheet();break;
