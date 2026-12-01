@@ -753,6 +753,12 @@ main{max-width:920px;margin:0 auto;padding:16px 16px 110px}
 .grow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:end}
 .gqty{display:flex;align-items:center;gap:6px}.gqty input{width:52px;text-align:center}
 .gadd{width:100%;justify-content:center;font-size:17px;padding:14px;margin-top:4px}
+.gfav{width:100%;justify-content:center;margin-top:8px;font-size:15px;padding:12px}.gfav svg{width:18px;height:18px}.gfav.on{color:var(--accent-text);border-color:var(--accent-text)}
+.wvfav.on{color:#C2185B}.wvfav.on svg{fill:currentColor}
+@media (max-width:430px){.wvd .wvkick{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.wvd .sheet-head{justify-content:flex-end}}
+.cchip.cfav svg{width:14px;height:14px;margin-right:2px;vertical-align:-2px}.cchip.cfav small{font-size:11px;opacity:.75}
+.wfavh{font-family:var(--serif);font-size:18px;margin:18px 2px 8px}
+.wrow.saved .wside{display:flex;align-items:center}
 .gfoot{display:flex;justify-content:space-between;flex-wrap:wrap;margin-top:4px}.gfoot .glink{margin:0}.vintpic .note:last-child{margin-bottom:0!important}.vintpic.hl{background:var(--surface);border:1px solid rgba(201,151,62,.55);border-radius:14px;padding:10px 12px}
 .wvlcbo{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(180deg,rgba(201,151,62,.10),rgba(201,151,62,.03)),var(--surface);border:1px solid rgba(201,151,62,.55);border-radius:16px;padding:12px 14px;margin:4px 0 12px}
 .wvlcbo-t{min-width:0}.wvlcbo-t b{display:block;font-family:var(--serif);font-size:26px;font-weight:700;line-height:1.15;color:var(--ink);margin-top:2px;font-variant-numeric:tabular-nums}
@@ -2182,7 +2188,7 @@ function shareApp(){
 }
 /* Privacy policy and terms (also published as privacy.html and terms.html beside the app) */
 var LEGAL_DATE='November 30, 2026';
-var LEGAL_PRIVACY='<h3>Who runs FatRaisin</h3><p>FatRaisin is a personal, independent app for finding Canadian and US wineries, breweries, distilleries and cideries, and for keeping track of your own wine cellar. It is run by one person (\u201cthe owner\u201d), not a company, and isn\u2019t affiliated with any winery, brewery, distillery, Google or Apple. This policy explains what information the app uses, where it goes, and the choices you have.</p><h3>What stays on your device</h3><p>Your favourites, route plan, cellar list, label and place photos, stamp photos, the events you\u2019re going to, the places you\u2019ve marked as visited, your profile, corrected map pins, and app settings are saved in your browser\u2019s storage on your own device. If you aren\u2019t signed in, none of this leaves your device except as described under \u201cServices the app uses\u201d below.</p><h3>If you sign in</h3><p>Accounts use Firebase Authentication, a Google service. If you sign in with email and password, Firebase receives your email address and a secure version of your password. If you sign in with Google, Google shares your name, email address and profile picture with the app. If you sign in with Apple, Apple shares your name and email address (or a private relay address, if you choose to hide your email). This is used only to show who is signed in and to sync your data. When you\u2019re signed in, your favourites, route plan, cellar list (but not label photos), the events you\u2019re going to, your passport of places visited (with visit dates) and your profile are stored in a Firestore database (also Google) under your account so they appear on any device you sign into. Only your signed-in account can read or change your data through the app. As the Firebase project administrator, the owner can technically see stored account data, but only looks at it to fix problems or to delete data you ask to have deleted.</p><h3>Shared wine catalogue</h3><p>When you add a wine to your cellar while signed in, its details are added to a shared catalogue that anyone using FatRaisin can see: the name, producer, vintage, type, grapes, region, alcohol, barcode, web link, picture link and description of the wine. Your bottle counts, prices, where you store it, your rating and your photos are never shared, and your name isn\u2019t shown with catalogue entries. Wines in the catalogue may be kept even if you remove them from your cellar.</p><h3>Your profile and passport</h3><p>You can give yourself a profile name, a drink avatar or a profile photo, and a home province (used to show events near you). A profile photo is shrunk to a small square on your device before it\u2019s saved to your account. Your passport (the places you stamp and when) is private to you, except as described under \u201cLeaderboard\u201d below. Your profile name and avatar only appear publicly next to reviews you post, and your profile photo and email never do. The passport card you can share (for example to Instagram) is made on your device, isn\u2019t uploaded anywhere by the app, and is only shared if you choose to share it, after which the service you share it to has its own privacy terms.</p><h3>Stamp photos</h3><p>When you stamp a place in your passport you can add a photo of its building or sign (it\u2019s needed for the stamp to count on the leaderboard). If you aren\u2019t signed in, the photo stays on your device. If you are signed in, a smaller copy is also sent to the owner (stored in Firestore with the place, the kind of photo, the time, your account ID and whether your location showed you far from the place), so places without a photo can be given one in the app. Only you and the owner can see the photos you send; a photo the owner chooses to use for a place may be shown to everyone, without your name. Please keep people out of these photos. Deleting your account deletes the photos you sent.</p><h3>Leaderboard</h3><p>The leaderboard is off unless you join it. If you join, your profile name, your drink avatar, your country and how many places you\u2019ve stamped with a photo (in total and this month) are shown publicly to everyone using FatRaisin. Your stamped places themselves, your photos and your location are not shown. When you stamp, your current location (if you\u2019ve allowed it) is checked on your device against the place\u2019s location, so stamps made far away don\u2019t count; the location itself isn\u2019t sent. You can leave the leaderboard at any time, which removes your entry, and deleting your account removes it too.</p><h3>Ratings and reviews</h3><p>If you rate or review a place, your rating, your review and your profile name and avatar (not your photo or email) are shown publicly to everyone using FatRaisin. You can edit or delete your review at any time, and deleting your account deletes your reviews. If you report a review, the report goes to the owner without showing your name to the reviewer.</p><h3>Suggested places</h3><p>If you use \u201cSuggest a place\u201d, the details you enter are sent to the owner along with your name and email address, so the owner can follow up. Only the owner can see suggestions.</p><h3>Services the app uses</h3><p>Some features send information to outside services, only when you use them:<br>\u2022 <b>Map</b>: the map is drawn with OpenFreeMap using OpenStreetMap data, and driving routes come from OSRM. To show the map, your device requests map images for the area you\u2019re looking at; when you plan a route, the stops\u2019 positions are sent to OSRM.<br>\u2022 <b>Instagram</b>: when you tap <b>Show recent posts</b> on a place, that place\u2019s posts load from Instagram, which may set its own cookies.<br>\u2022 <b>Place photos</b>: photos and logos shown for a place load from that place\u2019s own website.<br>\u2022 <b>Label reading</b>: when you photograph a wine label, the photo is sent to the owner\u2019s label reader on Cloudflare (Workers AI), which reads the text and sends it back; the photo isn\u2019t kept. If that isn\u2019t available, the label is read on your device.<br>\u2022 <b>Open Food Facts</b>: when you scan a barcode, the barcode number is sent to this free product database.<br>\u2022 <b>FatRaisin web lookup</b>: to find a wine\u2019s official page, the wine\u2019s name, producer and vintage (or a web link you paste) are sent to the owner\u2019s small helper on Cloudflare. It searches the web through Tavily (a web search service) and reads the wine\u2019s public web page. Answers are kept for one day so the same search isn\u2019t repeated. No personal information is sent.<br>\u2022 <b>Wine pictures from the web</b>: when a website won\u2019t let its wine picture show inside the app, the picture is fetched through wsrv.nl, a free public image service, which receives only the picture\u2019s web address. Pictures offered from LCBO load from lcbo.com in the same way.<br>\u2022 <b>Driving routes</b>: route lines, distances and times come from OSRM (free OpenStreetMap routing), which receives the coordinates of your stops (and your location if you choose to start from it).<br>\u2022 <b>Links</b>: directions, websites, Instagram, OpenTable, Tock and other links open those services, under their own privacy terms.<br>Each of these services handles the information under its own privacy policy.</p><h3>Camera and location</h3><p>The camera is used only when you tap to scan a barcode, photograph a label or take a stamp photo. Live camera video is read on your device and isn\u2019t recorded. Label photos are handled as described under \u201cLabel reading\u201d, and stamp photos as described under \u201cStamp photos\u201d. Your location is used on your device to show distances, nearby places and routes. It isn\u2019t stored on any server, and shared route links never include anyone\u2019s location.</p><h3>What the app doesn\u2019t do</h3><p>No advertising, no analytics or tracking, and your information is never sold or shared for marketing.</p><h3>Age</h3><p>FatRaisin is about alcoholic drinks and is meant for people of legal drinking age where they live (19 in most of Canada; 18 in Alberta, Manitoba and Quebec; 21 in the United States).</p><h3>Deleting your data</h3><p>Data on your device is removed by clearing your browser\u2019s website data for FatRaisin. To delete your account and everything synced to it, including your profile, passport and reviews, sign in, open the Account tab and tap <b>Delete my account</b>; it\u2019s deleted straight away. You can also email the owner (below) to have it deleted.</p><h3>Changes and contact</h3><p>This policy may be updated as the app changes; the date at the top shows the latest version. Questions or requests: <a href="mailto:algeorge444@gmail.com">algeorge444@gmail.com</a> or the <a href="support.html">support page</a>.</p>';
+var LEGAL_PRIVACY='<h3>Who runs FatRaisin</h3><p>FatRaisin is a personal, independent app for finding Canadian and US wineries, breweries, distilleries and cideries, and for keeping track of your own wine cellar. It is run by one person (\u201cthe owner\u201d), not a company, and isn\u2019t affiliated with any winery, brewery, distillery, Google or Apple. This policy explains what information the app uses, where it goes, and the choices you have.</p><h3>What stays on your device</h3><p>Your favourites, route plan, cellar list, label and place photos, stamp photos, the events you\u2019re going to, the places you\u2019ve marked as visited, your profile, corrected map pins, and app settings are saved in your browser\u2019s storage on your own device. If you aren\u2019t signed in, none of this leaves your device except as described under \u201cServices the app uses\u201d below.</p><h3>If you sign in</h3><p>Accounts use Firebase Authentication, a Google service. If you sign in with email and password, Firebase receives your email address and a secure version of your password. If you sign in with Google, Google shares your name, email address and profile picture with the app. If you sign in with Apple, Apple shares your name and email address (or a private relay address, if you choose to hide your email). This is used only to show who is signed in and to sync your data. When you\u2019re signed in, your favourites, route plan, cellar list (but not label photos), the events you\u2019re going to, your passport of places visited (with visit dates) and your profile are stored in a Firestore database (also Google) under your account so they appear on any device you sign into. Only your signed-in account can read or change your data through the app. As the Firebase project administrator, the owner can technically see stored account data, but only looks at it to fix problems or to delete data you ask to have deleted.</p><h3>Shared wine catalogue</h3><p>When you add a wine to your cellar while signed in, its details are added to a shared catalogue that anyone using FatRaisin can see: the name, producer, vintage, type, grapes, region, alcohol, barcode, web link, picture link and description of the wine. Your bottle counts, prices, where you store it, your rating and your photos are never shared, and your name isn\u2019t shown with catalogue entries. Wines in the catalogue may be kept even if you remove them from your cellar.</p><h3>Your profile and passport</h3><p>You can give yourself a profile name, a drink avatar or a profile photo, and a home province (used to show events near you). A profile photo is shrunk to a small square on your device before it\u2019s saved to your account. Your passport (the places you stamp and when) is private to you, except as described under \u201cLeaderboard\u201d below. Your profile name and avatar only appear publicly next to reviews you post, and your profile photo and email never do. The passport card you can share (for example to Instagram) is made on your device, isn\u2019t uploaded anywhere by the app, and is only shared if you choose to share it, after which the service you share it to has its own privacy terms.</p><h3>Stamp photos</h3><p>When you stamp a place in your passport you can add a photo of its building or sign (it\u2019s needed for the stamp to count on the leaderboard). If you aren\u2019t signed in, the photo stays on your device. If you are signed in, a smaller copy is also sent to the owner (stored in Firestore with the place, the kind of photo, the time, your account ID and whether your location showed you far from the place), so places without a photo can be given one in the app. Only you and the owner can see the photos you send; a photo the owner chooses to use for a place may be shown to everyone, without your name. Please keep people out of these photos. Deleting your account deletes the photos you sent.</p><h3>Leaderboard</h3><p>The leaderboard is off unless you join it. If you join, your profile name, your drink avatar, your country and how many places you\u2019ve stamped with a photo (in total and this month) are shown publicly to everyone using FatRaisin. Your stamped places themselves, your photos and your location are not shown. When you stamp, your current location (if you\u2019ve allowed it) is checked on your device against the place\u2019s location, so stamps made far away don\u2019t count; the location itself isn\u2019t sent. You can leave the leaderboard at any time, which removes your entry, and deleting your account removes it too.</p><h3>Ratings and reviews</h3><p>If you rate or review a place, your rating, your review and your profile name and avatar (not your photo or email) are shown publicly to everyone using FatRaisin. You can edit or delete your review at any time, and deleting your account deletes your reviews. If you report a review, the report goes to the owner without showing your name to the reviewer.</p><h3>Suggested places</h3><p>If you use \u201cSuggest a place\u201d, the details you enter are sent to the owner along with your name and email address, so the owner can follow up. Only the owner can see suggestions.</p><h3>Services the app uses</h3><p>Some features send information to outside services, only when you use them:<br>\u2022 <b>Map</b>: the map is drawn with OpenFreeMap using OpenStreetMap data, and driving routes come from OSRM. To show the map, your device requests map images for the area you\u2019re looking at; when you plan a route, the stops\u2019 positions are sent to OSRM.<br>\u2022 <b>Instagram</b>: when you tap <b>Show recent posts</b> on a place, that place\u2019s posts load from Instagram, which may set its own cookies.<br>\u2022 <b>Place photos</b>: photos and logos shown for a place load from that place\u2019s own website.<br>\u2022 <b>Label reading</b>: when you photograph a wine label, the photo is sent to the owner\u2019s label reader on Cloudflare (Workers AI), which reads the text and sends it back; the photo isn\u2019t kept. If that isn\u2019t available, the label is read on your device.<br>\u2022 <b>Open Food Facts</b>: when you scan a barcode, the barcode number is sent to this free product database.<br>\u2022 <b>FatRaisin web lookup</b>: to find a wine\u2019s official page, the wine\u2019s name, producer and vintage (or a web link you paste) are sent to the owner\u2019s small helper on Cloudflare. It searches the web through Tavily (a web search service) and reads the wine\u2019s public web page. Answers are kept for one day so the same search isn\u2019t repeated. No personal information is sent.<br>\u2022 <b>Sharing a wine</b>: a wine link holds that wine\u2019s details (name, winery, vintage, description, picture address) and, if you\u2019re signed in, your first name, so the person you send it to can see who shared it. Nothing else from your cellar or account is in the link. Wines you keep as favourites are saved on your phone and, when you\u2019re signed in, with your account.<br>\u2022 <b>Wine pictures from the web</b>: when a website won\u2019t let its wine picture show inside the app, the picture is fetched through wsrv.nl, a free public image service, which receives only the picture\u2019s web address. Pictures offered from LCBO load from lcbo.com in the same way.<br>\u2022 <b>Driving routes</b>: route lines, distances and times come from OSRM (free OpenStreetMap routing), which receives the coordinates of your stops (and your location if you choose to start from it).<br>\u2022 <b>Links</b>: directions, websites, Instagram, OpenTable, Tock and other links open those services, under their own privacy terms.<br>Each of these services handles the information under its own privacy policy.</p><h3>Camera and location</h3><p>The camera is used only when you tap to scan a barcode, photograph a label or take a stamp photo. Live camera video is read on your device and isn\u2019t recorded. Label photos are handled as described under \u201cLabel reading\u201d, and stamp photos as described under \u201cStamp photos\u201d. Your location is used on your device to show distances, nearby places and routes. It isn\u2019t stored on any server, and shared route links never include anyone\u2019s location.</p><h3>What the app doesn\u2019t do</h3><p>No advertising, no analytics or tracking, and your information is never sold or shared for marketing.</p><h3>Age</h3><p>FatRaisin is about alcoholic drinks and is meant for people of legal drinking age where they live (19 in most of Canada; 18 in Alberta, Manitoba and Quebec; 21 in the United States).</p><h3>Deleting your data</h3><p>Data on your device is removed by clearing your browser\u2019s website data for FatRaisin. To delete your account and everything synced to it, including your profile, passport and reviews, sign in, open the Account tab and tap <b>Delete my account</b>; it\u2019s deleted straight away. You can also email the owner (below) to have it deleted.</p><h3>Changes and contact</h3><p>This policy may be updated as the app changes; the date at the top shows the latest version. Questions or requests: <a href="mailto:algeorge444@gmail.com">algeorge444@gmail.com</a> or the <a href="support.html">support page</a>.</p>';
 var LEGAL_TERMS='<h3>About these terms</h3><p>By using FatRaisin you agree to these terms. If you don\u2019t agree, please don\u2019t use the app.</p><h3>What FatRaisin is</h3><p>A free, personal, independently built app for browsing Canadian and US wineries, breweries, distilleries and cideries, planning visits, and keeping track of your own wine cellar. It isn\u2019t affiliated with, endorsed by, or run for any of the businesses it lists, or for Google or Apple.</p><h3>Age and responsible use</h3><p>You must be of legal drinking age where you live to use FatRaisin. Please drink responsibly and never drink and drive. Plan a designated driver or another way home when visiting places on a route.</p><h3>Information is provided \u201cas is\u201d</h3><p>Addresses, phone numbers, websites, opening hours, events, prices, wine details, pictures and anything filled in automatically from labels, barcodes or the web can be wrong or out of date. Always check directly with a business before you visit or buy. The app is provided without any warranty, and the owner isn\u2019t responsible for decisions made based on it.</p><h3>Maps, routes and outside services</h3><p>Maps, routes, label reading and search are provided by outside services (including OpenFreeMap and OpenStreetMap, OSRM, Tesseract, Firebase, Open Food Facts, Serper and Cloudflare), each under its own terms. Direction links open Google Maps or Apple Maps. Routes and distances are estimates; follow road signs and local laws.</p><h3>Your account</h3><p>Accounts run on Firebase (Google). Keep your sign-in details safe. The owner isn\u2019t responsible for data loss or service interruptions, and may remove accounts that misuse the app.</p><h3>Your content</h3><p>Your cellar, notes, photos and favourites are yours. Photos stay on your device. Wine details and descriptions you add are shared in the wine catalogue for everyone; by adding them you allow FatRaisin to show them there. Please keep descriptions about the wine itself and don\u2019t include personal information.</p><h3>Reviews</h3><p>Reviews should be honest, about your own visit, and respectful. Don\u2019t post anything offensive, hateful, sexual, threatening, false, or that includes someone\u2019s personal information, and don\u2019t post ads or spam. Anyone can report a review or hide reviews from a particular person, and the owner may remove reviews that break these rules.</p><h3>Acceptable use</h3><p>Don\u2019t misuse the app or the services behind it: for example, don\u2019t try to get around the owner-only tools, overload the web lookup, or use the app for anything unlawful.</p><h3>Changes</h3><p>FatRaisin is a personal project and may change, pause or stop at any time without notice. These terms may be updated; the date at the top shows the latest version.</p><h3>Contact</h3><p>Questions: <a href="mailto:algeorge444@gmail.com">algeorge444@gmail.com</a> or the <a href="support.html">support page</a>.</p>';
 /* ----- app-store essentials: support, account deletion, age check, offline ----- */
 var APPLE_ICON='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.9-1.1-2.9-4.2zM13.9 5.1c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>';
@@ -2388,6 +2394,11 @@ function checkOwnerHash(){
     try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}
     if(US_PENDING){US_HASH='#c='+encodeURIComponent(cr);return}
     setTimeout(function(){try{chalOpen(cr)}catch(e){}},300);
+  }else if(location.hash.indexOf('#w=')===0){
+    var wraw=location.hash.slice(3),wo=null;
+    try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}
+    try{wo=JSON.parse(unb64u(decodeURIComponent(wraw)))}catch(e){}
+    setTimeout(function(){if(wo)openSharedWine(wo);else toast('That wine link is incomplete. Ask for it to be sent again.')},300);
   }else if(location.hash.indexOf('#e=')===0){
     var id=decodeURIComponent(location.hash.slice(3));
     try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}
@@ -5016,6 +5027,7 @@ function fbApplyCloud(data){
   if(data.visited&&typeof data.visited==='object'){S.visited=Object.assign({},data.visited,S.visited||{});try{localStorage.setItem(VISKEY,JSON.stringify(S.visited))}catch(e){}}
   if(data.play)try{playMerge(data.play)}catch(e){}
   if(Array.isArray(data.savedRoutes))try{mergeSavedRoutes(data.savedRoutes)}catch(e){}
+  if(Array.isArray(data.wfav))try{mergeWfav(data.wfav)}catch(e){}
   if(Array.isArray(data.attending)){var at={};(S.attending||[]).concat(data.attending).forEach(function(x){at[x]=1});S.attending=Object.keys(at);try{localStorage.setItem(ATKEY,JSON.stringify(S.attending))}catch(e){}}
   if(Array.isArray(data.cellar)){
     var cb={};(S.cellar||[]).forEach(function(w){cb[w.id]=w});
@@ -5054,6 +5066,7 @@ function fbPushNow(){
     visited:S.visited||{},
     play:S.play||{},
     savedRoutes:savedRoutes(),
+    wfav:wfavList(),
     updated:Date.now()
   }).then(function(){S.fbSyncErr=''}).catch(function(e){S.fbSyncErr='Could not save to your account: '+e.message;if(!fbPushNow.warned){fbPushNow.warned=true;toast('Couldn\u2019t save to your account. Your changes are kept on this phone.')}});
 }
@@ -6455,19 +6468,91 @@ function cellarHTML(){
       (needN?'<button class="cfillbar" data-action="cfill-all">✨<span>'+plural(needN,'wine')+' could use more details</span><b>Fill in</b></button>':''):'')+
     '<div class="cactions"><button class="btn primary" data-action="cellar-label">'+CAM_ICON+'<span>Snap the label</span></button><button class="btn primary" data-action="cellar-scan">'+BARCODE_ICON+'<span>Scan barcode</span></button></div>'+
     '<div class="csub"><button class="btn" data-action="cellar-add">'+I.search+'<span>Type the name</span></button><button class="btn" data-action="cat-open">'+BOOK_ICON+'<span>Browse catalogue</span></button></div>';
-  if(!all.length)return h+emptyHTML('glass','Your cellar is empty','Snap a bottle\u2019s label and FatRaisin fills in the name, producer, vintage and type for you. You can also scan a barcode or browse the catalogue.','');
+  if(!all.length)return h+emptyHTML('glass','Your cellar is empty','Snap a bottle\u2019s label and FatRaisin fills in the name, producer, vintage and type for you. You can also scan a barcode or browse the catalogue.','')+
+    (wfavLive().length?'<h3 class="wfavh">Favourites saved from friends</h3><div class="clist">'+wfavRowsHTML()+'</div>':'');
   var types={};all.forEach(function(w){types[w.type||'other']=1});
+  var favN=all.filter(function(w){return w.fav}).length+wfavLive().length;
   h+='<div class="cfilters" role="group" aria-label="Filter by type"><button class="cchip" data-action="cellar-filter" data-val="all" aria-pressed="'+(f==='all')+'">All</button>'+
+    '<button class="cchip cfav" data-action="cellar-filter" data-val="fav" aria-pressed="'+(f==='fav')+'">'+I.heart+'Favourites'+(favN?' <small>'+favN+'</small>':'')+'</button>'+
     WTYPES.filter(function(t){return types[t[0]]}).map(function(t){return '<button class="cchip" data-action="cellar-filter" data-val="'+t[0]+'" aria-pressed="'+(f===t[0])+'" style="--c:'+t[2]+'"><i></i>'+esc(t[1])+'</button>'}).join('')+'</div>'+
     '<div class="ctools"><input id="cSearch" type="search" placeholder="Search your cellar" value="'+esc(S.cSearch||'')+'" aria-label="Search your cellar">'+
     '<select id="cSort" aria-label="Sort"><option value="recent"'+(sort==='recent'?' selected':'')+'>Newest</option><option value="name"'+(sort==='name'?' selected':'')+'>Name</option><option value="vintage"'+(sort==='vintage'?' selected':'')+'>Vintage</option><option value="qty"'+(sort==='qty'?' selected':'')+'>Most bottles</option></select></div>'+
     '<div class="clist" id="clist">'+cellarListInner()+'</div>';
   return h;
 }
+/* ===== Sharing a wine and favourite wines =====
+   A share link (#w=...) carries the wine's details in the link itself (no account needed). Favourites are your own
+   cellar wines with w.fav, plus wines kept from a share link (S.wfav, synced as `wfav`; removed ones stay as gone:1 so
+   they don't come back from another device). */
+function wfavList(){if(!S.wfav){try{S.wfav=JSON.parse(localStorage.getItem('cellardoor:wfav:v1'))||[]}catch(e){S.wfav=[]}}return S.wfav}
+function wfavLive(){return wfavList().filter(function(x){return x&&!x.gone})}
+function saveWfav(){try{localStorage.setItem('cellardoor:wfav:v1',JSON.stringify(wfavList()))}catch(e){}if(typeof fbPushDebounced==='function')fbPushDebounced()}
+function mergeWfav(list){
+  var mine=wfavList(),by={};mine.forEach(function(x){if(x&&x.id)by[x.id]=x});
+  (list||[]).forEach(function(x){if(!x||!x.id)return;var m=by[x.id];if(!m){mine.push(x);by[x.id]=x}else if((x.at||0)>(m.at||0))Object.assign(m,x)});
+  S.wfav=mine;try{localStorage.setItem('cellardoor:wfav:v1',JSON.stringify(mine))}catch(e){}
+}
+function wkey(o){return [o.n||o.name,o.p||o.producer,o.v||o.vintage].map(function(x){return normPlaceName(String(x||''))}).join('|')}
+function b64u(str){return btoa(unescape(encodeURIComponent(str))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unb64u(x){x=String(x).replace(/-/g,'+').replace(/_/g,'/');while(x.length%4)x+='=';return decodeURIComponent(escape(atob(x)))}
+function wineShareObj(w){
+  var by=S.fbUser&&S.fbUser.displayName?String(S.fbUser.displayName).split(/\s+/)[0]:'';
+  var o={n:w.name,p:w.producer,v:w.vintage,t:w.type,g:w.grapes,r:w.region,a:w.abv,d:String(w.notes||'').slice(0,500),
+    i:(w.cover!=='mine'&&/^https?:\/\//.test(w.img||''))?w.img:'',l:w.link,s:w.style,f:w.flavours,su:w.sugar,ap:w.appellation,z:w.size,k:w.lcbo,ly:w.lcboYear,by:by};
+  Object.keys(o).forEach(function(k){if(o[k]===undefined||o[k]===null||o[k]===''||o[k]===0)delete o[k]});
+  return o;
+}
+function shareWine(w){
+  var o=wineShareObj(w),url=OFFICIAL_URL+'#w='+b64u(JSON.stringify(o));
+  var title=(w.vintage?w.vintage+' ':'')+w.name+(w.producer&&w.producer!==w.name?' \u2013 '+w.producer:'');
+  sendLink(title,'Try this wine: '+title,url,'Wine link copied');
+}
+function draftFromShare(o){
+  var d={name:o.n||'',producer:o.p||'',vintage:o.v||'',type:o.t||'red',grapes:o.g||'',region:o.r||'',abv:o.a||'',notes:o.d||'',
+    link:o.l||'',style:o.s||'',flavours:o.f||'',sugar:o.su||'',appellation:o.ap||'',size:o.z||'',lcbo:o.k||'',lcboYear:o.ly||'',qty:1};
+  if(o.i){d.img=o.i;d.cover='web'}
+  return d;
+}
+function openSharedWine(o,favId){
+  if(!o||!(o.n||o.p)){toast('That wine link is incomplete.');return}
+  S.sheet={kind:'wshare',o:o,favId:favId||''};renderSheet();
+}
+function wshareHTML(s){
+  var o=s.o||{},d=draftFromShare(o),k=wkey(o);
+  var mine=(S.cellar||[]).filter(function(w){return wkey(w)===k})[0];
+  var fav=wfavLive().filter(function(x){return wkey(x.o||{})===k})[0];
+  var tn={};WTYPES.forEach(function(t){tn[t[0]]=t[1]});
+  var line2=[d.producer&&d.producer!==d.name?d.producer:'',d.vintage,tn[d.type]||''].filter(Boolean).join(' \u00b7 ');
+  var line3=[d.grapes,d.region,+d.abv?(+d.abv)+'%':''].filter(Boolean).join(' \u00b7 ');
+  var title=s.favId?'One of your favourites':(o.by?esc(o.by)+' shared a wine with you':'A wine to try');
+  return '<div class="sheet-head"><h2 id="sheetTitle">'+title+'</h2><button class="btn icon" data-action="close" aria-label="Close">'+I.x+'</button></div>'+
+    '<div class="gcard"><div class="gpic">'+(d.img?'<img src="'+esc(d.img)+'" alt="" referrerpolicy="no-referrer" '+IMGERR+'>':bottleSVG(d.type))+'</div>'+
+      '<div class="gtxt"><b>'+esc(d.name||d.producer)+'</b>'+(line2?'<span>'+esc(line2)+'</span>':'')+(line3?'<span class="g3">'+esc(line3)+'</span>':'')+
+      (d.flavours?'<span class="g3">'+esc(d.flavours)+'</span>':'')+
+      (d.notes?'<p>'+esc(String(d.notes).slice(0,220))+(String(d.notes).length>220?'\u2026':'')+'</p>':'')+'</div></div>'+
+    (mine?'<p class="gnote">This wine is already in your cellar ('+plural(+mine.qty||0,'bottle')+').</p>':'')+
+    (mine?'<button class="btn primary gadd" data-action="cellar-view" data-id="'+mine.id+'">Open it in my cellar</button>':
+      '<button class="btn primary gadd" data-action="wshare-add">Add to my cellar</button>')+
+    (mine?'':fav?'<button class="btn gfav on" data-action="wshare-unfav" data-id="'+fav.id+'">'+I.heartFill+'<span>In your favourites \u00b7 Remove</span></button>':
+      '<button class="btn gfav" data-action="wshare-fav">'+I.heart+'<span>Add to my favourites</span></button>')+
+    (d.link&&safeUrl(d.link)?'<p style="text-align:center;margin:12px 0 0"><a href="'+esc(safeUrl(d.link))+'" target="_blank" rel="noopener noreferrer">See the wine\u2019s web page</a></p>':'');
+}
+function wfavRowsHTML(){
+  var list=wfavLive().slice().sort(function(a,b){return (b.at||0)-(a.at||0)});
+  if(!list.length)return '';
+  return '<div class="wlist">'+list.map(function(x){
+    var o=x.o||{},sub=[o.p&&o.p!==o.n?o.p:'',o.v,o.by?'from '+o.by:''].filter(Boolean).join(' \u00b7 ');
+    return '<div class="wrow saved"><button class="wthumb" data-action="wfav-open" data-id="'+x.id+'" aria-label="See '+esc(o.n||'')+'">'+
+      (o.i?'<img src="'+esc(o.i)+'" alt="" loading="lazy" referrerpolicy="no-referrer" '+IMGERR+'>':bottleSVG(o.t))+'</button>'+
+      '<div class="wmain" data-action="wfav-open" data-id="'+x.id+'"><b>'+esc(o.n||o.p||'')+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+
+        '<span class="wline"><i style="background:'+wtype(o.t||'red')[2]+'"></i>Not in your cellar</span></div>'+
+      '<div class="wside"><button class="btn small" data-action="wfav-add" data-id="'+x.id+'">Add</button></div></div>';
+  }).join('')+'</div>';
+}
 function cellarListInner(){
   var f=S.cFilter||'all',q=(S.cSearch||'').trim().toLowerCase(),sort=S.cSort||'recent';
   var list=(S.cellar||[]).filter(function(w){
-    if(f!=='all'&&(w.type||'other')!==f)return false;
+    if(f==='fav'){if(!w.fav)return false}else if(f!=='all'&&(w.type||'other')!==f)return false;
     if(q&&[w.name,w.producer,w.vintage,w.location,w.notes,w.grapes,w.region].join(' ').toLowerCase().indexOf(q)<0)return false;
     return true;
   });
@@ -6478,7 +6563,16 @@ function cellarListInner(){
     if(sort==='qty')return (+b.qty||0)-(+a.qty||0);
     return (b.added||0)-(a.added||0);
   });
+  if(f==='fav'){
+    var saved=q?'':wfavRowsHTML();
+    if(!list.length&&!saved)return emptyHTML('heart','No favourites yet','Tap the heart on one of your wines to keep it here. Wines friends share with you can be saved here too.','',true);
+    if(!list.length)return saved;
+    return cellarRowsHTML(list)+(saved?'<h3 class="wfavh">Saved from friends</h3>'+saved:'');
+  }
   if(!list.length)return emptyHTML('search','No wines match','Try another word, or clear the type filter.','',true);
+  return cellarRowsHTML(list);
+}
+function cellarRowsHTML(list){
   return '<div class="wlist">'+list.map(function(w){
     var t=wtype(w.type),qty=+w.qty||0;
     var sub=[w.producer,w.vintage].filter(Boolean).join(' · ');
@@ -6654,7 +6748,9 @@ function wineViewHTML(s){
   var where=[w.producer&&normPlaceName(w.name).indexOf(normPlaceName(w.producer))<0?w.producer:'',w.region].filter(Boolean).join(' · ')||t[1];
   return '<div class="wvd">'+
     '<div class="sheet-head"><h2 id="sheetTitle" class="wvkick">Cellar detail</h2>'+
-      '<div class="wvhead"><button class="btn small" data-action="cellar-edit" data-id="'+w.id+'">Edit</button>'+
+      '<div class="wvhead"><button class="btn icon" data-action="cellar-share" data-id="'+w.id+'" aria-label="Share this wine">'+I.share+'</button>'+
+      '<button class="btn icon wvfav'+(w.fav?' on':'')+'" data-action="cellar-fav" data-id="'+w.id+'" aria-pressed="'+(!!w.fav)+'" aria-label="'+(w.fav?'Remove from favourites':'Add to favourites')+'">'+(w.fav?I.heartFill:I.heart)+'</button>'+
+      '<button class="btn small" data-action="cellar-edit" data-id="'+w.id+'">Edit</button>'+
       '<button class="btn icon" data-action="close" aria-label="Close">'+I.x+'</button></div></div>'+
     '<div class="wvstage">'+'<span class="wvfloor" aria-hidden="true"></span>'+(imgs.length?'<div class="wvhero'+(imgs.length===1?' one':'')+'">'+imgs.map(function(u){
         var mine=cphList(w.id),alt=u===w.img&&mine[0]&&mine[0]!==u?mine[0]:'';
@@ -7107,7 +7203,7 @@ function guidedHTML(s,d,pics){
   }
   /* confirm */
   var own=s.photos||[],cur=(d.cover==='web'&&d.img)?d.img:(own[0]||d.img||'');
-  var srcs=[];if((s.labelResps||[]).length)srcs.push('Label');if(s.bcFlow&&(s.lookup==='cat'||s.lookup==='hit'))srcs.push('Barcode');
+  var srcs=[];if(s.fromShare)srcs.push(s.fromShare==='friend'?'Shared with you':'From '+s.fromShare);if((s.labelResps||[]).length)srcs.push('Label');if(s.bcFlow&&(s.lookup==='cat'||s.lookup==='hit'))srcs.push('Barcode');
   var st=s.st||{};if(st.cat==='hit'||s.fromCat)srcs.push('FatRaisin');if(st.lcbo==='hit'||st.lcbo==='pic')srcs.push('LCBO');if(st.ts==='hit')srcs.push('Tech sheet');if(webState(s)==='hit')srcs.push('Web');
   var tnames={};WTYPES.forEach(function(t){tnames[t[0]]=t[1]});
   var line2=[d.producer&&d.producer!==d.name?d.producer:'',d.vintage||'',tnames[d.type]||''].filter(Boolean).join(' \u00b7 ');
@@ -7213,6 +7309,7 @@ function saveWine(){
   /* whose words are the notes: the label's / web page's description, or your own */
   if(d.notes&&s.auto&&s.auto.notes&&String(d.notes)===String(s.auto.notes))w.notesSrc='auto';else if(d.notes&&(!w.notesSrc||(s.draft&&s.draft.notes!==d.notes)))w.notesSrc=s.auto&&s.auto.notes?'me':(w.notesSrc||'me');
   w.img=(s.draft&&s.draft.img)||w.img||'';
+  if(s.fromFavId){var ff=wfavList().filter(function(x){return x.id===s.fromFavId})[0];if(ff){ff.gone=1;ff.at=now;saveWfav()}w.fav=true}
   if(s.draft&&s.draft.lcbo){w.lcbo=s.draft.lcbo;w.lcboPrice=s.draft.lcboPrice||'';w.lcboYear=s.draft.lcboYear||'';w.lcboInfo=2}
   w.cover=(s.draft&&s.draft.cover==='web'&&w.img)?'web':((s.draft&&s.draft.cover==='mine')?'mine':'');
   /* a web picture you didn't pick isn't kept with the wine */
@@ -11629,6 +11726,8 @@ function renderSheet(){
     h=ownerLockHTML();
   }else if(s.kind==='wineview'){
     h=wineViewHTML(s);
+  }else if(s.kind==='wshare'){
+    h=wshareHTML(s);
   }else if(s.kind==='helper'){
     h=helperSheetHTML(s);
   }else if(s.kind==='scan'){
@@ -12246,6 +12345,20 @@ document.addEventListener('click',function(ev){
     case 'cellar-inc':cellarStep(id,1);break;
     case 'cellar-dec':cellarStep(id,-1);break;
     case 'cellar-filter':S.cFilter=t.dataset.val;render();break;
+    case 'cellar-share':var shw=cellarWine(id);if(shw)shareWine(shw);break;
+    case 'cellar-fav':var fw=cellarWine(id);if(fw){fw.fav=!fw.fav;fw.updated=Date.now();saveCellar();renderSheet();if(S.tab==='cellar')refreshCellarList();toast(fw.fav?'Added to your favourites':'Removed from your favourites')}break;
+    case 'wshare-fav':if(S.sheet&&S.sheet.kind==='wshare'){var so=S.sheet.o,sk=wkey(so),ex=wfavList().filter(function(x){return wkey(x.o||{})===sk})[0];
+      if(ex){ex.gone=0;ex.at=Date.now();ex.o=so}else wfavList().unshift({id:'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),o:so,at:Date.now()});
+      saveWfav();renderSheet();if(S.tab==='cellar')render();toast('Saved to your favourites. Find it in Cellar \u203a Favourites.')}break;
+    case 'wshare-unfav':case 'wfav-del':var gx=wfavList().filter(function(x){return x.id===id})[0];if(gx){gx.gone=1;gx.at=Date.now();saveWfav()}if(S.sheet&&S.sheet.kind==='wshare')renderSheet();if(S.tab==='cellar')render();toast('Removed from your favourites');break;
+    case 'wfav-open':var fo=wfavList().filter(function(x){return x.id===id})[0];if(fo)openSharedWine(fo.o,fo.id);break;
+    case 'wfav-add':var fa=wfavList().filter(function(x){return x.id===id})[0];if(fa){S.sheet={kind:'wshare',o:fa.o,favId:fa.id}}
+    /* falls through */
+    case 'wshare-add':if(S.sheet&&S.sheet.kind==='wshare'){var ao=S.sheet.o,afid=S.sheet.favId;
+      var ad=draftFromShare(ao);
+      S.sheet={kind:'wine',id:null,draft:ad,step:'confirm',st:{},findGo:true,fromShare:ao.by||'friend',fromFavId:afid||'',auto:{type:ad.type,notes:ad.notes},src:{notes:'web'},webImgs:ad.img?[ad.img]:[],officialImg:ad.img||''};
+      if(ad.img){S.sheet.coverChosen=true}
+      renderSheet()}break;
     case 'cellar-save':saveWine();break;
     case 'cellar-delete':deleteWine();break;
     case 'cellar-web-find':webFind(S.sheet);break;
