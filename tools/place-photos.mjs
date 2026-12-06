@@ -9,17 +9,22 @@ const html = fs.readFileSync('index.html', 'utf8');
 const key = (html.match(/AIza[0-9A-Za-z_-]{35}/) || [])[0];
 let docs = [], tok = '';
 do {
-  const u = `https://firestore.googleapis.com/v1/projects/fatraisin-a163e/databases/(default)/documents/shared?pageSize=100&mask.fieldPaths=pid&mask.fieldPaths=name&mask.fieldPaths=img&mask.fieldPaths=at&mask.fieldPaths=hr&key=${key}` + (tok ? '&pageToken=' + tok : '');
+  const u = `https://firestore.googleapis.com/v1/projects/fatraisin-a163e/databases/(default)/documents/shared?pageSize=100&mask.fieldPaths=pid&mask.fieldPaths=name&mask.fieldPaths=img&mask.fieldPaths=at&mask.fieldPaths=hr&mask.fieldPaths=holJson&key=${key}` + (tok ? '&pageToken=' + tok : '');
   const r = await fetch(u); if (!r.ok) throw new Error('Firestore answered ' + r.status);
   const j = await r.json(); docs = docs.concat(j.documents || []); tok = j.nextPageToken || '';
 } while (tok);
-const want = {}, hrs = {};
+const want = {}, hrs = {}, hols = {};
 const HL = /^(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day: .{1,80}$/;
 for (const d of docs) {
   const id = d.name.split('/').pop();
   if (/^hours_/.test(id)) {
     const f = d.fields || {}, name = f.name && f.name.stringValue, vals = ((f.hr && f.hr.arrayValue && f.hr.arrayValue.values) || []).map(v => v.stringValue);
     if (name && vals.length === 7 && vals.every(v => HL.test(v || ''))) hrs[name] = vals;
+    try {
+      const hj = f.holJson && JSON.parse(f.holJson.stringValue), ok = {};
+      for (const [k, v] of Object.entries(hj || {})) if (/^([a-z0-9]{2,12}|\d{4}-\d\d-\d\d)$/.test(k) && typeof v === 'string' && v.length <= 60) ok[k] = v;
+      if (name && Object.keys(ok).length) hols[name] = ok;
+    } catch (e) {}
     continue;
   }
   if (!/^photo_/.test(id)) continue;
@@ -44,6 +49,10 @@ for (const [pid, w] of Object.entries(want)) {
 for (const [name, hr] of Object.entries(hrs)) {
   M.HOURS = M.HOURS || {};
   if (JSON.stringify(M.HOURS[name]) !== JSON.stringify(hr)) { M.HOURS[name] = hr; changed++; }
+}
+for (const [name, h] of Object.entries(hols)) {
+  M.HOL = M.HOL || {};
+  if (JSON.stringify(M.HOL[name]) !== JSON.stringify(h)) { M.HOL[name] = h; changed++; }
 }
 /* choices the owner took back */
 for (const [name, url] of Object.entries(M.WEB_PHOTOS)) {

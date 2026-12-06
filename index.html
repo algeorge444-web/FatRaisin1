@@ -1324,6 +1324,10 @@ div.eirow{cursor:default}
 .lbt{width:100%;border-collapse:collapse;font-size:15px}.lbt td{padding:8px 4px;border-top:1px solid var(--line)}.lbt td:last-child{text-align:right;font-weight:700}.lbt tr.me td{background:rgba(201,151,62,.15);font-weight:700}
 .sphgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sph{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);color:inherit;text-decoration:none}.sph img{display:block;width:100%;height:120px;object-fit:cover}.sph span{display:block;padding:6px 8px;font-size:12px;font-weight:600}.sphb{display:flex;gap:6px;align-items:center;padding:0 8px 8px;flex-wrap:wrap}.sph small{display:block;font-weight:400;color:var(--muted)}
 .toolprog{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0 10px;font-size:14px}.toolprog .pbar{margin-top:6px}
+.holwarn{display:flex;gap:10px;align-items:flex-start;background:linear-gradient(90deg,rgba(201,151,62,.18),rgba(201,151,62,.06));border-radius:14px;padding:10px 12px;margin:0 0 12px;box-shadow:inset 3px 0 0 var(--gold);color:var(--ink);font-size:14px;line-height:1.4}
+.holwarn svg{flex:none;margin-top:1px;color:var(--gold)}
+.dcard.dhours>.holwarn:only-child{margin:0}
+.hrow small.holdate{display:block;font-size:12.5px;color:var(--muted);font-weight:400;margin-top:1px}
 .dcard>h3 .hrslink,.hours .hrslink{order:3;flex:none;font:600 13px/1 var(--sans);color:var(--accent-text);padding:4px 0;margin-left:auto}
 
 .rwhen{display:flex;gap:8px;margin:0 0 10px}.rwhen label{flex:1;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:12px;color:var(--muted)}
@@ -2573,13 +2577,13 @@ function loadSharedPins(){
 function pinsExportObj(includeAll){
   var out={};
   function slot(id){var w=winery(id);return out[id]=out[id]||{n:w?w.name:((SHARED[id]&&SHARED[id].n)||'')}}
-  Object.keys(SHARED).forEach(function(id){var q=SHARED[id];if(!q)return;var o=slot(id);if(q.g){o.g=q.g;if(q.fx===1)o.fx=1}if(q.ig)o.ig=q.ig;if(q.hc)o.hc=1;if(q.w&&q.ws===1){o.w=q.w;o.ws=1}if(q.ph)o.ph=q.ph;if(q.img)o.img=q.img;if(q.hr)o.hr=q.hr;if(q.m===1){o.lat=q.lat;o.lng=q.lng;o.m=1}});
-  Object.keys(S.ghours).forEach(function(id){var g=S.ghours[id];if(!/^c/.test(id)||!g)return;if(!(g.gid||g.ig||g.closed||g.site||g.ph||g.img||g.hr))return;var o=slot(id);if(g.img)o.img=g.img;if(g.hr)o.hr=g.hr;if(g.gid){o.g=g.gid;if(SEED_FIX_IDS.indexOf(id)>-1)o.fx=1}if(g.ig)o.ig=g.ig;if(g.closed)o.hc=1;if(g.site){o.w=g.site;o.ws=1}if(g.ph)o.ph=g.ph;});
+  Object.keys(SHARED).forEach(function(id){var q=SHARED[id];if(!q)return;var o=slot(id);if(q.g){o.g=q.g;if(q.fx===1)o.fx=1}if(q.ig)o.ig=q.ig;if(q.hc)o.hc=1;if(q.w&&q.ws===1){o.w=q.w;o.ws=1}if(q.ph)o.ph=q.ph;if(q.img)o.img=q.img;if(q.hr)o.hr=q.hr;if(q.hol)o.hol=q.hol;if(q.m===1){o.lat=q.lat;o.lng=q.lng;o.m=1}});
+  Object.keys(S.ghours).forEach(function(id){var g=S.ghours[id];if(!/^c/.test(id)||!g)return;if(!(g.gid||g.ig||g.closed||g.site||g.ph||g.img||g.hr||g.hol))return;var o=slot(id);if(g.img)o.img=g.img;if(g.hr)o.hr=g.hr;if(g.hol)o.hol=g.hol;if(g.gid){o.g=g.gid;if(SEED_FIX_IDS.indexOf(id)>-1)o.fx=1}if(g.ig)o.ig=g.ig;if(g.closed)o.hc=1;if(g.site){o.w=g.site;o.ws=1}if(g.ph)o.ph=g.ph;});
   Object.keys(SHARED).forEach(function(id){if(SHARED[id]&&SHARED[id].a){var w0=winery(id);if(w0&&Object.prototype.hasOwnProperty.call(ADDR_CORRECT,w0.name)&&!ADDR_CORRECT[w0.name])return;slot(id).a=SHARED[id].a}});
   var fx=addrFixes();Object.keys(fx).forEach(function(id){if(winery(id))slot(id).a=fx[id]});
   /* only pins you placed by hand: positions from Google can't be shared */
   Object.keys(S.pins).forEach(function(id){var q=S.pins[id];if(!/^c/.test(id)||!q||(q.src!=='manual'&&q.src!=='osm')||typeof q.lat!=='number')return;var o=slot(id);o.lat=Math.round(q.lat*1e6)/1e6;o.lng=Math.round(q.lng*1e6)/1e6;o.m=1});
-  Object.keys(out).forEach(function(id){var o=out[id];if(!o.g&&!o.ig&&!o.hc&&!o.m&&!o.w&&!o.a&&!o.ph&&!o.img&&!o.hr)delete out[id]});
+  Object.keys(out).forEach(function(id){var o=out[id];if(!o.g&&!o.ig&&!o.hc&&!o.m&&!o.w&&!o.a&&!o.ph&&!o.img&&!o.hr&&!o.hol)delete out[id]});
   return {version:2,updated:new Date().toISOString().slice(0,10),pins:out};
 }
 function pinsNotShared(verifiedOnly){
@@ -3139,6 +3143,22 @@ function hm(m){m=Math.round(m);var h=Math.floor(m/60)%24,mm=m%60,ap=h>=12?'PM':'
 function durTxt(m){m=Math.round(m);return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+(m%60<10?'0':'')+(m%60):'')}
 /* the opening hours on a given day: {closed} or {ranges:[[open,close] in minutes], txt}, or null when not listed */
 function dayHours(w,ymd){
+  var hh=dayHours0(w,ymd,holOn(w,ymd));return hh;
+}
+/* the holiday on that day for this place, with its own hours when known: {name, txt} */
+function holOn(w,ymd){
+  var y=+ymd.slice(0,4),h=holList(y,countryOf(w),provOf(w)).filter(function(x){return x.ymd===ymd})[0],own=holOwn(w)||{};
+  if(own[ymd])return {name:h?h.name:'Special hours',txt:own[ymd]};if(!h)return null;return {name:h.name,txt:own[h.k]||''};
+}
+function dayHours0(w,ymd,hol){
+  if(hol&&hol.txt){
+    if(/^closed/i.test(hol.txt))return {closed:true,txt:'Closed for '+hol.name};
+    var hr0=[];hol.txt.split(/,\s*/).forEach(function(r){var m=r.match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)\s*[–—-]\s*(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i);if(!m)return;var toM=function(h,mm,ap){h=+h%12;if(/pm/i.test(ap))h+=12;return h*60+(+mm||0)};var a=toM(m[1],m[2],m[3]),b=toM(m[4],m[5],m[6]);if(b<=a)b+=1440;hr0.push([a,b])});
+    if(hr0.length){var sh=function(m){var h=Math.floor(m/60)%24,mm=m%60;return (h%12||12)+(mm?':'+(mm<10?'0':'')+mm:'')};return {ranges:hr0,txt:hol.name+': open '+hr0.map(function(r){return sh(r[0])+'\u2013'+sh(r[1])}).join(', ')}}
+  }
+  var res=dayHours1(w,ymd);if(res&&hol&&!hol.txt&&!res.closed)res.hol=hol.name;return res;
+}
+function dayHours1(w,ymd){
   var h=hoursFor(w);if(!h)return null;if(h.closed)return {closed:true,perm:true,txt:'Permanently closed'};
   var wk=h.week;if(!wk||wk.length!==7)return null;
   var d=parseYmd(ymd),name=d.toLocaleDateString('en-US',{weekday:'long'}).toLowerCase();
@@ -3184,7 +3204,7 @@ function routeTimeline(stops,legsMin,fromMe,day,leaveMin){
         if(arrive<r[0]){wait=r[0]-arrive;t=r[0]}
         var left=r[1]-t;
         if(left<stay){st='short';note='Closes '+hm(r[1])+': you’d have '+durTxt(Math.max(0,left));issues+=1}
-        else{st='ok';note=hrs.txt+(wait?' · opens '+hm(r[0])+', '+durTxt(wait)+' wait':'')}
+        else{st='ok';note=hrs.txt+(wait?' · opens '+hm(r[0])+', '+durTxt(wait)+' wait':'')+(hrs.hol?' · '+hrs.hol+': hours may differ':'')}
       }
     }
     out.push({w:w,leg:leg,arrive:arrive,start:t,stay:stay,st:st,note:note,wait:wait});
@@ -3611,7 +3631,7 @@ function placesForSaving(){
 }
 /* one-time clean-up of Google details saved by earlier versions */
 function purgeStoredGoogleData(){
-  var keep=['gid','closed','at','v','lk','none','ig','igsrc','igTried','site','siteTried','img','imgTried','addrTried','ph','hr','hrAt'],ch=false;
+  var keep=['gid','closed','at','v','lk','none','ig','igsrc','igTried','site','siteTried','img','imgTried','addrTried','ph','hr','hrAt','hol'],ch=false;
   Object.keys(S.ghours||{}).forEach(function(id){
     var g=S.ghours[id],n={};if(!g)return;
     keep.forEach(function(k){if(g[k]!==undefined)n[k]=g[k]});
@@ -4214,6 +4234,7 @@ function cleanShared(pins){
     if(typeof q.img==='string'&&/^https:\/\//.test(q.img)&&q.img.length<=600)n.img=q.img;
     if(q.m===1&&typeof q.lat==='number'&&typeof q.lng==='number'){n.lat=q.lat;n.lng=q.lng;n.m=1}
     if(typeof q.a==='string'&&/\d/.test(q.a)&&q.a.length<=160)n.a=q.a;
+    if(q.hol&&typeof q.hol==='object'&&!Array.isArray(q.hol)){var hl={};Object.keys(q.hol).slice(0,40).forEach(function(k){var v=q.hol[k];if(/^([a-z0-9]{2,12}|\d{4}-\d\d-\d\d)$/.test(k)&&typeof v==='string'&&v.length<=60)hl[k]=v});if(Object.keys(hl).length)n.hol=hl}
     if(Array.isArray(q.hr)&&q.hr.length===7&&q.hr.every(function(x){return typeof x==='string'&&x.length<=90&&/^(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day: /.test(x)}))n.hr=q.hr.slice();
     out[id]=n;
   });
@@ -4307,14 +4328,17 @@ function todayHoursLine(week){
 function hoursCardHTML(w){
   var g=hoursFor(w);
   if(g&&g.closed)return '<p class="hours" style="color:#B3261E">'+I.clock+' Permanently closed</p>';
-  if(g&&g.week)return '<p class="hours">'+I.clock+' Today: '+esc(todayHoursLine(g.week))+'</p>';
+  var hd=holUpcoming(w,0)[0];
+  if(hd&&hd.txt)return '<p class="hours">'+I.clock+' Today ('+esc(hd.name)+'): '+esc(hd.txt)+'</p>';
+  if(g&&g.week)return '<p class="hours">'+I.clock+' Today: '+esc(todayHoursLine(g.week))+(hd?' \u00b7 '+esc(hd.name)+', may differ':'')+'</p>';
   return w.hours&&typeof w.hours==='string'?'<p class="hours">'+I.clock+' '+esc(w.hours)+'</p>':'';
 }
 function hoursDetailHTML(w){
   var g=hoursFor(w),own=isOwner()?' <button class="link hrslink" data-action="hrs-open" data-id="'+w.id+'">'+(g&&g.week?'Change hours':'Add hours')+'</button>':'';
-  if(g&&g.closed)return '<p class="hours" style="color:#B3261E">'+I.clock+' This place is listed as permanently closed.</p>';
-  if(g&&g.week)return '<div class="dcard dhours"><h3>Opening hours'+own+'</h3>'+hoursWeekHTML(g.week,'<p class="note">Hours from the place’s website or OpenStreetMap. Holiday and seasonal hours can differ, so check before you go.</p>')+'</div>';
-  return (w.hours&&typeof w.hours==='string'?'<p class="hours">'+I.clock+' '+esc(w.hours)+'</p>':'')+(own?'<p class="hours">'+I.clock+own+'</p>':'');
+  if(g&&g.closed)return '<p class="hours" style="color:var(--danger)">'+I.clock+' This place is listed as permanently closed.</p>';
+  var warn=holWarnHTML(w),hc=holCardHTML(w);
+  if(g&&g.week)return '<div class="dcard dhours">'+warn+'<h3>Opening hours'+own+'</h3>'+hoursWeekHTML(g.week,'<p class="note">Hours from the place’s website or OpenStreetMap. Holiday and seasonal hours can differ, so check before you go.</p>')+'</div>'+hc;
+  return (warn?'<div class="dcard dhours">'+warn+'</div>':'')+(w.hours&&typeof w.hours==='string'?'<p class="hours">'+I.clock+' '+esc(w.hours)+'</p>':'')+(own?'<p class="hours">'+I.clock+own+'</p>':'')+hc;
 }
 /* ===== Owner tool: opening hours pasted from a website (Owner tools > Opening hours, or "Set hours" on a place).
    parseHoursText() turns pasted text into the app's 7 lines ("Monday: 11:00 AM – 5:00 PM", "Closed", "By appointment").
@@ -4417,7 +4441,7 @@ function hoursWeekHTML(week,note){
 }
 var HRS={};
 function hrsOpen(id){
-  var w=id?winery(id):null;HRS={id:w?w.id:'',fixed:!!w,q:'',text:'',notes:[],days:w?(hrsFromWeek((hoursFor(w)||{}).week)||null):null,msg:'',busy:false};
+  var w=id?winery(id):null;HRS={id:w?w.id:'',fixed:!!w,hol:w?holOwn(w):null,holText:'',holNotes:[],q:'',text:'',notes:[],days:w?(hrsFromWeek((hoursFor(w)||{}).week)||null):null,msg:'',busy:false};
   S.sheet={kind:'hours'};renderSheet();
 }
 function hrsTimeVal(m){m=((m%1440)+1440)%1440;var h=Math.floor(m/60),mi=m%60;return (h<10?'0':'')+h+':'+(mi<10?'0':'')+mi}
@@ -4439,9 +4463,11 @@ function hrsOutHTML(){
             (r.length<2?'<button class="link" data-action="hrs-split" data-val="'+i+'">+ second time</button>':'<button class="link" data-action="hrs-unsplit" data-val="'+i+'">remove second time</button>'):'')+
           '</div></div>'}).join('')+'</details>';
   }
+  h+='<div class="field" style="margin-top:16px"><label for="hrsHol">Holiday hours (optional)</label><textarea id="hrsHol" rows="3" placeholder="Christmas Eve 11\u20133&#10;Christmas Day &amp; Boxing Day: Closed&#10;Dec 31: 11am\u20134pm">'+esc(HRS.holText||'')+'</textarea></div>'+
+    '<p class="note" style="margin:-6px 0 10px">Holiday names (Christmas Day, Canada Day, Thanksgiving\u2026) repeat every year. Dates (Dec 31) are for that day only. Every place already shows a \u201chours may differ\u201d note on holidays.</p><div id="hrsHolOut">'+hrsHolOutHTML()+'</div>';
   return h+'<div class="err" role="alert">'+esc(HRS.msg||'')+'</div><div class="sheet-actions">'+
-    (w&&hrsOwnFor(w)?'<button class="btn" data-action="hrs-remove">Remove my hours</button>':'<button class="btn" data-action="close">Cancel</button>')+
-    (days?'<button class="btn primary" data-action="hrs-save">'+(HRS.busy?'Saving…':'Save for everyone')+'</button>':'')+'</div>';
+    (w&&(hrsOwnFor(w)||(S.ghours[w.id]||{}).hol||(SHARED[w.id]||{}).hol)?'<button class="btn" data-action="hrs-remove">Remove my hours</button>':'<button class="btn" data-action="close">Cancel</button>')+
+    (days||HRS.hol?'<button class="btn primary" data-action="hrs-save">'+(HRS.busy?'Saving…':'Save for everyone')+'</button>':'')+'</div>';
 }
 function hrsOutRefresh(){var o=$('#hrsOut');if(o){var f=$('#hrsFix');if(f)HRS.openFix=f.open;o.innerHTML=hrsOutHTML()}}
 function hoursToolHTML(){
@@ -4451,6 +4477,11 @@ function hoursToolHTML(){
     '<div class="field"><label for="hrsText">Paste the hours from their website</label><textarea id="hrsText" rows="5" placeholder="Monday: Closed&#10;Tue–Fri 11am–6pm&#10;Sat &amp; Sun 10–5">'+esc(HRS.text||'')+'</textarea></div>'+
     '<p class="note" style="margin:-6px 0 12px">Copy them from the place’s website, Google, Instagram or Facebook and paste them here. The app puts them in by itself.</p>'+
     '<div id="hrsOut">'+hrsOutHTML()+'</div>';
+}
+function hrsHolOutHTML(){
+  var w=winery(HRS.id),L=w&&HRS.hol?holOwnList(w,HRS.hol):[];
+  return (HRS.holNotes&&HRS.holNotes.length?'<div class="note" style="background:var(--soft);border-radius:10px;padding:8px 10px;margin-bottom:10px">'+HRS.holNotes.map(esc).join('<br>')+'</div>':'')+
+    (L.length?'<div class="dcard dhours" style="margin:0 0 12px"><h3>Holiday hours</h3><div class="hourslist">'+L.slice(0,10).map(function(h){return '<div class="hrow"><span>'+esc(h.name||holDate(h.ymd))+'<small class="holdate">'+esc(h.name?holDate(h.ymd):holDate(h.ymd,true))+'</small></span><span'+(/^closed/i.test(h.txt)?' class="cl"':'')+'>'+esc(h.txt)+'</span></div>'}).join('')+'</div></div>':'');
 }
 function hrsRead(){var el=$('#hrsText');HRS.text=el?el.value:HRS.text;if(!HRS.text.trim()){HRS.notes=[];hrsOutRefresh();return}
   var p=parseHoursText(HRS.text);HRS.notes=p.notes;if(p.days)HRS.days=p.days;HRS.msg='';hrsOutRefresh();}
@@ -4462,19 +4493,110 @@ function hrsFixInput(t){
   if(r[1]-r[0]>1440)r[1]-=1440;var o=$('#hrsOut .hourslist');if(o)o.outerHTML=hoursWeekHTML(hrsWeek(HRS.days));
 }
 function hrsSave(){
-  var w=winery(HRS.id);if(!w||!HRS.days)return;var week=hrsWeek(HRS.days);
-  var g=S.ghours[w.id]=S.ghours[w.id]||{};g.hr=week;g.hrAt=new Date().toISOString();
+  var w=winery(HRS.id);if(!w||!(HRS.days||HRS.hol))return;var week=HRS.days?hrsWeek(HRS.days):null;
+  var g=S.ghours[w.id]=S.ghours[w.id]||{};if(week)g.hr=week;if(HRS.hol)g.hol=HRS.hol;g.hrAt=new Date().toISOString();
   if(w.hours&&typeof w.hours==='string')w.hours='';
   HRS.busy=true;hrsOutRefresh();saveGHours();
   var done=function(ok){HRS.busy=false;S.sheet=null;renderSheet();render();toast(ok?'Hours saved. Everyone will see them.':'Hours saved on this phone. Sign in so everyone sees them.')};
   if(!S.fbUser)return done(false);
-  catDb().then(function(db){return db.collection('shared').doc('hours_'+w.id).set({pid:w.id,name:w.name,hr:week,at:Date.now()})}).then(function(){done(true)}).catch(function(){done(true)});
+  catDb().then(function(db){return db.collection('shared').doc('hours_'+w.id).set(Object.assign({pid:w.id,name:w.name,at:Date.now()},g.hr?{hr:g.hr}:{},g.hol?{holJson:JSON.stringify(g.hol)}:{}))}).then(function(){done(true)}).catch(function(){done(true)});
 }
 function hrsRemove(){
-  var w=winery(HRS.id);if(!w)return;var g=S.ghours[w.id]||{};delete g.hr;delete g.hrAt;
-  if(SHARED[w.id])delete SHARED[w.id].hr;saveGHours();
+  var w=winery(HRS.id);if(!w)return;var g=S.ghours[w.id]||{};delete g.hr;delete g.hol;g.hrAt=new Date().toISOString();
+  if(SHARED[w.id]){delete SHARED[w.id].hr;delete SHARED[w.id].hol}saveGHours();
   if(S.fbUser)catDb().then(function(db){return db.collection('shared').doc('hours_'+w.id).delete()}).catch(function(){});
   S.sheet=null;renderSheet();render();toast('Your hours for this place were removed.');
+}
+/* ===== Holidays: a warning on the place page when a holiday is coming up (by country and province/state), and the
+   holiday hours the owner pastes in the hours tool (S.ghours[id].hol / shared hol / FR_MEDIA.HOL[name]):
+   keys are holiday names ('christmas', 'canada' ...) which repeat every year, or dates 'YYYY-MM-DD' for one day. ===== */
+var HOLS=FRL.HOL||{};
+var HOL_NAMES={newyear:"New Year’s Day",family:'Family Day',goodfriday:'Good Friday',easter:'Easter Sunday',eastermon:'Easter Monday',victoria:'Victoria Day',stjean:'Fête nationale',canada:'Canada Day',civic:'Civic Holiday',labour:'Labour Day',thanks:'Thanksgiving',xmaseve:'Christmas Eve',xmas:'Christmas Day',boxing:'Boxing Day',nye:"New Year’s Eve",mlk:'Martin Luther King Jr. Day',presidents:'Presidents’ Day',memorial:'Memorial Day',juneteenth:'Juneteenth',july4:'Independence Day',remembrance:'Remembrance Day'};
+function holYmd(y,m,d){return y+'-'+(m<10?'0':'')+m+'-'+(d<10?'0':'')+d}
+function holNthDow(y,m,dow,n){var d=new Date(y,m-1,1),off=(dow-d.getDay()+7)%7;return 1+off+(n-1)*7}
+function holLastDow(y,m,dow){var last=new Date(y,m,0).getDate(),d=new Date(y,m-1,last).getDay();return last-((d-dow+7)%7)}
+function holEaster(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+/* the holidays of one year that matter for a place, as [{k, name, ymd}] */
+function holList(y,ctry,prov){
+  var out=[],add=function(k,m,d,name){out.push({k:k,name:name||HOL_NAMES[k],ymd:holYmd(y,m,d)})};
+  var e=holEaster(y),ed=function(off){var d=new Date(e.getFullYear(),e.getMonth(),e.getDate()+off);return [d.getMonth()+1,d.getDate()]};
+  add('newyear',1,1);add('xmaseve',12,24);add('xmas',12,25);add('nye',12,31);
+  var es=ed(0);add('easter',es[0],es[1]);
+  if(ctry==='US'){
+    add('mlk',1,holNthDow(y,1,1,3));add('presidents',2,holNthDow(y,2,1,3));add('memorial',5,holLastDow(y,5,1));add('juneteenth',6,19);add('july4',7,4);
+    add('labour',9,holNthDow(y,9,1,1),'Labor Day');add('thanks',11,holNthDow(y,11,4,4));
+  }else{
+    var fam={ON:'Family Day',AB:'Family Day',BC:'Family Day',SK:'Family Day',NB:'Family Day',MB:'Louis Riel Day',PE:'Islander Day',NS:'Heritage Day'}[prov];
+    if(fam)add('family',2,holNthDow(y,2,1,3),fam);
+    var gf=ed(-2);add('goodfriday',gf[0],gf[1]);if(prov==='QC'){var em=ed(1);add('eastermon',em[0],em[1])}
+    var v=new Date(y,4,24);v.setDate(24-((v.getDay()+6)%7));add('victoria',5,v.getDate(),prov==='QC'?'Journée nationale des patriotes':'Victoria Day');
+    if(prov==='QC')add('stjean',6,24);
+    add('canada',7,1);
+    var civ={ON:'Civic Holiday',BC:'BC Day',AB:'Heritage Day',SK:'Saskatchewan Day',MB:'Terry Fox Day',NB:'New Brunswick Day',NS:'Natal Day',NT:'Civic Holiday',NU:'Civic Holiday'}[prov];
+    if(civ)add('civic',8,holNthDow(y,8,1,1),civ);
+    add('labour',9,holNthDow(y,9,1,1));add('thanks',10,holNthDow(y,10,1,2));add('boxing',12,26);
+  }
+  return out;
+}
+function holOwn(w){var g=S.ghours[w.id]||{},q=SHARED[w.id]||{};return g.hol||q.hol||HOLS[w.name]||null}
+/* holidays from today through the next `days` days, each with the place's own hours that day when known */
+function holUpcoming(w,days){
+  var now=new Date(),t0=holYmd(now.getFullYear(),now.getMonth()+1,now.getDate()),end=new Date(now.getFullYear(),now.getMonth(),now.getDate()+days),t1=holYmd(end.getFullYear(),end.getMonth()+1,end.getDate());
+  var ctry=countryOf(w),pv=provOf(w),own=holOwn(w)||{},seen={},out=[];
+  [now.getFullYear(),now.getFullYear()+1].forEach(function(y){holList(y,ctry,pv).forEach(function(h){if(h.ymd>=t0&&h.ymd<=t1&&!seen[h.ymd]){seen[h.ymd]=1;out.push({name:h.name,ymd:h.ymd,txt:own[h.k]||own[h.ymd]||''})}})});
+  Object.keys(own).forEach(function(k){if(/^\d{4}-\d\d-\d\d$/.test(k)&&k>=t0&&k<=t1&&!seen[k]){seen[k]=1;out.push({name:'Special hours',ymd:k,txt:own[k]})}});
+  return out.sort(function(a,b){return a.ymd<b.ymd?-1:1});
+}
+/* the place's own holiday hours, next occurrence first */
+function holOwnList(w,ownIn){
+  var own=ownIn||holOwn(w);if(!own)return [];var now=new Date(),t0=holYmd(now.getFullYear(),now.getMonth()+1,now.getDate()),ctry=countryOf(w),pv=provOf(w),out=[];
+  Object.keys(own).forEach(function(k){
+    if(/^\d{4}-\d\d-\d\d$/.test(k)){if(k>=t0){var hn=holList(+k.slice(0,4),ctry,pv).filter(function(x){return x.ymd===k})[0];out.push({name:hn?hn.name:'',ymd:k,txt:own[k]})}return}
+    var hit=null;[now.getFullYear(),now.getFullYear()+1].some(function(y){var h=holList(y,ctry,pv).filter(function(x){return x.k===k&&x.ymd>=t0})[0];if(h){hit=h;return true}return false});
+    if(hit)out.push({name:hit.name,ymd:hit.ymd,txt:own[k]});
+  });
+  return out.sort(function(a,b){return a.ymd<b.ymd?-1:1});
+}
+function holDate(ymd,long){var d=parseYmd(ymd);return d.toLocaleDateString('en-US',long?{weekday:'long'}:{weekday:'short',month:'short',day:'numeric'})}
+function holWhen(ymd){var now=new Date(),t0=holYmd(now.getFullYear(),now.getMonth()+1,now.getDate()),tm=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1),t1=holYmd(tm.getFullYear(),tm.getMonth()+1,tm.getDate());return ymd===t0?'Today':ymd===t1?'Tomorrow':holDate(ymd,true)}
+function holLabel(txt){return /^closed/i.test(txt)?'closed':/appoint/i.test(txt)?'by appointment':'open '+txt}
+function holWarnHTML(w){
+  var up=holUpcoming(w,6);if(!up.length)return '';var msg;
+  if(up.length===1){var h=up[0];msg='<b>'+holWhen(h.ymd)+' is '+esc(h.name)+'.</b> '+(h.txt?'This place is '+esc(holLabel(h.txt))+' that day.':'Holiday hours may be different, so call ahead before you go.')}
+  else{var known=up.every(function(h){return h.txt});msg='<b>Holidays coming up:</b> '+up.map(function(h){var wn=holWhen(h.ymd);return esc(h.name)+' ('+(/^(Today|Tomorrow)$/.test(wn)?wn.toLowerCase():parseYmd(h.ymd).toLocaleDateString('en-US',{weekday:'short'}))+')'}).join(', ')+'. '+(known?'See the holiday hours below.':'Hours may be different, so call ahead before you go.')}
+  return '<div class="holwarn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>'+msg+'</span></div>';
+}
+function holCardHTML(w){
+  var L=holOwnList(w);if(!L.length)return '';
+  return '<div class="dcard dhours"><h3>Holiday hours</h3><div class="hourslist">'+L.slice(0,8).map(function(h){
+    return '<div class="hrow"><span>'+esc(h.name||holDate(h.ymd))+'<small class="holdate">'+esc(h.name?holDate(h.ymd):holDate(h.ymd,true))+'</small></span><span'+(/^closed/i.test(h.txt)?' class="cl"':'')+'>'+esc(h.txt)+'</span></div>'}).join('')+'</div></div>';
+}
+/* pasted holiday hours -> {key: line}; returns {hol, notes} */
+var HOL_ALIAS=[[/christmas eve/,'xmaseve'],[/boxing day/,'boxing'],[/christmas( day)?/,'xmas'],[/new ?year'?s eve|nye/,'nye'],[/new ?year'?s( day)?/,'newyear'],[/good friday/,'goodfriday'],[/easter monday/,'eastermon'],[/easter( sunday)?/,'easter'],
+  [/family day|louis riel day|islander day|heritage day \(ns\)/,'family'],[/victoria day|may (long|2-4) weekend|patriotes/,'victoria'],[/st[- ]jean|f[eê]te nationale/,'stjean'],[/canada day|july 1(st)?\b/,'canada'],
+  [/civic holiday|simcoe day|bc day|august long weekend|saskatchewan day|new brunswick day|natal day|terry fox day/,'civic'],[/labou?r day/,'labour'],[/thanksgiving/,'thanks'],
+  [/martin luther king|mlk/,'mlk'],[/presidents'? day/,'presidents'],[/memorial day/,'memorial'],[/juneteenth/,'juneteenth'],[/independence day|fourth of july|july 4(th)?\b/,'july4'],[/remembrance day/,'remembrance']];
+var HOL_MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12};
+function parseHolidayText(txt){
+  var hol={},notes=[],bad=[],now=new Date();
+  String(txt||'').split(/\n|;/).forEach(function(raw){
+    var l=hrsNorm(raw).replace(/’/g,"'").trim();if(!l)return;
+    var val='';
+    if(/\bclosed\b/.test(l))val='Closed';else if(/appt/.test(l))val='By appointment';else if(/h24/.test(l))val='Open 24 hours';
+    else{var rs=[];(l.match(new RegExp(HT_RX+'-'+HT_RX,'g'))||[]).forEach(function(p){var m=p.match(new RegExp('^('+HT_RX+')-('+HT_RX+')$'));var r=m&&hrsRange(m[1],m[2]);if(r)rs.push(r)});
+      if(rs.length)val=hrsLine({k:'open',r:rs})}
+    var keys=[],rest=l.replace(new RegExp(HT_RX+'-'+HT_RX,'g'),' ');
+    HOL_ALIAS.forEach(function(a){if(a[0].test(rest)){keys.push(a[1]);rest=rest.replace(a[0],' ')}});
+    var dm,drx=/\b(jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b|\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*\b|\b(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?\b/g;
+    while((dm=drx.exec(rest))){
+      var mo=dm[1]?HOL_MON[dm[1]]:dm[4]?HOL_MON[dm[4]]:+dm[5],da=dm[1]?+dm[2]:dm[3]?+dm[3]:+dm[6];if(!mo||!da||mo>12||da>31)continue;
+      var y=now.getFullYear(),ymd=holYmd(y,mo,da),t0=holYmd(y,now.getMonth()+1,now.getDate());if(ymd<t0)ymd=holYmd(y+1,mo,da);keys.push(ymd);
+    }
+    if(!keys.length||!val){bad.push(raw.trim());return}
+    keys.forEach(function(k){hol[k]=val});
+  });
+  if(bad.length)notes.push('These lines couldn’t be read: “'+bad.slice(0,3).join('”, “')+'”. Each line needs a holiday or date and its hours (or Closed).');
+  return {hol:Object.keys(hol).length?hol:null,notes:notes};
 }
 function hoursErrMsg(err){
   var m=String(err&&err.message||err||'');
@@ -4678,6 +4800,7 @@ function loadMedia(){
     if(M.WEB_PHOTOS)WEB_PHOTOS=Object.assign({},M.WEB_PHOTOS,FRL.WEB_PHOTOS||{});
     if(M.LOGOS)LOGOS=Object.assign({},M.LOGOS,FRL.LOGOS||{});
     if(M.HOURS)HOURS=Object.assign({},M.HOURS,FRL.HOURS||{});
+    if(M.HOL)HOLS=Object.assign({},M.HOL,FRL.HOL||{});
     if(M.TAGS)TAGS=M.TAGS;
     MEDIA_READY=true;try{renderSoon();if(S.sheet)renderSheet()}catch(e){}};
   sc.onerror=function(){window.__mediaLoading=0};
@@ -5199,7 +5322,7 @@ function fbApplyCloud(data){
     /* an older copy from the account mustn't undo checks done on this phone */
     ['igTried','siteTried','imgTried','addrTried'].forEach(function(f){if(l[f]&&(!c[f]||l[f]>c[f]))m[f]=l[f]});
     ['ig','igsrc','site','img'].forEach(function(f){if(l[f]&&!c[f])m[f]=l[f]});
-    if(l.hr&&(!c.hr||(l.hrAt||'')>(c.hrAt||''))){m.hr=l.hr;m.hrAt=l.hrAt}
+    if((l.hr||l.hol)&&(l.hrAt||'')>(c.hrAt||'')){m.hr=l.hr;m.hol=l.hol;m.hrAt=l.hrAt;if(!m.hr)delete m.hr;if(!m.hol)delete m.hol}
     S.ghours[k]=m});try{localStorage.setItem(GHKEY,JSON.stringify(S.ghours))}catch(e){}}
   if(data.pins){Object.keys(data.pins).forEach(function(k){if(data.pins[k]&&data.pins[k].src==='manual')S.pins[k]=data.pins[k]});try{localStorage.setItem(PNKEY,JSON.stringify(S.pins))}catch(e){}applyPins()}
   try{purgeStoredGoogleData()}catch(e){}
@@ -12392,7 +12515,7 @@ document.addEventListener('click',function(ev){
     case 'lb-join':lbJoin();break;
     case 'lb-leave':lbLeave();break;
     case 'hrs-open':hrsOpen(id||'');break;
-    case 'hrs-pick':HRS.id=id;HRS.fixed=false;var hw=winery(id);HRS.days=hw?hrsFromWeek((hoursFor(hw)||{}).week):null;HRS.text='';HRS.notes=[];renderSheet();break;
+    case 'hrs-pick':HRS.id=id;HRS.fixed=false;var hw=winery(id);HRS.hol=hw?holOwn(hw):null;HRS.holText='';HRS.holNotes=[];HRS.days=hw?hrsFromWeek((hoursFor(hw)||{}).week):null;HRS.text='';HRS.notes=[];renderSheet();break;
     case 'hrs-change':HRS.id='';HRS.days=null;HRS.text='';HRS.notes=[];renderSheet();break;
     case 'hrs-save':hrsSave();break;
     case 'hrs-remove':hrsRemove();break;
@@ -12795,6 +12918,7 @@ function handlePhoto(file){
 }
 document.addEventListener('input',function(ev){
   if(ev.target.id==='hrsQ'){HRS.q=ev.target.value;var hl=$('#hrsList');if(hl)hl.innerHTML=hrsListHTML()}
+  if(ev.target.id==='hrsHol'){HRS.holText=ev.target.value;clearTimeout(HRS.ht);HRS.ht=setTimeout(function(){var p=parseHolidayText(HRS.holText);HRS.holNotes=HRS.holText.trim()?p.notes:[];if(p.hol)HRS.hol=p.hol;var o=$('#hrsHolOut');if(o)o.innerHTML=hrsHolOutHTML();var sa=$('#hrsOut .sheet-actions');if(sa&&!sa.querySelector('[data-action="hrs-save"]'))hrsOutRefresh()},ev.inputType==='insertFromPaste'?0:700)}
   if(ev.target.id==='hrsText'){HRS.text=ev.target.value;clearTimeout(HRS.t);HRS.t=setTimeout(hrsRead,ev.inputType==='insertFromPaste'?0:700)}
   if(ev.target.dataset&&ev.target.dataset.hday!==undefined&&ev.target.tagName==='INPUT')hrsFixInput(ev.target);
   if(ev.target.id==='revText'){var rc=$('#revCount');if(rc)rc.textContent=ev.target.value.length+' / 500'}
