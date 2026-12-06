@@ -1,7 +1,0 @@
-[out:json][timeout:240];
-(area["ISO3166-2"="CA-AB"];area["ISO3166-2"="CA-QC"];)->.a;
-(nwr["craft"~"brewery|distillery|winery|cider"](area.a);
- nwr["microbrewery"="yes"](area.a);
- nwr["industrial"~"brewery|distillery"](area.a);
- nwr["shop"="alcohol"]["brewery"](area.a););
-out center tags;

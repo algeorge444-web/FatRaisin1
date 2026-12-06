@@ -1,24 +1,46 @@
 name: osm-list
-# Runs the OpenStreetMap (Overpass) query in tools/osm-query.txt and saves the answer to tools/osm-list.json.
-# Used to find breweries, wineries, cideries and distilleries that the app is missing.
+# Downloads the free OpenStreetMap files (Geofabrik) for the regions in tools/osm-list-regions.txt,
+# keeps breweries, wineries, cideries and distilleries, and saves them to tools/osm-list.json.
+# Used to find places the app is missing.
 on: workflow_dispatch
 permissions:
   contents: write
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - name: Query Overpass
+      - name: Install osmium
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+      - name: Download and filter
         run: |
-          for host in overpass-api.de overpass.private.coffee maps.mail.ru/osm/tools/overpass; do
-            curl -s --max-time 300 -A "FatRaisin/1.0 (github.com/algeorge444-web/FatRaisin1)" -o tools/osm-list.json "https://$host/api/interpreter" --data-urlencode "data@tools/osm-query.txt" || true
-            if python3 -c "import json;d=json.load(open('tools/osm-list.json'));print(len(d['elements']))"; then break; fi
-            echo "== $host said:"; head -c 400 tools/osm-list.json; echo; rm -f tools/osm-list.json; sleep 20
+          mkdir -p "$RUNNER_TEMP/o"; cd "$RUNNER_TEMP/o"
+          for r in $(cat "$GITHUB_WORKSPACE/tools/osm-list-regions.txt"); do
+            n=$(basename $r)
+            curl -sSfL --retry 3 -A "FatRaisin/1.0 (github.com/algeorge444-web/FatRaisin1)" -o in.pbf "https://download.geofabrik.de/north-america/$r-latest.osm.pbf" || continue
+            osmium tags-filter -O -o keep.pbf in.pbf nwr/craft=brewery,winery,distillery,cider,cidery nwr/industrial=brewery,winery,distillery nwr/microbrewery=yes nwr/brewery nwr/tourism=wine_cellar
+            osmium export -O -f geojsonseq -o "$n.geojsonseq" keep.pbf
+            echo "$r: $(wc -l < $n.geojsonseq)"
+            rm -f in.pbf keep.pbf
           done
-          test -f tools/osm-list.json
+          python3 - <<'PY'
+          import json,glob,os
+          out=[]
+          for f in glob.glob('*.geojsonseq'):
+              reg=os.path.basename(f).split('.')[0]
+              for line in open(f):
+                  line=line.strip().lstrip('\x1e')
+                  if not line: continue
+                  g=json.loads(line);p=g.get('properties',{});geo=g.get('geometry') or {}
+                  c=geo.get('coordinates')
+                  while isinstance(c,list) and c and isinstance(c[0],list): c=c[0]
+                  out.append({'region':reg,'tags':p,'lon':c[0] if c else None,'lat':c[1] if c else None})
+          json.dump({'elements':out},open(os.environ['GITHUB_WORKSPACE']+'/tools/osm-list.json','w'),ensure_ascii=False)
+          print(len(out))
+          PY
       - name: Save
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git fetch origin main && git reset --soft origin/main
-          git add tools/osm-list.json && git commit -m "OSM list" && git push origin HEAD:main || echo nothing
+          git add tools/osm-list.json; git commit -qm "OSM list"
+          for t in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
