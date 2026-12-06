@@ -1725,4 +1725,6 @@
 ,["The Paris Beer Co.","31 Mechanic St, Paris, ON N3L 1K1","Brant County, ON","519-442-4447","https://www.parisbrewing.com/",43.192126,-80.384845,"web",0,"brewery","c50vy13"]
 ,["Peel Street Beverage Company","68 Huron St, New Hamburg, ON N3A 1K1","Waterloo Region, ON","226-241-9922","https://www.peelstbevco.com/",43.378398,-80.710973,"web",0,"brewery","cv5ys9y"]
 ,["Prospector Steakhouse & Brewing Company","27 Cumberland St S, Thunder Bay, ON P7B 2T3","Thunder Bay, ON","807-345-5833","https://prospectorsteakhouse.com/",48.433824,-89.220181,"web",0,"brewery","cbxt1bt"]
+,["Stack Brewing","947 Falconbridge Rd, Sudbury, ON P3A 5K8","Sudbury, ON","705-586-7822","https://stackbrewing.ca/",46.528879,-80.912712,"web",0,"brewery","cmrsghn"]
+,["Midtown Brewing Company","266 Wellington Main St, Wellington, ON K0K 3L0","Prince Edward County, ON","613-399-1001","https://midtownbrewingcompany.com/",43.951889,-77.348872,"web",0,"brewery","celpk77"]
 ];
