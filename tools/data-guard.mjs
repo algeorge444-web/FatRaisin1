@@ -20,6 +20,20 @@ let sharedChanged = false; const sharedReport = [];
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const P = f => path.join(root, f);
+
+/* rows are written either ",[...]" or "[...],"; after taking lines out, put back any comma that went missing
+   between two rows, then make sure every row is still a whole place (a missing comma silently merges two rows) */
+function mendRows(lines) {
+  for (let i = 1; i < lines.length; i++) if (/^\s*\["/.test(lines[i]) && /\]\s*$/.test(lines[i - 1]) && /^\s*,?\s*\["/.test(lines[i - 1])) lines[i - 1] = lines[i - 1].replace(/\s*$/, ',');
+  return lines;
+}
+function checkRows(txt, f) {
+  const w = {}; vm.runInNewContext(txt, { window: w });
+  for (const [k, rows] of Object.entries(w.FR_DATA || {})) {
+    const bad = rows.findIndex(r => !Array.isArray(r) || r.length < 11);
+    if (bad >= 0) throw new Error(`${f}: row ${bad} of ${k} is broken (a missing comma between two places?)`);
+  }
+}
 const load = (file, ctx) => { vm.runInNewContext(fs.readFileSync(P(file), 'utf8'), ctx); return ctx; };
 
 /* places marked closed in the shared online data: taken out of the files too (only with --shared) */
@@ -47,7 +61,7 @@ if (process.argv.includes('--shared')) {
           const ids = new Set(hits.map(r => r[10]));
           const lines = fs.readFileSync(P(f), 'utf8').split('\n');
           const out = lines.filter(ln => { if (!/^\s*,?\s*\[\s*"/.test(ln)) return true; try { return !ids.has(JSON.parse(ln.replace(/^\s*,\s*/, '').replace(/,\s*$/, ''))[10]); } catch (e) { return true; } });
-          if (out.length !== lines.length) { const t = out.join('\n').replace(/,(\s*)\n\];/, '$1\n];').replace(/\[\n,/, '[\n'); vm.runInNewContext(t, { window: {} }); fs.writeFileSync(P(f), t); }
+          if (out.length !== lines.length) { const t = mendRows(out).join('\n').replace(/,(\s*)\n\];/, '$1\n];').replace(/\[\n,/, '[\n'); checkRows(t, f); fs.writeFileSync(P(f), t); }
         }
         const names = hits.filter(r => rowsByName[r[0]] === 1).map(r => r[0]);
         if (names.length) {
@@ -86,8 +100,8 @@ for (const f of ['places-us.js', 'places-ca.js']) {
     out.push(ln);
   }
   if (gone.length) {
-    let txt = out.join('\n').replace(/,(\s*)\n\];/, '$1\n];').replace(/\[\n,/, '[\n');
-    vm.runInNewContext(txt, { window: {} });            // still valid JavaScript?
+    let txt = mendRows(out).join('\n').replace(/,(\s*)\n\];/, '$1\n];').replace(/\[\n,/, '[\n');
+    checkRows(txt, f);            // still valid, and every row still a whole place?
     fs.writeFileSync(P(f), txt);
     dataChanged = true;
     report.push(`${f}: removed ${gone.length} place(s) on the removed list (${gone.slice(0, 5).join(', ')}${gone.length > 5 ? ', ...' : ''})`);
@@ -148,4 +162,5 @@ if (fs.existsSync(P('place-media.js'))) {
   if (want !== sv || want !== dv) report.push(`data version set to ${want} (was SEED_VERSION ${sv}, FR_DV ${dv})`);
 }
 
+for (const f of ['places-us.js', 'places-ca.js']) checkRows(fs.readFileSync(P(f), 'utf8'), f);
 console.log(report.length ? 'Data guard fixed:\n- ' + report.join('\n- ') : 'Data guard: everything in order.');

@@ -1678,7 +1678,7 @@
 ,["Rheault Distillery","6 Hwy 583 N, Hearst, ON P0L 1N0","Hearst, ON","705-362-2641","https://rheaultdistillery.ca/",49.7313,-83.6497,"web",0,"distillery","cc1pwb9"]
 ,["Georgian Bay Spirit Co.","395 Raglan St, Unit 2-D, Collingwood, ON L9Y 5P9","Georgian Bay, ON","416-535-9441","https://gbspiritco.com/",44.491147,-80.195386,"web",0,"distillery","cckdj5d"]
 ,["The Still Bar & Tasting Room (NE1 Spirits)","22469 Adelaide Rd, Mount Brydges, ON","London Area, ON","519-264-0880","https://thestillbar.ca/",42.912164,-81.500873,"web",0,"distillery","croxaqa"]
-,["IZUMI Sake Brewery (Ontario Spring Water Sake Co.)","51 Gristmill Lane, Toronto, ON M5A 3C4","Toronto, ON","416-365-7253","https://ontariosake.com/",43.64989,-79.36002,"web",0,"brewery","cd20gkd"]
+,["IZUMI Sake Brewery (Ontario Spring Water Sake Co.)","51 Gristmill Lane, Toronto, ON M5A 3C4","Toronto, ON","416-365-7253","https://ontariosake.com/",43.64989,-79.36002,"web",0,"brewery","cd20gkd"],
 ["Old Flame Brewing Co. – Distillery District","43 Tank House Lane, Toronto, ON M5A 3C4","Toronto Area, ON","416-360-1209","oldflamebrewingco.ca",43.65063,-79.357564,"claude",0,"brewery","cmjz270"],
 ["Old Flame Brewing Co. – Newmarket","140 Main St S, Newmarket, ON L3Y 3Y7","York Region, ON","289-803-9111","oldflamebrewingco.ca",44.054609,-79.458581,"claude",0,"brewery","cwvk9if"],
 ["Bellwoods Brewery – Hafis Rd","20 Hafis Rd, Toronto, ON M6M 2V7","Toronto Area, ON","416-535-4586","bellwoodsbrewery.com/hafis",43.70676,-79.4694,"claude",0,"brewery","c87dodn"],
