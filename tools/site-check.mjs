@@ -42,8 +42,8 @@ for (const p of todo) {
   }
   const base = /^https?:/.test(p.web) ? p.web : 'https://' + p.web;
   let root; try { root = new URL(base).origin + '/'; } catch (e) { out[p.name] = res; continue; }
-  const P = p.addr ? APATHS : PATHS;
-  for (let i = 0; i < (p.full || p.quick ? 1 : P.length); i++) {
+  let P = p.addr ? APATHS : PATHS;
+  for (let i = 0; i < (p.full || p.quick ? 1 : Math.min(P.length, p.addr ? 9 : 99)); i++) {
     try {
       const r = await page.goto(i ? root + P[i] : base, { timeout: 25000, waitUntil: 'domcontentloaded' });
       if (i && (!r || r.status() >= 400)) continue;
@@ -54,6 +54,22 @@ for (const p of todo) {
         const foot = [...document.querySelectorAll('footer')].map(f => f.innerText).join(' ');
         return (tel ? '[TEL ' + tel + '] ' : '') + (ld.length ? '[LD ' + ld.join(' ') + '] ' : '') + (foot ? '[FOOT ' + foot.slice(0, 600) + '] ' : '') + (document.body ? document.body.innerText : '');
       })).replace(/\s+/g, ' ');
+      if (p.addr && i === 0) {
+        /* follow the site's own contact / visit / location links first */
+        try {
+          const links = await page.evaluate(() => [...document.querySelectorAll('a[href]')].map(a => [a.getAttribute('href') || '', (a.innerText || '').trim().toLowerCase()]));
+          const want = /contact|visit|location|find us|directions|hours|tasting room|nous joindre|joindre|coordonn|nous trouver|heures|plan your|about/;
+          const extra = [];
+          for (const [h, txt] of links) {
+            if (!(want.test(txt) || want.test(h.toLowerCase()))) continue;
+            let u; try { u = new URL(h, page.url()); } catch (e) { continue; }
+            if (u.origin !== new URL(page.url()).origin || /\.(pdf|jpe?g|png)$/i.test(u.pathname)) continue;
+            const path = u.pathname.replace(/^\//, '');
+            if (path && !extra.includes(path) && !APATHS.includes(path)) extra.push(path);
+          }
+          P = [''].concat(extra.slice(0, 5), APATHS.slice(1));
+        } catch (e) {}
+      }
       if (p.addr) {
         res.pages.push({ path: P[i] || 'home', status: r ? r.status() : 0, url: page.url(), title: (await page.title()).slice(0, 80), len: t.length, text: snip(t) });
         const T = t.toUpperCase().replace(/\s+/g, ' ');
