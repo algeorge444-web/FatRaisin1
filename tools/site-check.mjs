@@ -30,7 +30,7 @@ for (const p of todo) {
   }
   const base = /^https?:/.test(p.web) ? p.web : 'https://' + p.web;
   let root; try { root = new URL(base).origin + '/'; } catch (e) { out[p.name] = res; continue; }
-  for (let i = 0; i < (p.full ? 1 : PATHS.length); i++) {
+  for (let i = 0; i < (p.full || p.quick ? 1 : PATHS.length); i++) {
     try {
       const r = await page.goto(i ? root + PATHS[i] : base, { timeout: 25000, waitUntil: 'domcontentloaded' });
       if (i && (!r || r.status() >= 400)) continue;

@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2]
+        shard: [0, 1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,7 +23,7 @@ jobs:
       - run: |
           npm install --no-save playwright@1.49.1
           npx playwright install --with-deps chromium
-      - run: SHARD=${{ matrix.shard }} SHARDS=3 node tools/site-check.mjs || (mkdir -p parts; echo "{}" > parts/s-${{ matrix.shard }}.json)
+      - run: SHARD=${{ matrix.shard }} SHARDS=6 node tools/site-check.mjs || (mkdir -p parts; echo "{}" > parts/s-${{ matrix.shard }}.json)
       - uses: actions/upload-artifact@v4
         with:
           name: s-part-${{ matrix.shard }}
