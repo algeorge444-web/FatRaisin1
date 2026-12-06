@@ -43,10 +43,15 @@ for (const p of todo) {
   /* bing:"query" -> save the text of Bing's results page (its business card shows the address) */
   if (p.bing) {
     try {
-      await page.goto('https://www.bing.com/search?setlang=en&cc=CA&q=' + encodeURIComponent(p.bing), { timeout: 25000, waitUntil: 'domcontentloaded' });
-      await page.waitForTimeout(2500);
-      const t = (await page.evaluate(() => document.body ? document.body.innerText : '')).replace(/\s+/g, ' ');
-      res.pages.push({ path: 'bing', status: 200, url: page.url(), title: (await page.title()).slice(0, 80), len: t.length, text: t.slice(0, 3500) });
+      const ENG = { mojeek: 'https://www.mojeek.com/search?q=', yahoo: 'https://search.yahoo.com/search?p=', brave: 'https://search.brave.com/search?q=', startpage: 'https://www.startpage.com/do/search?q=' };
+      for (const [k, u] of Object.entries(ENG)) {
+        try {
+          await page.goto(u + encodeURIComponent(p.bing), { timeout: 25000, waitUntil: 'domcontentloaded' });
+          await page.waitForTimeout(2500);
+          const t = (await page.evaluate(() => document.body ? document.body.innerText : '')).replace(/\s+/g, ' ');
+          res.pages.push({ path: 'q-' + k, status: 200, url: page.url(), title: (await page.title()).slice(0, 80), len: t.length, text: t.slice(0, 4000) });
+        } catch (e) { res.pages.push({ path: 'q-' + k, status: 0, err: String(e).slice(0, 80) }); }
+      }
     } catch (e) { res.err = 'bing: ' + String(e).slice(0, 80); }
     if (!p.web) { await page.close(); out[p.name] = res; continue; }
   }
