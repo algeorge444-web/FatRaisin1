@@ -1778,5 +1778,12 @@
 ["Microbrasserie Le BockAle","2400 Rue Canadien, Drummondville, QC J2C 7W2","Eastern Townships, QC","819-857-4857","lebockale.com",45.88233,-72.545884,"claude",0,"brewery","ciywkx8"],
 ["Vignoble Lano d'Or","1000 Grande Côte Ouest, Lanoraie, QC J0K 1E0","Montréal, QC","514-756-2233","vignoblelanodor.ca",45.915097,-73.260615,"claude",0,"winery","cme8cly"],
 ["Vignoble du Marathonien","318 Route 202, Havelock, QC J0S 2C0","Montérégie, QC","450-826-0522","marathonien.ca",45.044858,-73.792033,"claude",0,"winery","caqtqf9"],
-["Domaine Ives Hill","12 Chemin Boyce, Compton, QC J0B 1L0","Eastern Townships, QC","819-837-0301","iveshill.ca",45.299318,-71.819897,"claude",0,"winery","cogl0f1"]
+["Domaine Ives Hill","12 Chemin Boyce, Compton, QC J0B 1L0","Eastern Townships, QC","819-837-0301","iveshill.ca",45.299318,-71.819897,"claude",0,"winery","cogl0f1"],
+["The Grizzly Paw Brewery","310 Old Canmore Rd, Canmore, AB T1W 0J7","Canadian Rockies, AB","403-678-2487","thegrizzlypaw.com",51.088583,-115.345074,"claude",0,"brewery","cyl9srr"],
+["Two House Brewing Co.","1901 10 Ave SW, Calgary, AB T3C 0K3","Calgary, AB","403-287-0215","twohousebrew.com",51.044216,-114.104424,"claude",0,"brewery","ce9tycg"],
+["Belly Hop Brewing","8105 Edgar Industrial Dr, Red Deer, AB T4P 3R2","Edmonton Area, AB","403-318-0853","bellyhopbrewing.com",52.315283,-113.842078,"claude",0,"brewery","c21mwfm"],
+["Sawback Brewing Co.","7023 Johnstone Dr, Red Deer, AB T4P 0L9","Edmonton Area, AB","587-823-8888","sawbackbrewery.ca",52.295,-113.849182,"claude",0,"brewery","ck5sce5"],
+["Balzac Craft Brewing Company","401 Coopers Blvd SW, Unit 306, Airdrie, AB T4B 4J3","Calgary, AB","587-254-1957","balzaccraftbrewing.com",51.256951,-114.021325,"claude",0,"brewery","c6k3lqx"],
+["Tool Shed Brewing Company","801 30 St NE, Unit 9, Calgary, AB T2A 5L7","Calgary, AB","403-775-1749","toolshedbrewing.com",51.059338,-113.990146,"claude",0,"brewery","cauil2z"],
+["Endeavour Brewing Company","215 Carnegie Dr, Suite 4A, St. Albert, AB T8N 5A7","Edmonton Area, AB","780-752-3777","endeavourbrewing.com",53.63726,-113.575092,"claude",0,"brewery","cyusgbo"]
 ];
