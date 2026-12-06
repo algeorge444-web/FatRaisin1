@@ -12,6 +12,22 @@ await ctx.route(/\.(png|jpe?g|gif|webp|mp4|woff2?|svg)(\?|$)/i, r => r.abort());
 const out = {};
 for (const p of todo) {
   const page = await ctx.newPage(), res = { name: p.name, web: p.web, pages: [] };
+  /* search:true -> look the name up on DuckDuckGo first and check the first result that looks like the place's own site */
+  if (p.search) {
+    try {
+      await page.goto('https://html.duckduckgo.com/html/?q=' + encodeURIComponent(p.search), { timeout: 25000, waitUntil: 'domcontentloaded' });
+      res.results = await page.evaluate(() => [...document.querySelectorAll('.result')].slice(0, 8).map(r => {
+        const a = r.querySelector('a.result__a'); let u = a ? a.getAttribute('href') : '';
+        const m = /[?&]uddg=([^&]+)/.exec(u || ''); if (m) u = decodeURIComponent(m[1]);
+        return { u, t: a ? a.innerText : '', s: (r.querySelector('.result__snippet') || {}).innerText || '' };
+      }));
+      const BAD = /facebook|instagram|yelp|tripadvisor|wikipedia|lcbo|mapquest|jollypint|pages\.dev|linkedin|canadianbeernews|destinationontario|google|untappd|youtube|tiktok|twitter|x\.com|reddit|yellowpages|canada411|opentable|wanderlog|airbnb|bbb\.org|realtor|indeed|glassdoor|ontarioculinary|blogto|narcity|cbc\.ca|ctvnews|globalnews|thestar|duckduckgo|bing|craftjacks|findmeabrewery|beeradvocate|zoominfo|dnb\.com|opencorporates|thekawarthas|northernontario|ontariossouthwest|amazon/i;
+      const hit = (res.results || []).find(r => /^https?:/.test(r.u) && !BAD.test(r.u));
+      if (hit) p.web = new URL(hit.u).origin + '/';
+    } catch (e) { res.err = 'search: ' + String(e).slice(0, 80); }
+    res.web = p.web;
+    if (!p.web) { await page.close(); out[p.name] = res; continue; }
+  }
   const base = /^https?:/.test(p.web) ? p.web : 'https://' + p.web;
   let root; try { root = new URL(base).origin + '/'; } catch (e) { out[p.name] = res; continue; }
   for (let i = 0; i < (p.full ? 1 : PATHS.length); i++) {
