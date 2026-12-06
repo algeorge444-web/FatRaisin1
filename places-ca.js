@@ -1785,5 +1785,6 @@
 ["Sawback Brewing Co.","7023 Johnstone Dr, Red Deer, AB T4P 0L9","Edmonton Area, AB","587-823-8888","sawbackbrewery.ca",52.295,-113.849182,"claude",0,"brewery","ck5sce5"],
 ["Balzac Craft Brewing Company","401 Coopers Blvd SW, Unit 306, Airdrie, AB T4B 4J3","Calgary, AB","587-254-1957","balzaccraftbrewing.com",51.256951,-114.021325,"claude",0,"brewery","c6k3lqx"],
 ["Tool Shed Brewing Company","801 30 St NE, Unit 9, Calgary, AB T2A 5L7","Calgary, AB","403-775-1749","toolshedbrewing.com",51.059338,-113.990146,"claude",0,"brewery","cauil2z"],
-["Endeavour Brewing Company","215 Carnegie Dr, Suite 4A, St. Albert, AB T8N 5A7","Edmonton Area, AB","780-752-3777","endeavourbrewing.com",53.63726,-113.575092,"claude",0,"brewery","cyusgbo"]
+["Endeavour Brewing Company","215 Carnegie Dr, Suite 4A, St. Albert, AB T8N 5A7","Edmonton Area, AB","780-752-3777","endeavourbrewing.com",53.63726,-113.575092,"claude",0,"brewery","cyusgbo"],
+["Microbrasserie Côte-du-Sud","50 boul. Taché Ouest, Montmagny, QC G5V 3A2","Chaudière-Appalaches, QC","418-241-2287","mbcds.ca",46.980288,-70.566281,"claude",0,"brewery","ctf3q9v"]
 ];
