@@ -40,6 +40,16 @@ for (const p of todo) {
     res.web = p.web;
     if (!p.web) { await page.close(); out[p.name] = res; continue; }
   }
+  /* bing:"query" -> save the text of Bing's results page (its business card shows the address) */
+  if (p.bing) {
+    try {
+      await page.goto('https://www.bing.com/search?setlang=en&cc=CA&q=' + encodeURIComponent(p.bing), { timeout: 25000, waitUntil: 'domcontentloaded' });
+      await page.waitForTimeout(2500);
+      const t = (await page.evaluate(() => document.body ? document.body.innerText : '')).replace(/\s+/g, ' ');
+      res.pages.push({ path: 'bing', status: 200, url: page.url(), title: (await page.title()).slice(0, 80), len: t.length, text: t.slice(0, 3500) });
+    } catch (e) { res.err = 'bing: ' + String(e).slice(0, 80); }
+    if (!p.web) { await page.close(); out[p.name] = res; continue; }
+  }
   const base = /^https?:/.test(p.web) ? p.web : 'https://' + p.web;
   let root; try { root = new URL(base).origin + '/'; } catch (e) { out[p.name] = res; continue; }
   let P = p.addr ? APATHS : PATHS;
@@ -48,6 +58,8 @@ for (const p of todo) {
       const r = await page.goto(i ? root + P[i] : base, { timeout: 25000, waitUntil: 'domcontentloaded' });
       if (i && (!r || r.status() >= 400)) continue;
       await page.waitForTimeout(2000);
+      /* bot-check screens ("Just a moment…") usually clear by themselves in a real browser */
+      if (/just a moment|attention required|checking your browser|un instant/i.test(await page.title().catch(() => ''))) await page.waitForTimeout(15000);
       const t = (await page.evaluate(() => {
         const tel = [...document.querySelectorAll('a[href^="tel:"]')].map(a => a.getAttribute('href')).join(' ');
         const ld = [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => s.textContent).join(' ').match(/"(telephone|streetAddress|addressLocality|postalCode)"\s*:\s*"[^"]{1,80}"/g) || [];
