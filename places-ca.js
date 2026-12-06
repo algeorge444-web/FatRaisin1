@@ -1248,7 +1248,6 @@
 ["3 Brasseurs Toronto","275 Yonge St, Toronto, ON M5B 1N8","Toronto Area, ON","647-347-6286","les3brasseurs.ca",43.65551,-79.38027,"ovt",0,"brewery","c38tbif"],
 ["C'est What Durham Brewing","91 Front St E, Toronto, ON M5E 0G2","Toronto Area, ON","437-918-9115","cestwhatdurham.com",43.64901,-79.37184,"ovt",0,"brewery","ca3bqg2"],
 ["Beaches Brewing Company","1953 Queen St E, Toronto, ON M4L 1H7","Toronto Area, ON","647-492-3224","beachesbrewing.com",43.669484,-79.302361,"ovt",0,"brewery","cj5x9u6"],
-["Lost Craft","837 Runnymede Road, Toronto, ON M4B 1Y2","Toronto Area, ON","416-271-5980","lostcraft.ca",43.71172,-79.31403,"ovt",0,"distillery","c0j9ksi"],
 ["Grapefully Yours","3467 Kingston Rd, Toronto, ON M1M 1R4","Toronto Area, ON","416-266-1606","grapefullyyours.ca",43.73725,-79.217804,"ovt",0,"winery","cztm69e"],
 ["Amber Brewery","130 Riviera Dr, Markham, ON L3R 5M1","York Region, ON","647-889-6038","amberbrewery.com",43.833219,-79.339515,"ovt",0,"brewery","cnthhjh"],
 ["Yonge Street Winery","14834 Yonge St, Aurora, ON L4G 1N2","York Region, ON","905-841-5552","yongestreetwinery.com",43.989692,-79.465924,"ovt",0,"winery","c0nu7js"],
@@ -1682,5 +1681,10 @@
 ,["Georgian Bay Spirit Co.","395 Raglan St, Unit 2-D, Collingwood, ON L9Y 5P9","Georgian Bay, ON","416-535-9441","https://gbspiritco.com/",44.491147,-80.195386,"web",0,"distillery","cckdj5d"]
 ,["The Still Bar & Tasting Room (NE1 Spirits)","22469 Adelaide Rd, Mount Brydges, ON","London Area, ON","519-264-0880","https://thestillbar.ca/",42.912164,-81.500873,"web",0,"distillery","croxaqa"]
 ,["IZUMI Sake Brewery (Ontario Spring Water Sake Co.)","51 Gristmill Lane, Toronto, ON M5A 3C4","Toronto, ON","416-365-7253","https://ontariosake.com/",43.64989,-79.36002,"web",0,"brewery","cd20gkd"]
-,["Bergeron Estate Winery & Cider Co.","9656 Loyalist Pkwy, Bath, ON K0H 1G0","Lennox & Addington, ON","613-583-7648","https://bergeronestatewinery.ca/",44.063714,-77.006544,"web",1,"winery","cvys96e"]
+,["Bergeron Estate Winery & Cider Co.","9656 Loyalist Pkwy, Bath, ON K0H 1G0","Lennox & Addington, ON","613-583-7648","https://bergeronestatewinery.ca/",44.063714,-77.006544,"web",1,"winery","cvys96e"],
+["Old Flame Brewing Co. – Distillery District","43 Tank House Lane, Toronto, ON M5A 3C4","Toronto Area, ON","416-360-1209","oldflamebrewingco.ca",43.65063,-79.357564,"claude",0,"brewery","cmjz270"],
+["Old Flame Brewing Co. – Newmarket","140 Main St S, Newmarket, ON L3Y 3Y7","York Region, ON","289-803-9111","oldflamebrewingco.ca",44.054609,-79.458581,"claude",0,"brewery","cwvk9if"],
+["Bellwoods Brewery – Hafis Rd","20 Hafis Rd, Toronto, ON M6M 2V7","Toronto Area, ON","416-535-4586","bellwoodsbrewery.com/hafis",43.70676,-79.4694,"claude",0,"brewery","c87dodn"],
+["Lost Craft Brewery – Canary District","482 Front St E, Toronto, ON M5A 0J1","Toronto Area, ON","416-366-6010","lostcraft.ca",43.653494,-79.354724,"claude",0,"brewery","cpy9ks4"],
+["Everyside Social Eatery & Taphouse","120 Adelaide St W, Unit 100, Toronto, ON M5H 1T1","Toronto Area, ON","888-488-5455","drinkeveryside.com",43.649929,-79.383122,"claude",0,"brewery","cehd7rz"]
 ];
