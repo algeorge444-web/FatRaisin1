@@ -609,7 +609,7 @@
 ["R&B Brewing","54 East 4th Avenue, Vancouver, BC V5T 1E8","Vancouver, BC","+1-604-874-2537","https://www.randbbrewing.com/",49.267146,-123.103411,"directory",0,"brewery","cz6gykc"],
 ["Red Arrow Brewing","5255 Chaster Rd, Duncan, BC V9L 5J2","Vancouver Island, BC","250-597-0037","redarrowbeer.ca",48.763059,-123.690908,"directory",0,"brewery","c7yoyom"],
 ["Red Bird Brewing","1080 Richter St, Kelowna, BC V1Y 2K5","Okanagan Valley, BC","250-317-5468","https://www.redbirdbrewing.com/",49.896394,-119.488679,"directory",0,"brewery","c3qegs2"],
-["Revystoked Brewing Company","#4110, 1701 Coursier Avenue, Revelstoke, BC V0E 2S0","Kootenay Rockies, BC","","https://www.revystoked.com/",50.976616,-118.173178,"directory",1,"brewery","cmpjiow"],
+["Revystoked Brewing Company","#4110, 1701 Coursier Avenue, Revelstoke, BC V0E 2S0","Kootenay Rockies, BC","","https://www.revystoked.com/",50.976616,-118.173178,"directory",0,"brewery","cmpjiow"],
 ["Rewind Beer Co.","2809 Murray Street, Port Moody, BC V3H 1X2","Metro Vancouver, BC","236-466-0226","rewindbeer.com",49.278572,-122.849284,"directory",0,"brewery","c7536xp"],
 ["Rossland Beer Company","2024 Columbia Ave, Rossland, BC V0G 1Y0","Kootenay Rockies, BC","778-457-1734","rosslandbeer.com",49.077248,-117.799752,"directory",0,"brewery","ca87p84"],
 ["Rumpus Beer Co.","208 1st St E, Revelstoke, BC V0E 3S0","Kootenay Rockies, BC","250-683-8100","rumpusbeerco.com",50.997906,-118.193558,"directory",0,"brewery","c618lhd"],
@@ -730,7 +730,7 @@
 ["Glenora Distillers","13727 Route 19, Glenville, NS B0E 1X0","Nova Scotia","902-258-2662","glenoradistillery.com",46.15296,-61.323974,"directory",0,"distillery","c9qlnjo"],
 ["Ironworks Distillery","2 Kempt Street, Lunenburg, NS B0J 2C0","Nova Scotia","+1-902-640-2424","https://ironworksdistillery.com/",44.376117,-64.305738,"directory",0,"distillery","chq8qbi"],
 ["Junction 56 Distillery","45 Cambria Street, Stratford, ON N5A 1G8","Perth County, ON","+1 5193055535","https://www.junction56.ca/",43.36354,-80.983934,"directory",0,"distillery","c5kx5bm"],
-["King’s Lock Craft Distillery","5 Newport Drive, Johnstown, ON K0E 1T1","Thousand Islands, ON","613-704-2529","https://www.klcraftdistillery.ca/",44.72542,-75.48766,"directory",1,"distillery","c8f7kww"],
+["King’s Lock Craft Distillery","5 Newport Drive, Johnstown, ON K0E 1T1","Thousand Islands, ON","613-704-2529","https://www.klcraftdistillery.ca/",44.72542,-75.48766,"directory",0,"distillery","c8f7kww"],
 ["Kinsip House of Fine Spirits","66 Gilead Rd, Bloomfield, ON K0K 1G0","Prince Edward County, ON","613-393-1890","https://kinsip.ca/",43.994105,-77.268368,"directory",0,"distillery","c5kw6p5"],
 ["Krang Spirits","315 1st Street, Cochrane, AB T4C 2C3","Calgary Area, AB","403-630-2431","krang.com",51.187359,-114.461615,"directory",0,"distillery","co9fb4d"],
 ["Last Best Brewing & Distilling","607 11 Avenue SW, Calgary, AB T2R 0E1","Calgary, AB","587-353-7387","https://lastbestbrewing.com/",51.042463,-114.074667,"directory",0,"distillery","c5dd6el"],
@@ -812,7 +812,6 @@
 ["Riley’s Cidery","620 Laura Road, Bowen Island, BC V0N 1G2","Sea to Sky, BC","","https://www.rileyscider.com/",49.362411,-123.401212,"cidercanada",0,"cidery","cf559qg"],
 ["Rose Hill Orchard & Cidery","11911 Okanagan Centre Rd E, Lake Country, BC V4V 1G3","Okanagan Valley, BC","250-801-1273","rosehillorchard.com",50.056255,-119.419922,"cidercanada",0,"cidery","c67u7wp"],
 ["Sea Cider Farm & Ciderhouse","2487 Mount St. Michael Road, Saanichton, BC V8M 1T7","Greater Victoria, BC","250-544-4824","https://seacider.ca/",48.602905,-123.398278,"cidercanada",0,"cidery","cbydow2"],
-["Shuswap Cider Company","Unit B, 70 Waterside Rd, Enderby, BC V4Y 4G5","Shuswap, BC","250-804-0604","shuswapcider.com",50.550479,-119.139779,"cidercanada",1,"cidery","cbiy84g"],
 ["Soma Craft Cidery","4485 Sallows Road, Kelowna, BC V1W 4C2","Okanagan Valley, BC","250-764-2148","somacidery.com",49.821099,-119.436659,"cidercanada",0,"cidery","cbmzi9w"],
 ["Swayne Creek Ciderhouse","2132B Swayne Rd, Errington, BC V0R 1V0","Vancouver Island, BC","250-947-1117","swaynecreek.ca",49.283607,-124.410622,"cidercanada",0,"cidery","cycztvv"],
 ["Taves Estate Cidery","333 Gladwin Road, Abbotsford, BC V2S 8A7","Fraser Valley, BC","+1-604-853-3108 ext. 4","https://tavesestatecidery.com/",49.008673,-122.318516,"cidercanada",0,"cidery","c6ne1xc"],
@@ -1656,7 +1655,7 @@
 ,["Neustadt Springs Brewery","456 Jacob St, Neustadt, ON N0G 2M0","Grey County, ON","519-799-5790","https://neustadtsprings.com/",44.074833,-81.003621,"web",0,"brewery","c2blra2"]
 ,["Breakwall Brewing Company","46 Clarence St, Port Colborne, ON L3K 3E9","Niagara, ON","289-836-8181","https://www.breakwallbrewery.ca/",42.886136,-79.251716,"web",0,"brewery","cablicv"]
 ,["Caledon Hills Brewing Company","17219 Highway 50, Palgrave, ON L7E 0K8","Caledon, ON","416-988-2003","https://www.caledonhillsbrewing.com/",43.95069,-79.836503,"web",0,"brewery","camhxfn"]
-,["Mono Centre Brewing Co.","388113 Mono Centre Rd, Mono, ON L9W 6V8","Dufferin County, ON","519-943-0055","https://monocentrebrewing.ca/",43.94622,-80.104232,"web",1,"brewery","cl0nm1o"]
+,["Mono Centre Brewing Co.","388113 Mono Centre Rd, Mono, ON L9W 6V8","Dufferin County, ON","519-943-0055","https://monocentrebrewing.ca/",44.047719,-80.03066,"web",0,"brewery","cl0nm1o"]
 ,["4 Degrees Brewing","275 Brockville St, Smiths Falls, ON K7A 4Z6","Lanark County, ON","613-222-8213","https://4degreesbrewing.com/",44.882726,-76.015395,"web",0,"brewery","cbl8395"]
 ,["Stalwart Brewing Co.","10 High St, Carleton Place, ON","Lanark County, ON","613-253-2307","https://www.stalwartbrewing.ca/",45.141373,-76.148639,"web",0,"brewery","cpkwkbw"]
 ,["Northwinds Brewhouse & Kitchen – Collingwood","499 First St, Collingwood, ON L9Y 1B9","Georgian Bay, ON","705-293-6666","https://northwindsbrewery.com/",44.501731,-80.232058,"web",0,"brewery","cpnn3dr"]
@@ -1665,7 +1664,7 @@
 ,["MadMash Brewery","8 Hope St W, Tavistock, ON N0B 2R0","Oxford County, ON","519-502-3995","https://www.madmash.ca/",43.320967,-80.836522,"web",0,"brewery","cj8ky6i"]
 ,["Ashton Brewing Co.","113 Old Mill Rd, Ashton, ON K0A 1B0","Ottawa Region, ON","613-257-4423","https://www.ashtonbrewingcompany.com/",45.15665,-76.03356,"web",0,"brewery","cz9stde"]
 ,["Braumeister Brewing Co.","19 Moore St, Carleton Place, ON K7C 2R4","Lanark County, ON","613-492-2337","https://braumeister.ca/",45.13684,-76.140796,"web",0,"brewery","cr3elh5"]
-,["Charlotteville Brewing Company","1207 Charlotteville West Quarter Line, Simcoe, ON N3Y 4K1","Norfolk County, ON","519-619-7868","https://charlottevillebrewingcompany.ca/",42.837243,-80.303915,"web",1,"brewery","cj1degb"]
+,["Charlotteville Brewing Company","1207 Charlotteville West Quarter Line, Simcoe, ON N3Y 4K1","Norfolk County, ON","519-619-7868","https://charlottevillebrewingcompany.ca/",42.784302,-80.352113,"web",0,"brewery","cj1degb"]
 ,["Black Swan Brewing Co.","144 Downie St, Stratford, ON N5A 1X1","Stratford, ON","519-814-7926","https://www.blackswanbrewing.ca/",43.368317,-80.981009,"web",0,"brewery","chbh5pm"]
 ,["Lost Villages Brewery","16133 County Road 36, Long Sault, ON K0C 1P0","Cornwall & SDG, ON","613-550-0717","https://www.lostvillagesbrewery.com/",45.034159,-74.88287,"web",0,"brewery","c3d1nrl"]
 ,["5 Paddles Brewing Co.","1390 Hopkins St, Unit 3, Whitby, ON L1N 2C3","Durham Region, ON","905-665-3042","https://www.5paddlesbrewing.ca/",43.872826,-78.917712,"web",0,"brewery","cq3vfw0"]
@@ -1680,7 +1679,6 @@
 ,["Georgian Bay Spirit Co.","395 Raglan St, Unit 2-D, Collingwood, ON L9Y 5P9","Georgian Bay, ON","416-535-9441","https://gbspiritco.com/",44.491147,-80.195386,"web",0,"distillery","cckdj5d"]
 ,["The Still Bar & Tasting Room (NE1 Spirits)","22469 Adelaide Rd, Mount Brydges, ON","London Area, ON","519-264-0880","https://thestillbar.ca/",42.912164,-81.500873,"web",0,"distillery","croxaqa"]
 ,["IZUMI Sake Brewery (Ontario Spring Water Sake Co.)","51 Gristmill Lane, Toronto, ON M5A 3C4","Toronto, ON","416-365-7253","https://ontariosake.com/",43.64989,-79.36002,"web",0,"brewery","cd20gkd"]
-,["Bergeron Estate Winery & Cider Co.","9656 Loyalist Pkwy, Bath, ON K0H 1G0","Lennox & Addington, ON","613-583-7648","https://bergeronestatewinery.ca/",44.063714,-77.006544,"web",1,"winery","cvys96e"],
 ["Old Flame Brewing Co. – Distillery District","43 Tank House Lane, Toronto, ON M5A 3C4","Toronto Area, ON","416-360-1209","oldflamebrewingco.ca",43.65063,-79.357564,"claude",0,"brewery","cmjz270"],
 ["Old Flame Brewing Co. – Newmarket","140 Main St S, Newmarket, ON L3Y 3Y7","York Region, ON","289-803-9111","oldflamebrewingco.ca",44.054609,-79.458581,"claude",0,"brewery","cwvk9if"],
 ["Bellwoods Brewery – Hafis Rd","20 Hafis Rd, Toronto, ON M6M 2V7","Toronto Area, ON","416-535-4586","bellwoodsbrewery.com/hafis",43.70676,-79.4694,"claude",0,"brewery","c87dodn"],
@@ -1688,7 +1686,7 @@
 ["Everyside Social Eatery & Taphouse","120 Adelaide St W, Unit 100, Toronto, ON M5H 1T1","Toronto Area, ON","888-488-5455","drinkeveryside.com",43.649929,-79.383122,"claude",0,"brewery","cehd7rz"],
 ["Burlington Brewery","3600 Dundas St, Unit G101, Burlington, ON L7M 4B8","Toronto Area, ON","289-245-1134","burlingtoncraft.com",43.391546,-79.823673,"claude",0,"brewery","cc0hsd7"],
 ["Dunrobin Distilleries","10 Terry Fox Dr, Vankleek Hill, ON K0B 1R0","Ottawa Region, ON","613-832-4747","dunrobindistilleries.com",45.517008,-74.637101,"claude",0,"distillery","c5kis9d"],
-["Beattie's Distillers","6673 Line 13, Alliston, ON L9R 1V4","Barrie, ON","705-435-2444","beattiesdistillers.com",44.154237,-79.868989,"claude",1,"distillery","cwwqar8"],
+["Beattie's Distillers","6673 Line 13, Alliston, ON L9R 1V4","Barrie, ON","705-435-2444","beattiesdistillers.com",44.133301,-79.831214,"claude",0,"distillery","cwwqar8"],
 ["Black's Distillery","99 Hunter St E, Peterborough, ON K9H 1G4","Peterborough & the Kawarthas, ON","705-745-1500","blacksdistillery.com",44.306135,-78.309511,"claude",0,"distillery","cld6i5f"],
 ["Copperhead Distillery","68 Tower Rd, Sundridge, ON P0A 1Z0","Muskoka, ON","705-384-0111","copperhead-distillery.com",45.782198,-79.381762,"claude",0,"distillery","c32vyyp"],
 ["Niagara Distillery","4915-B Clifton Hill, Niagara Falls, ON L2G 3N5","Niagara Falls, ON","905-374-5246","niagaradistillery.com",43.091027,-79.073536,"claude",0,"distillery","chl2qnh"],
@@ -1722,7 +1720,7 @@
 ["HopEra Microbrasserie La Shop","2377 rue Saint-Dominique, Jonquière, QC G7X 6L4","Saguenay–Lac-Saint-Jean, QC","418-412-9900","hopera.ca",48.413794,-71.2536,"ambq",0,"brewery","co5tbv5"],
 ["L'Esprit De Clocher Microbrasserie","287 rue des Érables, Neuville, QC G0A 2R0","Québec City Area, QC","418-909-0675","espritdeclocher.ca",46.713146,-71.557084,"ambq",0,"brewery","cusb8qm"],
 ["La Barberie","310 rue Saint-Roch, Québec, QC G1K 6S2","Québec City Area, QC","418-522-4373","labarberie.com",46.817896,-71.218128,"ambq",0,"brewery","c6sf4w2"],
-["La Chasse Gardée","64-C, rue Principale Nord, Sacré-Coeur, QC G0T 1Y0","Charlevoix, QC","581-234-8297","chassegardee.ca",48.233363,-69.800262,"ambq",1,"brewery","cz3fgb0"],
+["La Chasse Gardée","64-C, rue Principale Nord, Sacré-Coeur, QC G0T 1Y0","Charlevoix, QC","581-234-8297","chassegardee.ca",48.231271,-69.800917,"ambq",0,"brewery","cz3fgb0"],
 ["La Chope Angus","2601 Rue William-Tremblay #140, Montréal, QC H1Y 0E2","Montréal, QC","514-333-7186","lachopeangus.com",45.542007,-73.565235,"ambq",0,"brewery","c3fx5xc"],
 ["La Cie Vilandré","220 rue Mill, North Hatley, QC J0B 2C0","Eastern Townships, QC","819-794-0125","lacievilandre.com",45.276322,-71.973085,"ambq",0,"brewery","clh63yy"],
 ["La Confrérie Artisans Brasseurs","1280 rue Maurice-Bachand, Windsor, QC J1S 0J1","Eastern Townships, QC","819-628-0260","confreriebrasseurs.com",45.562896,-72.019086,"ambq",0,"brewery","cht8we7"],
@@ -1752,10 +1750,10 @@
 ["Microbrasserie La Pécheresse","355 rue Saint-Zéphirin, La Tuque, QC G9X 1X3","Québec City Area, QC","819-709-6844","lapecheresse.com",47.431096,-72.782109,"ambq",0,"brewery","c56b0v7"],
 ["La Souche – Limoilou","810 Chemin de la Canardière, Québec, QC G1J 2B8","Québec City Area, QC","418-742-1144","lasouche.ca",46.833662,-71.223686,"ambq",0,"brewery","cuvvymu"],
 ["La Souche – Stoneham","22 1re Avenue, Stoneham-et-Tewkesbury, QC G3C 0K7","Québec City Area, QC","581-742-1144","lasouche.ca",46.988062,-71.369772,"ambq",0,"brewery","c66r7v6"],
-["Microbrasserie La Veillée","1 Rue Principale E, Sainte-Agathe-des-Monts, QC J8C 1J2","Laurentides, QC","873-803-0252","microlaveillee.com",46.046072,-74.279938,"ambq",1,"brewery","crfznoy"],
+["Microbrasserie La Veillée","1 Rue Principale E, Sainte-Agathe-des-Monts, QC J8C 1J2","Laurentides, QC","873-803-0252","microlaveillee.com",46.047084,-74.28852,"ambq",0,"brewery","crfznoy"],
 ["Le Coureur des Bois – Bistrot","1551 Boulevard Wallberg, Dolbeau-Mistassini, QC G8L 1H5","Saguenay–Lac-Saint-Jean, QC","418-979-1197","microlecoureurdesbois.com",48.879785,-72.230255,"ambq",0,"brewery","csb2jk5"],
 ["Le Coureur des Bois – Usine et boutique","427 Route de la Friche, Dolbeau-Mistassini, QC G8L 0E6","Saguenay–Lac-Saint-Jean, QC","581-596-3669","microlecoureurdesbois.com",48.83857,-72.254988,"ambq",0,"brewery","codl23b"],
-["Microbrasserie Le Malbord","178 1re Avenue Ouest, Sainte-Anne-des-Monts, QC G4V 1C9","Bas-Saint-Laurent, QC","418-764-0022","lemalbord.com",49.126328,-66.48495,"ambq",1,"brewery","c5ibvag"],
+["Microbrasserie Le Malbord","178 1re Avenue Ouest, Sainte-Anne-des-Monts, QC G4V 1C9","Bas-Saint-Laurent, QC","418-764-0022","lemalbord.com",49.127559,-66.496343,"ambq",0,"brewery","c5ibvag"],
 ["Microbrasserie Le Presbytère","1360 Rue Principale, Saint-Stanislas, QC G0X 3E0","Québec City Area, QC","418-328-3371","lepresbytere.ca",46.611593,-72.385325,"ambq",0,"brewery","c64sik1"],
 ["Microbrasserie Les Grands Bois","415 rue Tessier Est, Saint-Casimir, QC G0A 3L0","Québec City Area, QC","418-266-3815","lesgrandsbois.com",46.658102,-72.136563,"ambq",0,"brewery","c5r1ixa"],
 ["Microbrasserie Lion Bleu","45 rue Saint-Joseph, Alma, QC G8B 6V4","Saguenay–Lac-Saint-Jean, QC","418-769-0795","microlionbleu.com",48.551796,-71.652222,"ambq",0,"brewery","coyb572"],
@@ -1766,7 +1764,6 @@
 ["Nano Cinco - Brasserie Artisanale","236 3e Rue, Québec, QC G1L 2S8","Québec City Area, QC","581-705-0535","nanocinco.com",46.821416,-71.226581,"ambq",0,"brewery","cwri6oo"],
 ["Perspective Microbrasserie","18 rue St-Patrice, Saint-Liboire, QC J0H 1R0","Eastern Townships, QC","514-923-8819","perspective.beer",45.654415,-72.758965,"ambq",0,"brewery","c1l0v4s"],
 ["Pie Braque Microbrasserie","2376 Rue Alexis-le-Trotteur, Jonquière, QC G7X 0J7","Saguenay–Lac-Saint-Jean, QC","418-818-0735","piebraque.com",48.410252,-71.21911,"ambq",0,"brewery","cupyide"],
-["Puyjalon Brasserie Distillerie","1180 rue du Fer, Havre-Saint-Pierre, QC G0G 1P0","Quebec, QC","581-292-4954","distilleriepuyjalon.com",50.246365,-63.600395,"ambq",1,"brewery","cxh3xs1"],
 ["Shawbridge","3023 Boul. du Curé-Labelle, Prévost, QC J0R 1T0","Laurentides, QC","450-224-1776","shawbridge.ca",45.873213,-74.076552,"ambq",0,"brewery","clyqh24"],
 ["Trécarré Microbrasserie","1431 rue Principale, Saint-Côme, QC J0K 2B0","Montréal, QC","450-883-1431","trecarremicrobrasserie.com",46.272298,-73.771177,"ambq",0,"brewery","ctdl7ge"]
 ];
