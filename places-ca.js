@@ -1725,4 +1725,8 @@
 ,["Prospector Steakhouse & Brewing Company","27 Cumberland St S, Thunder Bay, ON P7B 2T3","Thunder Bay, ON","807-345-5833","https://prospectorsteakhouse.com/",48.433824,-89.220181,"web",0,"brewery","cbxt1bt"]
 ,["Stack Brewing","947 Falconbridge Rd, Sudbury, ON P3A 5K8","Sudbury, ON","705-586-7822","https://stackbrewing.ca/",46.528879,-80.912712,"web",0,"brewery","cmrsghn"]
 ,["Midtown Brewing Company","266 Wellington Main St, Wellington, ON K0K 3L0","Prince Edward County, ON","613-399-1001","https://midtownbrewingcompany.com/",43.951889,-77.348872,"web",0,"brewery","celpk77"]
+,["Rheault Distillery","6 Hwy 583 N, Hearst, ON P0L 1N0","Hearst, ON","705-362-2641","https://rheaultdistillery.ca/",49.7313,-83.6497,"web",0,"distillery","cc1pwb9"]
+,["Georgian Bay Spirit Co.","395 Raglan St, Unit 2-D, Collingwood, ON L9Y 5P9","Georgian Bay, ON","416-535-9441","https://gbspiritco.com/",44.491147,-80.195386,"web",0,"distillery","cckdj5d"]
+,["The Still Bar & Tasting Room (NE1 Spirits)","22469 Adelaide Rd, Mount Brydges, ON","London Area, ON","519-264-0880","https://thestillbar.ca/",42.912164,-81.500873,"web",0,"distillery","croxaqa"]
+,["IZUMI Sake Brewery (Ontario Spring Water Sake Co.)","51 Gristmill Lane, Toronto, ON M5A 3C4","Toronto, ON","416-365-7253","https://ontariosake.com/",43.64989,-79.36002,"web",0,"brewery","cd20gkd"]
 ];
