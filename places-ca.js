@@ -471,7 +471,6 @@
 ["Spark Beer","702 Somerset St W, Ottawa, ON K1R 6P6","Ottawa Region, ON","613-663-9997","spark.beer",45.410685,-75.706985,"directory",0,"brewery","cfllztk"],
 ["Split Rail Brewing Company","31 Water Street, Gore Bay, ON P0P 1H0","Northern Ontario, ON","705-370-8284","https://splitrailmanitoulin.com/",45.922648,-82.461669,"directory",0,"brewery","c378fgv"],
 ["Steel Wheel Brewery","105 Powerline Rd, Brantford, ON N3T 5L8","Brant County, ON","548-885-5600","steelwheel.ca",43.195941,-80.219706,"directory",0,"brewery","crf7bvz"],
-["Stonehooker Brewing Company","866 Lakeshore Road East, Mississauga, ON L5E 1E1","Toronto Area, ON","289-847-5000","https://www.stonehooker.com/",43.573435,-79.562177,"directory",0,"brewery","c6jaemc"],
 ["Stonepicker Brewery","7143 Forest Rd, Plympton-Wyoming, ON N0N 1J4","Sarnia-Lambton, ON","","stonepickerbrewing.com",43.060955,-82.006218,"directory",0,"brewery","c76r7u7"],
 ["Stray Dog Brewing Company","501 Lacolle Way, Ottawa, ON K4A 5B6","Ottawa Region, ON","613-830-7364","https://straydogbrewing.ca/",45.491201,-75.482426,"directory",0,"brewery","cyjtwwx"],
 ["The Second Wedge Brewing Co.","14 Victoria Street, Uxbridge, ON L9P 1P5","Durham Region, ON","905-852-3232","https://thesecondwedge.ca/",44.109377,-79.126407,"directory",0,"brewery","cfr05b2"],
@@ -1686,5 +1685,6 @@
 ["Old Flame Brewing Co. – Newmarket","140 Main St S, Newmarket, ON L3Y 3Y7","York Region, ON","289-803-9111","oldflamebrewingco.ca",44.054609,-79.458581,"claude",0,"brewery","cwvk9if"],
 ["Bellwoods Brewery – Hafis Rd","20 Hafis Rd, Toronto, ON M6M 2V7","Toronto Area, ON","416-535-4586","bellwoodsbrewery.com/hafis",43.70676,-79.4694,"claude",0,"brewery","c87dodn"],
 ["Lost Craft Brewery – Canary District","482 Front St E, Toronto, ON M5A 0J1","Toronto Area, ON","416-366-6010","lostcraft.ca",43.653494,-79.354724,"claude",0,"brewery","cpy9ks4"],
-["Everyside Social Eatery & Taphouse","120 Adelaide St W, Unit 100, Toronto, ON M5H 1T1","Toronto Area, ON","888-488-5455","drinkeveryside.com",43.649929,-79.383122,"claude",0,"brewery","cehd7rz"]
+["Everyside Social Eatery & Taphouse","120 Adelaide St W, Unit 100, Toronto, ON M5H 1T1","Toronto Area, ON","888-488-5455","drinkeveryside.com",43.649929,-79.383122,"claude",0,"brewery","cehd7rz"],
+["Burlington Brewery","3600 Dundas St, Unit G101, Burlington, ON L7M 4B8","Toronto Area, ON","289-245-1134","burlingtoncraft.com",43.391546,-79.823673,"claude",0,"brewery","cc0hsd7"]
 ];
