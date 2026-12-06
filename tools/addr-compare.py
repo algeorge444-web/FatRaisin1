@@ -37,8 +37,51 @@ for name, v in d.items():
     if c:
         i = c.start(); item['why'] = text[max(0, i - 160):i + 120]; rep['closed'].append(item); continue
     pcs = sorted({(a + b).upper() for a, b in PC.findall(text)})
+    if app_pc and app_pc in pcs:
+        rep['ok'].append(item); continue
     if pcs and app_pc not in pcs:
         item['site_pcs'] = pcs; item['snip'] = text[:1500]; rep['mismatch'].append(item); continue
     item['snip'] = text[:600]; item['len'] = p0.get('len'); rep['noaddr'].append(item)
 json.dump(rep, open('tools/addr-report.json', 'w'), ensure_ascii=False, indent=0)
 print({k: len(v) for k, v in rep.items()}, 'of', len(d))
+
+# ---- second look: fuzzy compare street number + street name (abbreviations, accents, spelling) ----
+import unicodedata, difflib
+AB = {'HIGHWAY': 'HWY', 'ROAD': 'RD', 'STREET': 'ST', 'AVENUE': 'AVE', 'DRIVE': 'DR', 'BOULEVARD': 'BLVD', 'BOUL': 'BLVD', 'BD': 'BLVD',
+      'CHEMIN': 'CH', 'CHEM': 'CH', 'ROUTE': 'RTE', 'LANE': 'LN', 'COURT': 'CT', 'CRT': 'CT', 'CRESCENT': 'CRES', 'PARKWAY': 'PKWY', 'PWKY': 'PKWY',
+      'CONCESSION': 'CONC', 'SIDEROAD': 'SDRD', 'SIDE': 'SDRD', 'TERRACE': 'TER', 'PLACE': 'PL', 'NORTH': 'N', 'SOUTH': 'S', 'EAST': 'E', 'WEST': 'W',
+      'SAINT': 'ST', 'SAINTE': 'STE', 'COUNTY': 'CTY', 'MOUNT': 'MT', 'RUE': '', 'NORD': 'N', 'SUD': 'S', 'EST': 'E', 'OUEST': 'W', 'O': 'W'}
+def norm(s):
+    s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().upper()
+    s = re.sub(r"[’'`.]", '', s); s = re.sub(r'[^A-Z0-9#]+', ' ', s)
+    return ' '.join(AB.get(w, w) for w in s.split() if AB.get(w, w))
+def street_of(a):
+    m = re.match(r'^\s*(?:UNIT\s*\S+\s*|#\S+\s*|\d+[A-Z]?-)?(\d{1,6})[A-Z]?\s+(.+)$', norm(a.split(',')[0] if ',' in a else a))
+    return (m.group(1), m.group(2).split()[:3]) if m else (None, None)
+fix = []
+for k in ('noaddr', 'mismatch'):
+    keep = []
+    for it in rep[k]:
+        num, words = street_of(it['addr'])
+        T = norm(d[it['name']].get('pages') and ' '.join(p.get('text', '') for p in d[it['name']]['pages']) or '')
+        hit = None
+        if num and words:
+            w0 = [w for w in words if not re.fullmatch(r'\d+|[NSEW]|ST|RD|AVE|DR|BLVD|HWY|CH|RTE|LN|CT', w)][:1] or words[:1]
+            for m in re.finditer(r'\b' + num + r'\b((?: \S+){1,5})', T):
+                after = m.group(1).split()
+                if any(difflib.SequenceMatcher(None, w0[0], a).ratio() >= 0.8 for a in after):
+                    hit = 'same'; break
+            if not hit:
+                for m in re.finditer(r'\b(\d{1,6})\b((?: \S+){1,4})', T):
+                    after = m.group(2).split()
+                    if m.group(1) != num and any(len(w0[0]) > 2 and difflib.SequenceMatcher(None, w0[0], a).ratio() >= 0.85 for a in after):
+                        hit = 'number ' + m.group(1) + ' ' + ' '.join(after[:4]); break
+        if hit == 'same':
+            rep['ok'].append(it)
+        elif hit:
+            it['site_number'] = hit; rep['number'].append(it)
+        else:
+            keep.append(it)
+    rep[k] = keep
+json.dump(rep, open('tools/addr-report.json', 'w'), ensure_ascii=False, indent=0)
+print('after fuzzy:', {k: len(v) for k, v in rep.items()})
