@@ -631,8 +631,6 @@
 ["Steel & Oak Brewing","1319 3rd Avenue, New Westminster, BC V3M 1R2","Metro Vancouver, BC","604-540-6495","steelandoak.ca",49.202328,-122.927391,"directory",0,"brewery","c68kwi4"],
 ["Storm Brewing","310 Commercial Drive, Vancouver, BC V5L 1P4","Vancouver, BC","+1-604-255-9119","https://www.stormbrewing.org/",49.282043,-123.070065,"directory",0,"brewery","ccjtlgf"],
 ["Strange Fellows Brewing","1345 Clark Drive, Vancouver, BC V5L 3K8","Vancouver, BC","+1-604-215-0092","https://strangefellowsbrewing.com/",49.272505,-123.078041,"directory",0,"brewery","c7rimhu"],
-["Strathcona Beer Co.","895 E Hastings St, Vancouver, BC V6A 1R8","Vancouver, BC","778-379-9050","strathconabeer.com",49.281271,-123.085147,"directory",0,"brewery","casgft1"],
-["Strathcona North","123 Carrie Cates Court, North Vancouver, BC V7M 3H9","North Shore, BC","+1-604-973-1035","https://strathconabeer.com/pages/strathcona-north",49.310545,-123.08188,"directory",0,"brewery","c3mkmwt"],
 ["Superflux Beer Co.","505 Clark Drive, Vancouver, BC V5L 3H6","Vancouver, BC","236-471-4620","superfluxbeer.com",49.280177,-123.077511,"directory",0,"brewery","c1yqnrw"],
 ["Swift Brewing Company","450 Swift St, Victoria, BC V8W 1S3","Greater Victoria, BC","250-361-1940","swiftbrewing.ca",48.429825,-123.37083,"directory",0,"brewery","cy083q8"],
 ["Switchback Brewing","22775 Dewdney Trunk Road Maple Ridge, BC, V2X 3K4","Metro Vancouver, BC","604-479-0999","https://www.switchbackbrewco.com/",49.220695,-122.591156,"directory",0,"brewery","cg3tqr8"],

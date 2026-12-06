@@ -43,7 +43,7 @@ for (const p of todo) {
   /* bing:"query" -> save the text of Bing's results page (its business card shows the address) */
   if (p.bing) {
     try {
-      const ENG = { mojeek: 'https://www.mojeek.com/search?q=', yahoo: 'https://search.yahoo.com/search?p=', brave: 'https://search.brave.com/search?q=', startpage: 'https://www.startpage.com/do/search?q=' };
+      const ENG = { brave: 'https://search.brave.com/search?q=' };
       for (const [k, u] of Object.entries(ENG)) {
         try {
           await page.goto(u + encodeURIComponent(p.bing), { timeout: 25000, waitUntil: 'domcontentloaded' });
