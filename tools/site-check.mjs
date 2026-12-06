@@ -19,7 +19,12 @@ for (const p of todo) {
       const r = await page.goto(i ? root + PATHS[i] : base, { timeout: 25000, waitUntil: 'domcontentloaded' });
       if (i && (!r || r.status() >= 400)) continue;
       await page.waitForTimeout(2000);
-      const t = (await page.evaluate(() => document.body ? document.body.innerText : '')).replace(/\s+/g, ' ');
+      const t = (await page.evaluate(() => {
+        const tel = [...document.querySelectorAll('a[href^="tel:"]')].map(a => a.getAttribute('href')).join(' ');
+        const ld = [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => s.textContent).join(' ').match(/"(telephone|streetAddress|addressLocality|postalCode)"\s*:\s*"[^"]{1,80}"/g) || [];
+        const foot = [...document.querySelectorAll('footer')].map(f => f.innerText).join(' ');
+        return (tel ? '[TEL ' + tel + '] ' : '') + (ld.length ? '[LD ' + ld.join(' ') + '] ' : '') + (foot ? '[FOOT ' + foot.slice(0, 600) + '] ' : '') + (document.body ? document.body.innerText : '');
+      })).replace(/\s+/g, ' ');
       res.pages.push({ path: PATHS[i] || 'home', status: r ? r.status() : 0, url: page.url(), title: await page.title(), text: t.slice(0, i ? 2500 : (p.full ? 40000 : 4000)) });
     } catch (e) { if (!i) { res.err = String(e).slice(0, 100); break; } }
   }
