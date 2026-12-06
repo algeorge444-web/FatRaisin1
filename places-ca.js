@@ -1787,5 +1787,22 @@
 ["Tool Shed Brewing Company","801 30 St NE, Unit 9, Calgary, AB T2A 5L7","Calgary, AB","403-775-1749","toolshedbrewing.com",51.059338,-113.990146,"claude",0,"brewery","cauil2z"],
 ["Endeavour Brewing Company","215 Carnegie Dr, Suite 4A, St. Albert, AB T8N 5A7","Edmonton Area, AB","780-752-3777","endeavourbrewing.com",53.63726,-113.575092,"claude",0,"brewery","cyusgbo"],
 ["Microbrasserie Côte-du-Sud","50 boul. Taché Ouest, Montmagny, QC G5V 3A2","Chaudière-Appalaches, QC","418-241-2287","mbcds.ca",46.980288,-70.566281,"claude",0,"brewery","ctf3q9v"],
-["Vignoble J.O. Montpetit & Fils","396 chemin Saint-Louis, Saint-Étienne-de-Beauharnois, QC J0S 1S0","Montérégie, QC","450-395-1122","vignoblejomontpetitetfils.com",45.24833,-73.912984,"claude",0,"winery","ctzrsl6"]
+["Vignoble J.O. Montpetit & Fils","396 chemin Saint-Louis, Saint-Étienne-de-Beauharnois, QC J0S 1S0","Montérégie, QC","450-395-1122","vignoblejomontpetitetfils.com",45.24833,-73.912984,"claude",0,"winery","ctzrsl6"],
+["Torque Brewing","830 King Edward St, Unit 330, Winnipeg, MB R3H 0P4","Manitoba","204-410-2124","torquebrewing.beer",49.902802,-97.207382,"claude",0,"brewery","ct4jfh1"],
+["Devil May Care Brewing Co.","155-A Fort St, Winnipeg, MB R3C 1C8","Manitoba","431-816-1362","devilmaycarebrewing.com",49.890393,-97.136984,"claude",0,"brewery","cbttd5h"],
+["Fort Garry Brewing Company","130 Lowson Cres, Winnipeg, MB R3P 2H8","Manitoba","204-487-3678","fortgarry.com",49.836188,-97.208346,"claude",0,"brewery","cfns81r"],
+["Patent 5 Distillery","108 Alexander Ave, Winnipeg, MB R3B 0L2","Manitoba","204-808-8614","patent5.ca",49.900328,-97.133126,"claude",0,"distillery","ceud32m"],
+["Bee Boyzz Honey & Meadery","4742 McGillivray Blvd, Oak Bluff, MB R4G 0B7","Manitoba","204-791-7940","beeboyzz.com",49.779968,-97.304295,"claude",0,"winery","co90or1"],
+["One Great City Brewing Co.","1596 Ness Ave, Winnipeg, MB R3J 3W6","Manitoba","204-779-2337","ogcbrewingco.com",49.883082,-97.20299,"claude",0,"brewery","c919l49"],
+["Prairie Sun Brewery","650 Broadway Ave, Saskatoon, SK S7N 1A9","Saskatchewan","306-343-7000","prairiesun.ca",52.118941,-106.657283,"claude",0,"brewery","cqugpqq"],
+["9 Mile Legacy Brewing","402 21st St W, Saskatoon, SK S7M 0W4","Saskatchewan","306-373-2337","9milelegacy.com",52.127926,-106.675525,"claude",0,"brewery","c7wybvg"],
+["District Brewing Company","1555 8th Ave, Regina, SK S4R 1E6","Saskatchewan","306-790-2337","districtbrewing.ca",50.456035,-104.603104,"claude",0,"brewery","cyut4ss"],
+["Port Rexton Brewing","6 Ship Cove Rd, Port Rexton, NL A0C 2H0","Newfoundland and Labrador, NL","709-464-2337","portrextonbrewing.com",48.389361,-53.330502,"claude",0,"brewery","cpx3y8d"],
+["Banished Brewing","9 Maverick Pl, Paradise, NL A1L 0J1","Newfoundland and Labrador, NL","709-782-0363","banished.ca",47.516515,-52.874502,"claude",0,"brewery","c6x84iz"],
+["Quidi Vidi Brewery","35 Barrows Rd, St. John's, NL A1A 0J9","Newfoundland and Labrador, NL","709-738-4040","quidividibrewery.ca",47.581535,-52.676069,"claude",0,"brewery","ct712xs"],
+["Bulwark Cider House","1518 Dresden Row, Halifax, NS B3J 2K2","Nova Scotia","902-425-0076","bulwarkciderhouse.ca",44.643169,-63.578282,"claude",0,"cidery","cxo8sgd"],
+["King Street Beer Company","463 King St, Bridgewater, NS B4V 1B2","Nova Scotia","902-541-4757","kingstreetbeer.ca",44.376311,-64.517529,"claude",0,"brewery","cit0ki0"],
+["Coldstream Clear Distillery","87 Main St W, Stewiacke, NS B0N 2J0","Nova Scotia","902-639-9030","coldstreamclear.com",45.140374,-63.361652,"claude",0,"distillery","c78y1cj"],
+["Lunenburg County Winery","813 Walburne Rd, Newburne, NS B0R 1A0","Nova Scotia","902-644-2415","canada-wine.com",44.590734,-64.57507,"claude",0,"winery","c7fqw69"],
+["Les Brasseurs du Petit-Sault","45 rue de l'Église, Edmundston, NB E3V 1J4","New Brunswick, NB","506-733-1313","petitsault.com",47.366252,-68.327167,"claude",0,"brewery","ctv0zdt"]
 ];
