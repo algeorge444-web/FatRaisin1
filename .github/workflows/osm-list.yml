@@ -1,0 +1,21 @@
+name: osm-list
+# Runs the OpenStreetMap (Overpass) query in tools/osm-query.txt and saves the answer to tools/osm-list.json.
+# Used to find breweries, wineries, cideries and distilleries that the app is missing.
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Query Overpass
+        run: |
+          for host in overpass-api.de overpass.kumi.systems; do
+            curl -s --max-time 300 -o tools/osm-list.json "https://$host/api/interpreter" --data-urlencode "data@tools/osm-query.txt" && python3 -c "import json;d=json.load(open('tools/osm-list.json'));print(len(d['elements']))" && break
+          done
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main && git reset --soft origin/main
+          git add tools/osm-list.json && git commit -m "OSM list" && git push origin HEAD:main || echo nothing
