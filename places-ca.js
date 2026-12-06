@@ -1210,7 +1210,6 @@
 ["Concession Road Brewing Company","17 Talbot St E #4, Haldimand, ON N0A 1J0","Norfolk County, ON","905-928-5880","concessionroadbrew.com",42.884407,-80.112527,"ovt",0,"brewery","cmr9smu"],
 ["Steel Town Cider","150 Chatham Street, Unit 14 Fronts, Frid St, Hamilton, ON L8P 2B6","Hamilton, ON","","steeltowncider.com",43.256672,-79.89418,"ovt",0,"cidery","c80kf34"],
 ["Bains Road Cider Company","1019 Bains Rd, Haldimand, ON N1A 2W8","Niagara Escarpment, ON","905-979-5230","bainsroadcider.ca",42.882242,-79.73565,"ovt",0,"cidery","crwna7t"],
-["Meldville Wines","4888 Ontario St, Lincoln, ON L3J 1J8","Niagara Escarpment, ON","905-980-9003","meldvillewines.com",43.19473,-79.477294,"ovt",0,"winery","c2s7tvl"],
 ["Black Bank Hill","4247 Sann Rd, Lincoln, ON L3J 1K2","Niagara Escarpment, ON","647-562-7442","blackbankhill.com",43.16284,-79.455331,"ovt",0,"winery","cb938nl"],
 ["Stonewall Estates","4209 Eleventh St, Lincoln, ON L2R 6P9","Niagara Escarpment, ON","905-329-6836","stonewallestates.ca",43.169156,-79.326946,"ovt",0,"winery","cdaqzcp"],
 ["Sons & Daughters Winery","1389 Effingham St, Pelham, ON L0S 1E5","Niagara Region, ON","289-377-9378","sonsdaughterswinery.com",43.041155,-79.30782,"ovt",0,"winery","ckrc1c6"],
