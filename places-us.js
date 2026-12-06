@@ -215,6 +215,7 @@
 ["Robinette's Apple Haus & Winery","3142 Four Mile Rd NE, Grand Rapids, MI 49525","Grand Rapids, MI","616-361-5567","robinettes.com",43.02809,-85.592044,"mwc2023",0,"winery","c1fmp1n"],
 ["Round Barn Estate","10983 Hills Rd, Baroda, MI 49101","Southwest Michigan, MI","269-422-1617","roundbarn.com",41.920313,-86.458426,"mwc2023",0,"winery","c7dy8z2"],
 ["Stoney Ridge Winery & Vineyards","2255 Indian Lakes Rd, Kent City, MI 49330","Grand Rapids, MI","616-498-5468","stoneyridgevineyards.com",43.197533,-85.726861,"mwc2023",0,"winery","cfqo0ij"],
+["Stoney Ridge Winery (Montague)","8725 Water St, Montague, MI 49437","Ludington & Oceana, MI","231-375-7972","stoneyridgevineyards.com",43.417208,-86.354449,"claude",0,"winery","cmrwcq5"],
 ["Tabor Hill Winery & Restaurant","185 Mount Tabor Rd, Buchanan, MI 49107","Southwest Michigan, MI","269-422-1161","taborhill.com",41.913962,-86.453409,"mwc2023",0,"winery","c5xgko"],
 ["Tanglewood Winery","15811 Riley St, Holland, MI 49424","Holland & Grand Haven, MI","616-375-9648","tanglewoodwinery.com",42.826247,-86.170775,"mwc2023",0,"winery","ca6ekg1"],
 ["Twine Urban Winery","1319 Portage St, Kalamazoo, MI 49001","Southwest Michigan, MI","269-270-3278","therochecollection.com",42.278546,-85.569686,"mwc2023",0,"winery","cq09685"],
