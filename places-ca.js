@@ -1729,4 +1729,5 @@
 ,["Georgian Bay Spirit Co.","395 Raglan St, Unit 2-D, Collingwood, ON L9Y 5P9","Georgian Bay, ON","416-535-9441","https://gbspiritco.com/",44.491147,-80.195386,"web",0,"distillery","cckdj5d"]
 ,["The Still Bar & Tasting Room (NE1 Spirits)","22469 Adelaide Rd, Mount Brydges, ON","London Area, ON","519-264-0880","https://thestillbar.ca/",42.912164,-81.500873,"web",0,"distillery","croxaqa"]
 ,["IZUMI Sake Brewery (Ontario Spring Water Sake Co.)","51 Gristmill Lane, Toronto, ON M5A 3C4","Toronto, ON","416-365-7253","https://ontariosake.com/",43.64989,-79.36002,"web",0,"brewery","cd20gkd"]
+,["Bergeron Estate Winery & Cider Co.","9656 Loyalist Pkwy, Bath, ON K0H 1G0","Lennox & Addington, ON","613-583-7648","https://bergeronestatewinery.ca/",44.063714,-77.006544,"web",1,"winery","cvys96e"]
 ];
