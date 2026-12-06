@@ -1770,14 +1770,13 @@
 ["Oldman River Brewing","101 Beckenridge Ave, Lundbreck, AB T0K 1H0","Calgary Area, AB","403-751-0017","oldmanriverbrewing.com",49.586854,-114.162118,"claude",0,"brewery","cee1wet"],
 ["Hôtel Roquemont – Resto-pub-microbrasserie","105 Grande Ligne, Saint-Raymond, QC G3L 2Y4","Québec City Area, QC","418-337-6734","roquemont.com",46.89928,-71.815083,"claude",0,"brewery","cauco3l"],
 ["Robin – Bière naturelle","6547 Rue Foster, Waterloo, QC J0E 2N0","Eastern Townships, QC","450-912-1745","robinbierenaturelle.com",45.355446,-72.514377,"claude",0,"brewery","cjrv1wo"],
-["Pub BreWskey","380 Rue Saint-Paul Est, Montréal, QC H2Y 1H2","Québec","514-507-2739","brewskey.ca",45.509369,-73.551406,"claude",0,"brewery","cqat5wa"],
+["Pub BreWskey","380 Rue Saint-Paul Est, Montréal, QC H2Y 1H2","Montréal, QC","514-507-2739","brewskey.ca",45.509369,-73.551406,"claude",0,"brewery","cqat5wa"],
 ["Brasserie Memento","2471 Rue Saint-Patrick, Montréal, QC H3K 1B3","Montréal, QC","514-307-1604","brasseriememento.com",45.481711,-73.570133,"claude",0,"brewery","cvaimn7"],
 ["EXP Artisan Brasseur","1970 Rue de l'Interlude, Québec, QC G3K 0R6","Québec City Area, QC","418-847-4443","expartisanbrasseur.com",46.859829,-71.407079,"claude",0,"brewery","c99ml0v"],
-["Microbrasserie St-Pancrace","110 Boulevard Comeau, Baie-Comeau, QC G4Z 3A8","Bas-Saint-Laurent, QC","418-296-0099","stpancrace.com",49.226196,-68.191446,"claude",0,"brewery","coo5ih2"],
 ["Brasserie Dépareillée","751 Rue Sainte-Anne, Yamachiche, QC G0X 3L0","Eastern Townships, QC","873-664-2536","brasseriedepareillee.com",46.28447,-72.827761,"claude",0,"brewery","ctu6g7g"],
 ["Microbrasserie de Coaticook","1007 Rue Child, Coaticook, QC J1A 2S5","Eastern Townships, QC","819-804-1234","microbrasseriecoaticook.ca",45.157022,-71.800308,"claude",0,"brewery","c1jo5pt"],
 ["Microbrasserie Le BockAle","2400 Rue Canadien, Drummondville, QC J2C 7W2","Eastern Townships, QC","819-857-4857","lebockale.com",45.88233,-72.545884,"claude",0,"brewery","ciywkx8"],
-["Vignoble Lano d'Or","1000 Grande Côte Ouest, Lanoraie, QC J0K 1E0","Québec","514-756-2233","vignoblelanodor.ca",45.915097,-73.260615,"claude",0,"winery","cme8cly"],
+["Vignoble Lano d'Or","1000 Grande Côte Ouest, Lanoraie, QC J0K 1E0","Montréal, QC","514-756-2233","vignoblelanodor.ca",45.915097,-73.260615,"claude",0,"winery","cme8cly"],
 ["Vignoble du Marathonien","318 Route 202, Havelock, QC J0S 2C0","Montérégie, QC","450-826-0522","marathonien.ca",45.044858,-73.792033,"claude",0,"winery","caqtqf9"],
 ["Domaine Ives Hill","12 Chemin Boyce, Compton, QC J0B 1L0","Eastern Townships, QC","819-837-0301","iveshill.ca",45.299318,-71.819897,"claude",0,"winery","cogl0f1"]
 ];
