@@ -1,73 +1,35 @@
-2026-11-22
-81348 places with opening hours taken from OpenStreetMap downloads (Geofabrik).
-81348 OpenStreetMap places read, 71399 with plain weekly hours, 1778 matched to app places; hours added for 543 places that had none (8665 of 20490 now have hours).
-Data version is now 298.
+2026-12-06
+59835 places with opening hours taken from OpenStreetMap downloads (Geofabrik).
+59835 OpenStreetMap places read, 52160 with plain weekly hours, 1050 matched to app places; hours added for 356 places that had none (8663 of 17825 now have hours).
+Data version is now 398.
 
 Regions:
-canada/alberta: could not be downloaded
-canada/british-columbia: could not be downloaded
-canada/manitoba: could not be downloaded
-canada/new-brunswick: could not be downloaded
-canada/newfoundland-and-labrador: could not be downloaded
-canada/northwest-territories: could not be downloaded
-canada/nova-scotia: could not be downloaded
-canada/nunavut: could not be downloaded
-canada/ontario: could not be downloaded
-canada/prince-edward-island: could not be downloaded
-canada/quebec: could not be downloaded
-canada/saskatchewan: could not be downloaded
-canada/yukon: could not be downloaded
-us/alabama: could not be downloaded
-us/alaska: could not be downloaded
-us/arizona: could not be downloaded
-us/arkansas: could not be downloaded
-us/california: could not be downloaded
-us/colorado: could not be downloaded
-us/connecticut: could not be downloaded
-us/delaware: could not be downloaded
-us/district-of-columbia: could not be downloaded
-us/florida: could not be downloaded
-us/georgia: could not be downloaded
-us/hawaii: 1064 places
-us/idaho: 788 places
-us/illinois: could not be downloaded
-us/indiana: 2007 places
-us/iowa: 1060 places
-us/kansas: 1250 places
-us/kentucky: 1274 places
-us/louisiana: 1504 places
-us/maine: 688 places
-us/maryland: could not be downloaded
-us/massachusetts: 3205 places
-us/michigan: 4195 places
-us/minnesota: 3148 places
-us/mississippi: 534 places
-us/missouri: 1833 places
-us/montana: 510 places
-us/nebraska: 762 places
-us/nevada: 1505 places
-us/new-hampshire: 1162 places
-us/new-jersey: 2692 places
-us/new-mexico: 1049 places
-us/new-york: 11336 places
-us/north-carolina: 4692 places
-us/north-dakota: 257 places
-us/ohio: 4557 places
-us/oklahoma: 1397 places
-us/oregon: 5634 places
-us/pennsylvania: 7686 places
-us/rhode-island: 403 places
-us/south-carolina: 1758 places
-us/south-dakota: 372 places
-us/tennessee: 2852 places
-us/texas: 10199 places
-us/utah: 2514 places
-us/vermont: 560 places
-us/virginia: 5635 places
-us/washington: 7196 places
-us/west-virginia: 396 places
-us/wisconsin: 3534 places
-us/wyoming: 284 places
+canada/alberta: 2645 places
+canada/british-columbia: 5945 places
+canada/manitoba: 592 places
+canada/new-brunswick: 256 places
+canada/newfoundland-and-labrador: 141 places
+canada/northwest-territories: 19 places
+canada/nova-scotia: 484 places
+canada/nunavut: 11 places
+canada/ontario: 6614 places
+canada/prince-edward-island: 108 places
+canada/quebec: 2883 places
+canada/saskatchewan: 475 places
+canada/yukon: 36 places
+us/alabama: 1376 places
+us/alaska: 411 places
+us/arizona: 2632 places
+us/arkansas: 950 places
+us/california: 17671 places
+us/colorado: 4793 places
+us/connecticut: 991 places
+us/delaware: 633 places
+us/district-of-columbia: 1174 places
+us/florida: 6604 places
+us/georgia: 4883 places
+us/illinois: 5457 places
+us/maryland: 2887 places
 /dev/root       145G   58G   87G  40% /
-downloaded places files: 57.7127 MB
-81348 places written to /home/runner/work/_temp/osm.json
+downloaded places files: 39.5351 MB
+59835 places written to /home/runner/work/_temp/osm.json
