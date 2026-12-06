@@ -2322,7 +2322,7 @@ var OWNER_ACTIONS={'data':1,'import':1,'copy':1,'reset':1,'clear-samples':1,'hou
   'pin-find':1,'pin-fix':1,'pin-here':1,'pin-place':1,'pin-place-cancel':1,'pin-reset':1,'pin-stop':1,'pinreview-open':1,
   'pins-copy':1,'pins-download':1,'pins-download-all':1,'review-back':1,'review-copy-list':1,'review-more':1,'review-show':1,
   'edit-winery':1,'del-winery':1,'save-winery':1,'edit-event':1,'del-event':1,'save-event':1,'sheetkind':1,
-  'helper-setup':1,'cat-clean':1,'cat-del':1,'gchk-dl-nc':1,'gchk-dl-wrong':1,'sph-open':1,'sph-tab':1,'sph-use':1,'sph-unuse':1,'sph-del':1,'sph-more':1,'helper-save':1,'helper-remove':1,'add':1,'cimp-open':1,'addr-open':1,'addr-again':1,'addr-copymiss':1,'gchk-open':1,'gchk-ok':1,'gchk-ncall':1,'gchk-okall':1,'town-ok':1,'town-undo':1,'town-dl':1,'info-dl':1,'gchk-dl-town':1,'osm-open':1,'tool-country':1,'osm-run':1,'osm-stop':1,'osm-all':1,'p50-run':1,'review-p50':1,'p50-stop':1,'p50-dl':1,'p50-all':1,'p50-ok':1,'p50-google':1,'p50-show':1,'nostreet-dl':1,'gchk-dl-contact':1,'gchk-cok':1,'gchk-full':1,'gchk-run':1,'ph-run':1,'ph-stop':1,'ph-save':1,'gchk-reset':1,'gchk-stop':1,'gchk-copy':1,'addr-run':1,'addr-web':1,'addr-stop':1,'addr-none':1,'addr-save':1,'shfb-publish':1,'disc-open':1,'disc-run':1,'disc-add':1,'disc-type':1,'disc-save':1,'disc-back':1,'rpt-open':1,'rpt-remove':1,'rpt-keep':1,'rpt-view':1,'rev-remove':1,'fap-run':1,'fap-stop':1,'site-find':1,'site-stop':1,'ev-clean':1,'ev-find':1,'ev-stop':1,'ev-reset':1,'crx-run':1,'bc-run':1,'bc-stop':1,'shop-run':1,'shop-stop':1,'shop-reset':1,'off-run':1,'off-stop':1,'ig-find':1,'ig-stop':1,'ig-retry':1,'verify-pins':1,'verify-stop':1,'sug-open':1,'sug-copy':1,'sug-copyall':1,'sug-del':1,'sug-add':1,'cimp-pick':1,'cimp-paste':1,'cimp-run':1,'cimp-stop':1};
+  'helper-setup':1,'cat-clean':1,'cat-del':1,'gchk-dl-nc':1,'gchk-dl-wrong':1,'sph-open':1,'hrs-open':1,'hrs-pick':1,'hrs-change':1,'hrs-save':1,'hrs-remove':1,'hrs-split':1,'hrs-unsplit':1,'sph-tab':1,'sph-use':1,'sph-unuse':1,'sph-del':1,'sph-more':1,'helper-save':1,'helper-remove':1,'add':1,'cimp-open':1,'addr-open':1,'addr-again':1,'addr-copymiss':1,'gchk-open':1,'gchk-ok':1,'gchk-ncall':1,'gchk-okall':1,'town-ok':1,'town-undo':1,'town-dl':1,'info-dl':1,'gchk-dl-town':1,'osm-open':1,'tool-country':1,'osm-run':1,'osm-stop':1,'osm-all':1,'p50-run':1,'review-p50':1,'p50-stop':1,'p50-dl':1,'p50-all':1,'p50-ok':1,'p50-google':1,'p50-show':1,'nostreet-dl':1,'gchk-dl-contact':1,'gchk-cok':1,'gchk-full':1,'gchk-run':1,'ph-run':1,'ph-stop':1,'ph-save':1,'gchk-reset':1,'gchk-stop':1,'gchk-copy':1,'addr-run':1,'addr-web':1,'addr-stop':1,'addr-none':1,'addr-save':1,'shfb-publish':1,'disc-open':1,'disc-run':1,'disc-add':1,'disc-type':1,'disc-save':1,'disc-back':1,'rpt-open':1,'rpt-remove':1,'rpt-keep':1,'rpt-view':1,'rev-remove':1,'fap-run':1,'fap-stop':1,'site-find':1,'site-stop':1,'ev-clean':1,'ev-find':1,'ev-stop':1,'ev-reset':1,'crx-run':1,'bc-run':1,'bc-stop':1,'shop-run':1,'shop-stop':1,'shop-reset':1,'off-run':1,'off-stop':1,'ig-find':1,'ig-stop':1,'ig-retry':1,'verify-pins':1,'verify-stop':1,'sug-open':1,'sug-copy':1,'sug-copyall':1,'sug-del':1,'sug-add':1,'cimp-pick':1,'cimp-paste':1,'cimp-run':1,'cimp-stop':1};
 function ownerOnlyAction(a){return OWNER_ACTIONS[a]&&!(a==='add'&&S.tab==='cellar')}
 function openOwnerTools(){
   ensureFirebase();
@@ -2572,13 +2572,13 @@ function loadSharedPins(){
 function pinsExportObj(includeAll){
   var out={};
   function slot(id){var w=winery(id);return out[id]=out[id]||{n:w?w.name:((SHARED[id]&&SHARED[id].n)||'')}}
-  Object.keys(SHARED).forEach(function(id){var q=SHARED[id];if(!q)return;var o=slot(id);if(q.g){o.g=q.g;if(q.fx===1)o.fx=1}if(q.ig)o.ig=q.ig;if(q.hc)o.hc=1;if(q.w&&q.ws===1){o.w=q.w;o.ws=1}if(q.ph)o.ph=q.ph;if(q.img)o.img=q.img;if(q.m===1){o.lat=q.lat;o.lng=q.lng;o.m=1}});
-  Object.keys(S.ghours).forEach(function(id){var g=S.ghours[id];if(!/^c/.test(id)||!g)return;if(!(g.gid||g.ig||g.closed||g.site||g.ph||g.img))return;var o=slot(id);if(g.img)o.img=g.img;if(g.gid){o.g=g.gid;if(SEED_FIX_IDS.indexOf(id)>-1)o.fx=1}if(g.ig)o.ig=g.ig;if(g.closed)o.hc=1;if(g.site){o.w=g.site;o.ws=1}if(g.ph)o.ph=g.ph;});
+  Object.keys(SHARED).forEach(function(id){var q=SHARED[id];if(!q)return;var o=slot(id);if(q.g){o.g=q.g;if(q.fx===1)o.fx=1}if(q.ig)o.ig=q.ig;if(q.hc)o.hc=1;if(q.w&&q.ws===1){o.w=q.w;o.ws=1}if(q.ph)o.ph=q.ph;if(q.img)o.img=q.img;if(q.hr)o.hr=q.hr;if(q.m===1){o.lat=q.lat;o.lng=q.lng;o.m=1}});
+  Object.keys(S.ghours).forEach(function(id){var g=S.ghours[id];if(!/^c/.test(id)||!g)return;if(!(g.gid||g.ig||g.closed||g.site||g.ph||g.img||g.hr))return;var o=slot(id);if(g.img)o.img=g.img;if(g.hr)o.hr=g.hr;if(g.gid){o.g=g.gid;if(SEED_FIX_IDS.indexOf(id)>-1)o.fx=1}if(g.ig)o.ig=g.ig;if(g.closed)o.hc=1;if(g.site){o.w=g.site;o.ws=1}if(g.ph)o.ph=g.ph;});
   Object.keys(SHARED).forEach(function(id){if(SHARED[id]&&SHARED[id].a){var w0=winery(id);if(w0&&Object.prototype.hasOwnProperty.call(ADDR_CORRECT,w0.name)&&!ADDR_CORRECT[w0.name])return;slot(id).a=SHARED[id].a}});
   var fx=addrFixes();Object.keys(fx).forEach(function(id){if(winery(id))slot(id).a=fx[id]});
   /* only pins you placed by hand: positions from Google can't be shared */
   Object.keys(S.pins).forEach(function(id){var q=S.pins[id];if(!/^c/.test(id)||!q||(q.src!=='manual'&&q.src!=='osm')||typeof q.lat!=='number')return;var o=slot(id);o.lat=Math.round(q.lat*1e6)/1e6;o.lng=Math.round(q.lng*1e6)/1e6;o.m=1});
-  Object.keys(out).forEach(function(id){var o=out[id];if(!o.g&&!o.ig&&!o.hc&&!o.m&&!o.w&&!o.a&&!o.ph&&!o.img)delete out[id]});
+  Object.keys(out).forEach(function(id){var o=out[id];if(!o.g&&!o.ig&&!o.hc&&!o.m&&!o.w&&!o.a&&!o.ph&&!o.img&&!o.hr)delete out[id]});
   return {version:2,updated:new Date().toISOString().slice(0,10),pins:out};
 }
 function pinsNotShared(verifiedOnly){
@@ -3610,7 +3610,7 @@ function placesForSaving(){
 }
 /* one-time clean-up of Google details saved by earlier versions */
 function purgeStoredGoogleData(){
-  var keep=['gid','closed','at','v','lk','none','ig','igsrc','igTried','site','siteTried','img','imgTried','addrTried'],ch=false;
+  var keep=['gid','closed','at','v','lk','none','ig','igsrc','igTried','site','siteTried','img','imgTried','addrTried','ph','hr','hrAt'],ch=false;
   Object.keys(S.ghours||{}).forEach(function(id){
     var g=S.ghours[id],n={};if(!g)return;
     keep.forEach(function(k){if(g[k]!==undefined)n[k]=g[k]});
@@ -4213,6 +4213,7 @@ function cleanShared(pins){
     if(typeof q.img==='string'&&/^https:\/\//.test(q.img)&&q.img.length<=600)n.img=q.img;
     if(q.m===1&&typeof q.lat==='number'&&typeof q.lng==='number'){n.lat=q.lat;n.lng=q.lng;n.m=1}
     if(typeof q.a==='string'&&/\d/.test(q.a)&&q.a.length<=160)n.a=q.a;
+    if(Array.isArray(q.hr)&&q.hr.length===7&&q.hr.every(function(x){return typeof x==='string'&&x.length<=90&&/^(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day: /.test(x)}))n.hr=q.hr.slice();
     out[id]=n;
   });
   return out;
@@ -4291,7 +4292,9 @@ var HOURS=FRL.HOURS||{};
 function hoursFor(w){
   var d=GLIVE[w.id];
   if(d&&(d.week||d.closed))return {week:d.week||null,closed:!!d.closed,at:''};
+  var own=hrsOwnFor(w);if(own)return {week:own,closed:false,at:'',src:'owner'};
   var h=HOURS[w.name];if(h&&h.length===7)return {week:h,closed:false,at:'',src:'listed'};
+  if(Array.isArray(w.hours)&&w.hours.length===7)return {week:w.hours,closed:false,at:'',src:'listed'};
   return null;
 }
 function todayHoursLine(week){
@@ -4304,19 +4307,173 @@ function hoursCardHTML(w){
   var g=hoursFor(w);
   if(g&&g.closed)return '<p class="hours" style="color:#B3261E">'+I.clock+' Permanently closed</p>';
   if(g&&g.week)return '<p class="hours">'+I.clock+' Today: '+esc(todayHoursLine(g.week))+'</p>';
-  return w.hours?'<p class="hours">'+I.clock+' '+esc(w.hours)+'</p>':'';
+  return w.hours&&typeof w.hours==='string'?'<p class="hours">'+I.clock+' '+esc(w.hours)+'</p>':'';
 }
 function hoursDetailHTML(w){
-  var g=hoursFor(w);
+  var g=hoursFor(w),own=isOwner()?' <button class="link" data-action="hrs-open" data-id="'+w.id+'">'+(g&&g.week?'Change hours':'Add hours')+'</button>':'';
   if(g&&g.closed)return '<p class="hours" style="color:#B3261E">'+I.clock+' This place is listed as permanently closed.</p>';
-  if(g&&g.week){
-    var today=todayHoursLine(g.week);
-    return '<div class="dcard dhours"><h3>Opening hours</h3><div class="hourslist">'+g.week.map(function(line){
-      var t=String(line).replace(/^[^:]+:\s*/,'');var isToday=t===today&&String(line).toLowerCase().indexOf(new Date().toLocaleDateString(undefined,{weekday:'long'}).toLowerCase())===0;
-      return '<div class="hrow'+(isToday?' today':'')+'"><span>'+esc(String(line).split(':')[0])+(isToday?' \u00b7 today':'')+'</span><span'+(/closed/i.test(t)?' class="cl"':'')+'>'+esc(t)+'</span></div>';
-    }).join('')+'</div><p class="note">Hours from the place\u2019s website or OpenStreetMap. Holiday and seasonal hours can differ, so check before you go.</p></div>';
+  if(g&&g.week)return '<div class="dcard dhours"><h3>Opening hours'+own+'</h3>'+hoursWeekHTML(g.week,'<p class="note">Hours from the place’s website or OpenStreetMap. Holiday and seasonal hours can differ, so check before you go.</p>')+'</div>';
+  return (w.hours&&typeof w.hours==='string'?'<p class="hours">'+I.clock+' '+esc(w.hours)+'</p>':'')+(own?'<p class="hours">'+I.clock+own+'</p>':'');
+}
+/* ===== Owner tool: opening hours pasted from a website (Owner tools > Opening hours, or "Set hours" on a place).
+   parseHoursText() turns pasted text into the app's 7 lines ("Monday: 11:00 AM – 5:00 PM", "Closed", "By appointment").
+   Saved as S.ghours[id].hr (synced with the owner's account), published to everyone in the shared place data (hr) and as
+   shared/hours_<id>; tools/place-photos.mjs copies those into FR_MEDIA.HOURS every few hours. ===== */
+var HDN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+var HDAY={mo:0,mon:0,monday:0,mondays:0,tu:1,tue:1,tues:1,tuesday:1,tuesdays:1,we:2,wed:2,weds:2,wednesday:2,wednesdays:2,th:3,thu:3,thur:3,thurs:3,thursday:3,thursdays:3,fr:4,fri:4,friday:4,fridays:4,sa:5,sat:5,saturday:5,saturdays:5,su:6,sun:6,sunday:6,sundays:6};
+var HD_RX='(?:mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?|sundays?|mon|tues?|weds?|thurs?|thur|thu|fri|sat|sun)\\.?';
+var HALL_RX='(?:daily|every ?day|everyday|7 days(?: a week)?|seven days(?: a week)?|all week|weekdays|weekends?)';
+var HT_RX='(?:\\d{1,2}(?:[:.]\\d{2})?\\s*(?:am|pm)?|noon|midnight)';
+function hrsNorm(s){
+  s=String(s||'').replace(/ | | /g,' ').toLowerCase();
+  s=s.replace(/[–—‒‐‑−~]/g,'-').replace(/a\.\s?m\.?/g,'am').replace(/p\.\s?m\.?/g,'pm');
+  s=s.replace(/\b(\d{1,2})h(\d{2})\b/g,'$1:$2').replace(/\b12\s*noon\b/g,'noon');
+  s=s.replace(/\b(to|thru|through|until|till|til)\b/g,'-').replace(/\s*-\s*/g,'-').replace(/[ \t]+/g,' ');
+  s=s.replace(/\bopen 24 hours\b|\b24\/7\b|\b24 hours\b/g,'h24').replace(/\b(by appointment(?: only)?|appointment only|by appt\.?)\b/g,'appt');
+  s=s.replace(/\(holiday\)|hours might differ|holiday hours/g,' ');
+  return s;
+}
+function hrsTime(t){
+  t=String(t).trim().replace('.',':');if(t==='noon')return {m:720,k:1};if(t==='midnight')return {m:1440,k:1};
+  var m=t.match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/);if(!m)return null;
+  var h=+m[1],mi=+(m[2]||0);if(h>24||mi>59)return null;
+  if(m[3]){if(h>12||h===0)return null;h=m[3]==='am'?(h===12?0:h):(h===12?12:h+12);return {m:h*60+mi,k:1}}
+  if(h>12||h===0)return {m:h*60+mi,k:1};
+  return {h:h,mi:mi,k:0};
+}
+function hrsRange(o,c){
+  var a=hrsTime(o),b=hrsTime(c);if(!a||!b)return null;var A,B;
+  if(a.k&&b.k){A=a.m;B=b.m}
+  else if(b.k){B=b.m;var cs=[(a.h%12)*60+a.mi,(a.h%12+12)*60+a.mi].filter(function(x){return x<B});if(!cs.length)cs=[(a.h%12)*60+a.mi];A=cs.length>1&&B-cs[1]>=60?cs[1]:cs[0]}
+  else if(a.k){A=a.m;var cb=[(b.h%12)*60+b.mi,(b.h%12+12)*60+b.mi].filter(function(x){return x>A});B=cb.length?cb[0]:(b.h%12)*60+b.mi}
+  else{A=(a.h>=7&&a.h<=11)?a.h*60+a.mi:(a.h===12?720+a.mi:(a.h+12)*60+a.mi);B=(b.h%12+12)*60+b.mi;if(b.h===12)B=1440+b.mi;if(B<=A&&b.h<=11&&b.h>=8)B=b.h*60+b.mi}
+  if(B<=A)B+=1440;if(B-A<15||B-A>1440)return null;return [A,B];
+}
+function hrsDays(s){
+  s=s.trim().replace(/\.$/,'');
+  if(/^(daily|every ?day|everyday|7 days|seven days|all week)/.test(s))return [0,1,2,3,4,5,6];
+  if(s==='weekdays')return [0,1,2,3,4];if(/^weekends?$/.test(s))return [5,6];
+  var toks=s.match(/[a-z]+|-|,|&|\/|\+/g)||[],out=[],prev=null,rng=false;
+  for(var i=0;i<toks.length;i++){var t=toks[i];
+    if(t==='-'){rng=true;continue}if(/^(,|&|\/|\+|and)$/.test(t))continue;
+    var k=HDAY[t.replace(/\.$/,'')];if(k===undefined)return null;
+    if(rng&&prev!==null){var j=prev;while(j!==k){j=(j+1)%7;out.push(j)}rng=false}else out.push(k);prev=k}
+  return out.length?out:null;
+}
+/* returns {days:[7 x {k:'open'|'closed'|'appt'|'h24'|'season', r:[[a,b]...]} or null], notes:[...]} */
+function parseHoursText(txt){
+  var notes=[],days=[null,null,null,null,null,null,null];
+  var raw=hrsNorm(txt);
+  if(/closed for the season|closed for winter|seasonally closed/.test(raw)&&!/\d/.test(raw.replace(/\b(19|20)\d\d\b/g,''))){return {days:HDN.map(function(){return {k:'season',r:[]}}),notes:notes}}
+  /* a day name alone on a line goes with the next line (how Google Maps and many sites copy) */
+  var lines=raw.split(/\n+/).map(function(l){return l.trim()}).filter(Boolean),j=[];
+  var dayOnly=new RegExp('^(?:'+HALL_RX+'|'+HD_RX+'(?:\\s*(?:-|,|&|and|/|\\+)\\s*'+HD_RX+')*)\\s*:?$');
+  for(var i=0;i<lines.length;i++){if(dayOnly.test(lines[i])&&i+1<lines.length&&!dayOnly.test(lines[i+1])){j.push(lines[i]+' '+lines[i+1]);i++}else j.push(lines[i])}
+  var s=' '+j.join(' ; ')+' ';
+  var DAYS='('+HALL_RX+'|'+HD_RX+'(?:\\s*(?:-|,|&|and|/|\\+)\\s*'+HD_RX+')*)';
+  var RNG=HT_RX+'-'+HT_RX,VAL='(closed|appt|h24|'+RNG+'(?:\\s*(?:,|&|and|/)\\s*'+RNG+')*)';
+  var rx=new RegExp(DAYS+'\\s*(?:hours)?\\s*[:|@,;\\u2022\\u00b7*]?\\s*(?:from\\s+|open\\s+|opens?\\s+)?'+VAL,'g');
+  var rx2=new RegExp(VAL+'\\s*[,|:]?\\s*(?:on\\s+|every\\s+)?'+DAYS,'g');
+  function apply(dstr,val){
+    var ds=hrsDays(dstr);if(!ds)return false;var v;
+    if(val==='closed')v={k:'closed',r:[]};else if(val==='appt')v={k:'appt',r:[]};else if(val==='h24')v={k:'h24',r:[[0,1440]]};
+    else{var rs=[],ok=true;(val.match(new RegExp(RNG,'g'))||[]).forEach(function(p){var m=p.match(new RegExp('^('+HT_RX+')-('+HT_RX+')$'));var r=m&&hrsRange(m[1],m[2]);if(r)rs.push(r);else ok=false});
+      if(!rs.length)return false;if(!ok)notes.push('Part of “'+val+'” couldn’t be read.');v={k:'open',r:rs}}
+    ds.forEach(function(d){if(days[d]&&JSON.stringify(days[d])!==JSON.stringify(v)){if(notes.indexOf('more')<0)notes.push('more')}else days[d]=v});
+    return true;
   }
-  return w.hours?'<p class="hours">'+I.clock+' '+esc(w.hours)+'</p>':'';
+  var m,n=0;while((m=rx.exec(s)))if(apply(m[1],m[2]))n++;
+  if(!n){rx2.lastIndex=0;while((m=rx2.exec(s)))if(apply(m[2],m[1]))n++}
+  /* "11am - 6pm" with no days at all: every day */
+  if(!n){var only=s.match(new RegExp(RNG));if(only&&apply('daily',only[0])){n++;notes.push('No days were named, so these hours were used for every day.')}}
+  if(!n&&/appt/.test(s)){apply('daily','appt');n++}
+  if(/\b(summer|winter|spring|fall|autumn|season|seasonal)\b/.test(s)&&notes.indexOf('more')<0)notes.push('The text mentions a season. If these are only seasonal hours, check they\u2019re the ones you want showing now.');
+  if(!n)return {days:null,notes:['The app couldn’t find any days and times in that text. Check it has days (like Mon–Fri) and times (like 11am–5pm), or set each day below.']};
+  var mi=notes.indexOf('more');if(mi>-1)notes[mi]='The text had more than one schedule (for example summer and winter, or kitchen hours). The first one was used, so check each day.';
+  var miss=[];days.forEach(function(d,i){if(!d){days[i]={k:'closed',r:[]};miss.push(HDN[i])}});
+  if(miss.length&&miss.length<7)notes.push(miss.join(', ')+(miss.length>1?' weren’t':' wasn’t')+' in the text, so '+(miss.length>1?'they’re':'it’s')+' set to Closed.');
+  return {days:days,notes:notes};
+}
+function hrsFmtMin(m){m=((m%1440)+1440)%1440;var h=Math.floor(m/60),mi=m%60;return (h%12||12)+':'+(mi<10?'0':'')+mi+' '+(h<12?'AM':'PM')}
+function hrsLine(d){
+  if(!d||d.k==='closed')return 'Closed';if(d.k==='appt')return 'By appointment';if(d.k==='season')return 'Closed for the season';if(d.k==='h24')return 'Open 24 hours';
+  return d.r.map(function(r){return hrsFmtMin(r[0])+' – '+hrsFmtMin(r[1])}).join(', ');
+}
+function hrsWeek(days){return days.map(function(d,i){return HDN[i]+': '+hrsLine(d)})}
+/* the app's 7 lines back into the editable form */
+function hrsFromWeek(week){
+  if(!week||week.length!==7)return null;var p=parseHoursText(week.join('\n'));
+  return week.map(function(l,i){var t=String(l).replace(/^[^:]+:\s*/,'');if(/season/i.test(t))return {k:'season',r:[]};if(/appoint/i.test(t))return {k:'appt',r:[]};return p.days?p.days[i]:{k:'closed',r:[]}});
+}
+function hrsFormVal(id){var el=$('#f-hours');if(!el){var w=id&&winery(id);return w?w.hours:''}var v=el.value.trim();if(!v)return '';var p=parseHoursText(v);return p.days?hrsWeek(p.days):v}
+function hrsOwnFor(w){var g=S.ghours[w.id]||{},q=SHARED[w.id]||{};var h=(g.hr&&g.hr.length===7)?g.hr:(q.hr&&q.hr.length===7?q.hr:null);return h}
+function hoursWeekHTML(week,note){
+  var tn=new Date().toLocaleDateString('en-US',{weekday:'long'}).toLowerCase();
+  return '<div class="hourslist">'+week.map(function(line){
+    var t=String(line).replace(/^[^:]+:\s*/,''),isToday=String(line).toLowerCase().indexOf(tn)===0;
+    return '<div class="hrow'+(isToday?' today':'')+'"><span>'+esc(String(line).split(':')[0])+(isToday?' · today':'')+'</span><span'+(/closed/i.test(t)?' class="cl"':'')+'>'+esc(t)+'</span></div>';
+  }).join('')+'</div>'+(note||'');
+}
+var HRS={};
+function hrsOpen(id){
+  var w=id?winery(id):null;HRS={id:w?w.id:'',fixed:!!w,q:'',text:'',notes:[],days:w?(hrsFromWeek((hoursFor(w)||{}).week)||null):null,msg:'',busy:false};
+  S.sheet={kind:'hours'};renderSheet();
+}
+function hrsTimeVal(m){m=((m%1440)+1440)%1440;var h=Math.floor(m/60),mi=m%60;return (h<10?'0':'')+h+':'+(mi<10?'0':'')+mi}
+function hrsListHTML(){
+  var q=(HRS.q||'').trim().toLowerCase(),list=q.length<2?[]:S.wineries.filter(function(x){return (x.name+' '+(x.address||'')).toLowerCase().indexOf(q)>-1}).slice(0,10);
+  return list.map(function(x){return '<button class="btn" style="display:flex;width:100%;justify-content:flex-start;text-align:left;margin-bottom:6px" data-action="hrs-pick" data-id="'+x.id+'"><span><b>'+esc(x.name)+'</b><br><span class="note">'+esc(x.address||'')+((hrsOwnFor(x)||HOURS[x.name])?' · has hours':' · no hours yet')+'</span></span></button>'}).join('')+
+    (q.length>=2&&!list.length?'<p class="note">No place matches that.</p>':'');
+}
+function hrsOutHTML(){
+  var w=winery(HRS.id),days=HRS.days,h=(HRS.notes&&HRS.notes.length?'<div class="note" style="background:var(--soft);border-radius:10px;padding:8px 10px;margin-bottom:12px">'+HRS.notes.map(esc).join('<br>')+'</div>':'');
+  if(days){
+    h+='<h3 style="margin:14px 0 4px">How it will look</h3><div class="dcard dhours" style="margin:0 0 12px">'+hoursWeekHTML(hrsWeek(days))+'</div>'+
+      '<details'+(HRS.openFix?' open':'')+' id="hrsFix"><summary style="cursor:pointer;margin-bottom:8px">Something wrong? Fix a day</summary>'+
+      days.map(function(d,i){
+        var r=d.r&&d.r.length?d.r:[[660,1020]];
+        return '<div style="display:grid;grid-template-columns:44px 1fr;gap:6px;align-items:center;padding:6px 0;border-top:1px solid rgba(128,128,128,.2)"><span>'+HDN[i].slice(0,3)+'</span><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">'+
+          '<select data-hday="'+i+'">'+[['open','Open'],['closed','Closed'],['appt','By appointment'],['h24','24 hours'],['season','Closed for season']].map(function(o){return '<option value="'+o[0]+'"'+(d.k===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>'+
+          (d.k==='open'?r.map(function(x,ri){return '<span style="display:inline-flex;gap:4px;align-items:center"><input type="time" data-hday="'+i+'" data-hr="'+ri+'" data-he="0" value="'+hrsTimeVal(x[0])+'" style="width:auto"> – <input type="time" data-hday="'+i+'" data-hr="'+ri+'" data-he="1" value="'+hrsTimeVal(x[1])+'" style="width:auto"></span>'}).join('')+
+            (r.length<2?'<button class="link" data-action="hrs-split" data-val="'+i+'">+ second time</button>':'<button class="link" data-action="hrs-unsplit" data-val="'+i+'">remove second time</button>'):'')+
+          '</div></div>'}).join('')+'</details>';
+  }
+  return h+'<div class="err" role="alert">'+esc(HRS.msg||'')+'</div><div class="sheet-actions">'+
+    (w&&hrsOwnFor(w)?'<button class="btn" data-action="hrs-remove">Remove my hours</button>':'<button class="btn" data-action="close">Cancel</button>')+
+    (days?'<button class="btn primary" data-action="hrs-save">'+(HRS.busy?'Saving…':'Save for everyone')+'</button>':'')+'</div>';
+}
+function hrsOutRefresh(){var o=$('#hrsOut');if(o){var f=$('#hrsFix');if(f)HRS.openFix=f.open;o.innerHTML=hrsOutHTML()}}
+function hoursToolHTML(){
+  var w=HRS.id?winery(HRS.id):null,h='<div class="sheet-head"><h2 id="sheetTitle">Opening hours</h2><button class="btn icon" data-action="close" aria-label="Close">'+I.x+'</button></div>';
+  if(!w)return h+'<div class="field"><label for="hrsQ">Which place?</label><input id="hrsQ" type="search" autocomplete="off" placeholder="Start typing a name or town" value="'+esc(HRS.q||'')+'"></div><div id="hrsList">'+hrsListHTML()+'</div>';
+  return h+'<p style="margin:0 0 12px"><b>'+esc(w.name)+'</b><br><span class="note">'+esc(w.address||'')+'</span>'+(HRS.fixed?'':' <button class="link" data-action="hrs-change">Change place</button>')+'</p>'+
+    '<div class="field"><label for="hrsText">Paste the hours from their website</label><textarea id="hrsText" rows="5" placeholder="Monday: Closed&#10;Tue–Fri 11am–6pm&#10;Sat &amp; Sun 10–5">'+esc(HRS.text||'')+'</textarea></div>'+
+    '<p class="note" style="margin:-6px 0 12px">Copy them from the place’s website, Google, Instagram or Facebook and paste them here. The app puts them in by itself.</p>'+
+    '<div id="hrsOut">'+hrsOutHTML()+'</div>';
+}
+function hrsRead(){var el=$('#hrsText');HRS.text=el?el.value:HRS.text;if(!HRS.text.trim()){HRS.notes=[];hrsOutRefresh();return}
+  var p=parseHoursText(HRS.text);HRS.notes=p.notes;if(p.days)HRS.days=p.days;HRS.msg='';hrsOutRefresh();}
+function hrsFixInput(t){
+  var i=+t.dataset.hday;if(!HRS.days||!HRS.days[i])return;var d=HRS.days[i];
+  if(t.tagName==='SELECT'){d.k=t.value;d.r=t.value==='open'?(d.r&&d.r.length&&d.r[0][1]-d.r[0][0]<1440?d.r:[[660,1020]]):t.value==='h24'?[[0,1440]]:[];HRS.openFix=true;hrsOutRefresh();return}
+  var m=t.value.match(/^(\d{1,2}):(\d{2})/);if(!m)return;var v=(+m[1])*60+(+m[2]),ri=+t.dataset.hr;d.r=d.r&&d.r.length?d.r:[[660,1020]];var r=d.r[ri];if(!r)return;
+  if(t.dataset.he==='0')r[0]=v;else{r[1]=v;if(r[1]<=r[0])r[1]+=1440}
+  if(r[1]-r[0]>1440)r[1]-=1440;var o=$('#hrsOut .hourslist');if(o)o.outerHTML=hoursWeekHTML(hrsWeek(HRS.days));
+}
+function hrsSave(){
+  var w=winery(HRS.id);if(!w||!HRS.days)return;var week=hrsWeek(HRS.days);
+  var g=S.ghours[w.id]=S.ghours[w.id]||{};g.hr=week;g.hrAt=new Date().toISOString();
+  if(w.hours&&typeof w.hours==='string')w.hours='';
+  HRS.busy=true;hrsOutRefresh();saveGHours();
+  var done=function(ok){HRS.busy=false;S.sheet=null;renderSheet();render();toast(ok?'Hours saved. Everyone will see them.':'Hours saved on this phone. Sign in so everyone sees them.')};
+  if(!S.fbUser)return done(false);
+  catDb().then(function(db){return db.collection('shared').doc('hours_'+w.id).set({pid:w.id,name:w.name,hr:week,at:Date.now()})}).then(function(){done(true)}).catch(function(){done(true)});
+}
+function hrsRemove(){
+  var w=winery(HRS.id);if(!w)return;var g=S.ghours[w.id]||{};delete g.hr;delete g.hrAt;
+  if(SHARED[w.id])delete SHARED[w.id].hr;saveGHours();
+  if(S.fbUser)catDb().then(function(db){return db.collection('shared').doc('hours_'+w.id).delete()}).catch(function(){});
+  S.sheet=null;renderSheet();render();toast('Your hours for this place were removed.');
 }
 function hoursErrMsg(err){
   var m=String(err&&err.message||err||'');
@@ -5041,6 +5198,7 @@ function fbApplyCloud(data){
     /* an older copy from the account mustn't undo checks done on this phone */
     ['igTried','siteTried','imgTried','addrTried'].forEach(function(f){if(l[f]&&(!c[f]||l[f]>c[f]))m[f]=l[f]});
     ['ig','igsrc','site','img'].forEach(function(f){if(l[f]&&!c[f])m[f]=l[f]});
+    if(l.hr&&(!c.hr||(l.hrAt||'')>(c.hrAt||''))){m.hr=l.hr;m.hrAt=l.hrAt}
     S.ghours[k]=m});try{localStorage.setItem(GHKEY,JSON.stringify(S.ghours))}catch(e){}}
   if(data.pins){Object.keys(data.pins).forEach(function(k){if(data.pins[k]&&data.pins[k].src==='manual')S.pins[k]=data.pins[k]});try{localStorage.setItem(PNKEY,JSON.stringify(S.pins))}catch(e){}applyPins()}
   try{purgeStoredGoogleData()}catch(e){}
@@ -11612,7 +11770,8 @@ function renderSheet(){
       field('f-area','Area or region (optional)',w.area||'',{ph:'Napa Valley'})+
       '<div class="two">'+field('f-phone','Phone',w.phone||'',{type:'tel',ph:'(555) 555-0123'})+field('f-web','Website',w.website||'',{ph:'example.com'})+'</div>'+
       (!s.id?'<p class="note" style="margin:-4px 0 12px">A street address, phone number and website are required for every new place.</p>':'')+
-      field('f-hours','Hours (optional)',w.hours||'',{ph:'e.g. Daily 10am\u20136pm, or Mon\u2013Fri 11\u20135, Sat\u2013Sun 10\u20136'})+
+      (s.id&&isOwner()?'<div class="field"><label>Opening hours</label><button class="btn" data-action="hrs-open" data-id="'+s.id+'">'+((hoursFor(w)||{}).week?'Change hours':'Add hours')+'</button></div>':
+      field('f-hours','Hours (optional)',typeof w.hours==='string'?w.hours:'',{ph:'Paste them, like Mon\u2013Fri 11am\u20135pm, Sat & Sun 10\u20136'}))+
       field('f-insta','Instagram (optional)',w.instagram||'',{ph:'@winery or instagram.com/winery'})+
       field('f-coord','Map coordinates (optional)',hasCoord(w)?w.lat+', '+w.lng:'',{ph:'Leave blank to place it from the address',inputmode:'text',hint:'Leave this blank and the app will place the pin from the address when you save. Only fill it in to put the pin somewhere else.'})+
       '<div class="err" id="err" role="alert"></div><div class="sheet-actions"><button class="btn" data-action="close">Cancel</button><button class="btn primary" data-action="save-winery">Save</button></div>';
@@ -11676,6 +11835,8 @@ function renderSheet(){
     h=letterSheetHTML();
   }else if(s.kind==='leaders'){
     h=lbSheetHTML();
+  }else if(s.kind==='hours'){
+    h=hoursToolHTML();
   }else if(s.kind==='stampphotos'){
     h=isOwner()?sphSheetHTML():ownerLockHTML();
   }else if(s.kind==='stamp'){
@@ -11881,6 +12042,7 @@ function renderSheet(){
       (catBadLeft()===0?'':'<button class="btn" data-action="cat-clean">Remove non-wines from the catalogue'+catBadCountTxt()+'</button>')+
       '<button class="btn" data-action="sug-open">Suggested places'+(SUG.list&&SUG.list.length?' ('+SUG.list.length+')':'')+'</button>'+
       '<button class="btn" data-action="helper-setup">Web lookup: '+(helperUrl()?'on':'set up')+'</button></div>'+
+      '<h3 style="margin:18px 0 6px">Opening hours</h3><p class="note" style="margin-top:0">Found a place\u2019s hours? Paste them in and they\u2019re set up properly for everyone.</p><div class="sheet-actions" style="justify-content:flex-start;margin-bottom:10px"><button class="btn" data-action="hrs-open">Add or change hours</button></div>'+
       reportsBlockHTML()+ownerEventsHTML()+ownerPinsHTML()+
       '<h3 style="margin:18px 0 6px">Fill in missing details</h3>'+
       '<p class="note" style="margin-top:0">These search the web through your helper, a little at a time, and check each result against the place before saving it.</p>'+
@@ -12029,11 +12191,11 @@ function saveWinery(){
   var web=$('#f-web').value.trim();
   if(web&&!safeUrl(web))return setErr('That website address does not look valid.');
   var insta=instaHandle($('#f-insta').value);
-  var data={name:name,address:addr,area:$('#f-area').value.trim(),phone:$('#f-phone').value.trim(),website:web,instagram:insta,hours:$('#f-hours').value.trim(),type:S.sheet.wtype||'winery',lat:c.lat,lng:c.lng};
+  var data={name:name,address:addr,area:$('#f-area').value.trim(),phone:$('#f-phone').value.trim(),website:web,instagram:insta,hours:hrsFormVal(S.sheet.id),type:S.sheet.wtype||'winery',lat:c.lat,lng:c.lng};
   var savedId,needsLookup=false;
   if(S.sheet.id){
     var w=winery(S.sheet.id);var same=w.lat===data.lat&&w.lng===data.lng;var addrChanged=w.address!==data.address;
-    if((w.hours||'')!==(data.hours||'')&&S.ghours[w.id]){delete S.ghours[w.id];saveGHours()}
+    if(!$('#f-hours'))data.hours=w.hours;
     Object.assign(w,data);delete w.sample;delete w.src;
     if(!same){w.approx=false;if(S.pins[w.id]){delete S.pins[w.id];savePins()}}
     savedId=w.id;
@@ -12080,7 +12242,7 @@ function importData(){
   (d.wineries||[]).forEach(function(w){
     if(!w||!w.name)return;
     var id=uid('w');map[w.id]=id;
-    S.wineries.push({id:id,name:String(w.name),address:String(w.address||''),area:String(w.area||''),phone:String(w.phone||''),website:String(w.website||''),instagram:String(w.instagram||''),hours:String(w.hours||''),type:w.type==='brewery'?'brewery':w.type==='distillery'?'distillery':w.type==='cidery'?'cidery':'winery',lat:typeof w.lat==='number'?w.lat:null,lng:typeof w.lng==='number'?w.lng:null,ci:S.wineries.length%COLORS.length});
+    S.wineries.push({id:id,name:String(w.name),address:String(w.address||''),area:String(w.area||''),phone:String(w.phone||''),website:String(w.website||''),instagram:String(w.instagram||''),hours:Array.isArray(w.hours)&&w.hours.length===7?w.hours.map(String):String(w.hours||''),type:w.type==='brewery'?'brewery':w.type==='distillery'?'distillery':w.type==='cidery'?'cidery':'winery',lat:typeof w.lat==='number'?w.lat:null,lng:typeof w.lng==='number'?w.lng:null,ci:S.wineries.length%COLORS.length});
   });
   (d.events||[]).forEach(function(e){
     if(!e||!e.title||!/^\d{4}-\d{2}-\d{2}$/.test(e.date||''))return;
@@ -12228,6 +12390,13 @@ document.addEventListener('click',function(ev){
     case 'lb-tab':LB.tab=t.dataset.val;lbLoad();break;
     case 'lb-join':lbJoin();break;
     case 'lb-leave':lbLeave();break;
+    case 'hrs-open':hrsOpen(id||'');break;
+    case 'hrs-pick':HRS.id=id;HRS.fixed=false;var hw=winery(id);HRS.days=hw?hrsFromWeek((hoursFor(hw)||{}).week):null;HRS.text='';HRS.notes=[];renderSheet();break;
+    case 'hrs-change':HRS.id='';HRS.days=null;HRS.text='';HRS.notes=[];renderSheet();break;
+    case 'hrs-save':hrsSave();break;
+    case 'hrs-remove':hrsRemove();break;
+    case 'hrs-split':var sd=HRS.days&&HRS.days[+t.dataset.val];if(sd){var lr=sd.r[sd.r.length-1]||[660,1020];sd.r.push([Math.min(lr[1]+60,1380),Math.min(lr[1]+240,1439)]);HRS.openFix=true;hrsOutRefresh()}break;
+    case 'hrs-unsplit':var ud=HRS.days&&HRS.days[+t.dataset.val];if(ud){ud.r=ud.r.slice(0,1);HRS.openFix=true;hrsOutRefresh()}break;
     case 'sph-open':SPH.rows=null;SPH.chosen=null;S.sheet={kind:'stampphotos'};renderSheet();break;
     case 'sph-tab':SPH.tab=t.dataset.val;renderSheet();break;
     case 'sph-use':sphUse(t.dataset.val);break;
@@ -12579,6 +12748,7 @@ document.addEventListener('click',function(ev){
 });
 document.addEventListener('change',function(ev){
   var t=ev.target;
+  if(t.dataset&&t.dataset.hday!==undefined){hrsFixInput(t);return}
   if(t&&t.parentNode&&t.parentNode.id==='fileHold'){if(FPICK.el===t)FPICK.el=null;setTimeout(function(){if(t.parentNode)t.parentNode.removeChild(t)},0)}
   if(t.id==='reviewTab'){S.reviewTab=t.value;S.reviewLimit=40;renderSheet()}
   else if(t.id==='fWinery'){S.fWinery=t.value;render()}
@@ -12623,6 +12793,9 @@ function handlePhoto(file){
   rd.readAsDataURL(file);
 }
 document.addEventListener('input',function(ev){
+  if(ev.target.id==='hrsQ'){HRS.q=ev.target.value;var hl=$('#hrsList');if(hl)hl.innerHTML=hrsListHTML()}
+  if(ev.target.id==='hrsText'){HRS.text=ev.target.value;clearTimeout(HRS.t);HRS.t=setTimeout(hrsRead,ev.inputType==='insertFromPaste'?0:700)}
+  if(ev.target.dataset&&ev.target.dataset.hday!==undefined&&ev.target.tagName==='INPUT')hrsFixInput(ev.target);
   if(ev.target.id==='revText'){var rc=$('#revCount');if(rc)rc.textContent=ev.target.value.length+' / 500'}
   if(ev.target.id==='catSearch'){S.catSearch=ev.target.value;clearTimeout(CAT.st);CAT.st=setTimeout(function(){catSearchRun();var cl2=$('#catList');if(cl2)cl2.innerHTML=catListInner()},350);var cl=$('#catList');if(cl)cl.innerHTML=catListInner()}
   if(ev.target.id==='cSearch'){S.cSearch=ev.target.value;refreshCellarList()}
