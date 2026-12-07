@@ -263,7 +263,6 @@
 ["Silkscarf Winery","4917 Gartrell Road, Summerland, BC V0H 1Z4","Okanagan Valley, BC","+1-250-494-7455","https://silkscarf-winery.com/",49.576174,-119.649192,"winebc",0,"winery","cz9af2j"],
 ["Solvero Wines","25205 Wildhorse Rd, Summerland, BC V0H 1Z3","Okanagan Valley, BC","250-487-9891","solverowines.ca",49.650284,-119.717026,"winebc",0,"winery","c838lvm"],
 ["Spacedog Wines","100 Enterprise Way #114, Oliver, BC V0H 1T2","Okanagan Valley, BC","778-597-0552","spacedogwines.com",49.236172,-119.528587,"winebc",0,"winery","cd4kpq4"],
-["Sperling Vineyards","1405 Pioneer Road, Kelowna, BC V1W 4M7","Okanagan Valley, BC","778-478-0260","https://www.sperlingvineyards.com/",49.852599,-119.46594,"winebc",0,"winery","ctlpj2j"],
 ["SpearHead Winery","3950 Spiers Road, Kelowna, BC V1W 4B3","Okanagan Valley, BC","250-763-7777","https://www.spearheadwinery.com/",49.839829,-119.431243,"winebc",0,"winery","cnv8qyl"],
 ["Squeezed Wines","7315 Tucelnuit Dr, Oliver, BC V0H 1T2","Okanagan Valley, BC","250-485-4309","squeezedwines.com",49.207563,-119.540176,"winebc",0,"winery","c3gxos8"],
 ["Stag’s Hollow Winery & Vineyard","2237 Sun Valley Way, Okanagan Falls, BC V0H 1R2","Okanagan Valley, BC","250-497-6162","https://www.stagshollowwinery.com/",49.319521,-119.554729,"winebc",0,"winery","cpwvyrb"],
