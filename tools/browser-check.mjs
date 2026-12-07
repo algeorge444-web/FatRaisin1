@@ -48,7 +48,7 @@ async function one(ctx, p) {
   const tm = TEMP.exec(r.text || ''); o.temp = tm ? r.text.slice(Math.max(0, tm.index - 100), tm.index + 120).replace(/\s+/g, ' ') : '';
   if (p.namecheck) { const words = norm(p.name).split(' ').filter(w => w.length > 1 && !GENERIC.has(w)); const hay = ' ' + norm((r.title || '') + ' ' + (r.alts || '') + ' ' + (r.text || '').slice(0, 20000) + ' ' + (r.final || '')).replace(/ /g, '  ') + ' ';
     const hay2 = hay.replace(/\s+/g, ''); o.nm = words.length ? words.filter(w => hay.includes(' ' + w + ' ') || hay2.includes(w)).length / words.length : 1; o.len = (r.text || '').length; }
-  if (p.wanttext) o.txt = ((r.title || '') + ' | ' + (r.alts || '') + ' | ' + (r.text || '')).replace(/\s+/g, ' ').slice(0, 6000);
+  if (p.wanttext) o.txt = ((r.title || '') + ' | ' + (r.alts || '') + ' | ' + (r.text || '')).replace(/\s+/g, ' '); if (o.txt.length > 9000) o.txt = o.txt.slice(0, 4000) + ' … ' + o.txt.slice(-5000);
   if (p.phonecheck) {
     let phones = phonesIn(r.text, r.tels);
     const want = (p.phone || '').replace(/\D/g, '').slice(-10);
