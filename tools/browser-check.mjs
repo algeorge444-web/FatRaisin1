@@ -16,7 +16,7 @@ const GENERIC = new Set('the and of a at by on in co company winery wineries vin
 const norm = t => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ');
 const CHAL = /(just a moment|attention required|verify you are human|checking your browser|access denied|are you a robot|captcha)/i;
 const PH = /(?:\+?1[\s.-]?)?\(?([2-9]\d{2})\)?[\s.-]{0,2}(\d{3})[\s.-](\d{4})\b/g;
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: ['--disable-http2'] });
 const out = {};
 async function look(page, url) {
   try {
@@ -33,7 +33,14 @@ async function look(page, url) {
 const phonesIn = (text, tels) => { const s = new Set(); for (const t of [text, ...tels]) for (const m of (t || '').matchAll(PH)) s.add(m[1] + '-' + m[2] + '-' + m[3]); return [...s]; };
 async function one(ctx, p) {
   const page = await ctx.newPage();
-  const r = await look(page, p.url);
+  let r = await look(page, p.url);
+  /* retry: www / no-www and http when the site doesn't open (bad certificate, wrong host name) */
+  if (p.retry && (!r.st || r.st >= 400)) {
+    const u = new URL(p.url), h = u.hostname, alt = h.startsWith('www.') ? h.slice(4) : 'www.' + h;
+    for (const v of ['https://' + alt + u.pathname, 'http://' + h + u.pathname, 'http://' + alt + u.pathname]) {
+      const q = await look(page, v); if (q.st && q.st < 400) { r = q; break; }
+    }
+  }
   const o = { st: r.st, final: r.final || '', title: r.title || '', err: r.err || '' };
   o.challenge = CHAL.test((r.title || '') + ' ' + (r.text || '').slice(0, 400));
   const s = SALE.exec((r.title || '') + ' ' + (r.text || '').slice(0, 6000)); o.sale = s ? s[0] : '';
@@ -61,8 +68,8 @@ async function one(ctx, p) {
 }
 let i = 0;
 async function worker() {
-  const ctx = await browser.newContext({ userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', locale: 'en-US', viewport: { width: 1280, height: 900 } });
-  while (i < LIST.length) { const p = LIST[i++]; try { out[p.id] = await one(ctx, p); } catch (e) { out[p.id] = { st: 0, err: 'crash' }; } }
+  const ctx = await browser.newContext({ ignoreHTTPSErrors: true, userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', locale: 'en-US', viewport: { width: 1280, height: 900 } });
+  while (i < LIST.length) { const p = LIST[i++]; try { out[p.id] = await Promise.race([one(ctx, p), new Promise(res => setTimeout(() => res({ st: 0, err: 'gave up after 3 minutes' }), 180000))]); } catch (e) { out[p.id] = { st: 0, err: 'crash' }; } }
   await ctx.close();
 }
 await Promise.all([worker(), worker(), worker(), worker()]);
