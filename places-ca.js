@@ -1684,7 +1684,6 @@
 ["Bellwoods Brewery – Hafis Rd","20 Hafis Rd, Toronto, ON M6M 2V7","Toronto Area, ON","416-535-4586","bellwoodsbrewery.com/hafis",43.70676,-79.4694,"claude",0,"brewery","c87dodn"],
 ["Lost Craft Brewery – Canary District","482 Front St E, Toronto, ON M5A 0J1","Toronto Area, ON","416-366-6010","lostcraft.ca",43.653494,-79.354724,"claude",0,"brewery","cpy9ks4"],
 ["Everyside Social Eatery & Taphouse","120 Adelaide St W, Unit 100, Toronto, ON M5H 1T1","Toronto Area, ON","888-488-5455","drinkeveryside.com",43.649929,-79.383122,"claude",0,"brewery","cehd7rz"],
-["Burlington Brewery","3600 Dundas St, Unit G101, Burlington, ON L7M 4B8","Toronto Area, ON","289-245-1134","burlingtoncraft.com",43.391546,-79.823673,"claude",0,"brewery","cc0hsd7"],
 ["Dunrobin Distilleries","10 Terry Fox Dr, Vankleek Hill, ON K0B 1R0","Ottawa Region, ON","613-832-4747","dunrobindistilleries.com",45.517008,-74.637101,"claude",0,"distillery","c5kis9d"],
 ["Beattie's Distillers","6673 Line 13, Alliston, ON L9R 1V4","Barrie, ON","705-435-2444","beattiesdistillers.com",44.133301,-79.831214,"claude",0,"distillery","cwwqar8"],
 ["Black's Distillery","99 Hunter St E, Peterborough, ON K9H 1G4","Peterborough & the Kawarthas, ON","705-745-1500","blacksdistillery.com",44.306135,-78.309511,"claude",0,"distillery","cld6i5f"],
