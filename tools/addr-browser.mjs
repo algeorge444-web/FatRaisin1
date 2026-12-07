@@ -2,7 +2,7 @@
 // the home page plus location / contact / visit pages. Used to settle the "moved?" check. Changes no place data.
 // Input tools/addr-browser-list.json [{id,url,num,word,pc}]  (num/word/pc = street number, street word, postal code in the app)
 // SHARD/SHARDS env pick a slice. Output parts/a-<shard>.json
-//   {id:{st,final,ph:[phone digits],ours:'text around the app's address if the site shows it',pc:[[code,text]],closed:'text',pages:n}}
+//   {id:{st,final,ph:[phone digits],geo:["lat,lng" from the site's own map],ours:'text around the app's address if the site shows it',pc:[[code,text]],closed:'text',pages:n}}
 import fs from 'node:fs';
 import { chromium } from 'playwright';
 const ALL = JSON.parse(fs.readFileSync('tools/addr-browser-list.json', 'utf8'));
@@ -46,6 +46,9 @@ async function one(ctx, p) {
   for (const m of all.matchAll(PC)) { const code = m[2] || (m[3] + ' ' + m[4]); if (seen.has(code) || seen.size >= 15) continue; seen.add(code); o.pc.push([code, all.slice(Math.max(0, m.index - 110), m.index + m[0].length)]); }
   o.ph = [...new Set([...home.links.filter(([h]) => /^tel:/i.test(h)).map(([h]) => h.replace(/^tel:/i, '').replace(/[^\d]/g, '').replace(/^1(?=\d{10}$)/, '')),
     ...[...all.matchAll(/\(?\b([2-9]\d{2})\)?[-. ]?(\d{3})[-. ](\d{4})\b/g)].map(m => m[1] + m[2] + m[3])].filter(d => /^[2-9]\d{9}$/.test(d)))].slice(0, 6);
+  // map pins the site itself shows (Google/OSM map embeds and links): [[lat,lng],...]
+  o.geo = [...new Set([...all.matchAll(/!3d(-?\d{1,2}\.\d{3,})!4d(-?\d{1,3}\.\d{3,})|!2d(-?\d{1,3}\.\d{3,})!3d(-?\d{1,2}\.\d{3,})|[@=](-?\d{1,2}\.\d{4,}),\s?(-?\d{1,3}\.\d{4,})|mlat=(-?\d{1,2}\.\d{3,})&mlon=(-?\d{1,3}\.\d{3,})/g)]
+    .map(m => m[1] ? [m[1], m[2]] : m[3] ? [m[4], m[3]] : m[5] ? [m[5], m[6]] : [m[7], m[8]]).map(([a, b]) => (+a).toFixed(6) + ',' + (+b).toFixed(6)))].slice(0, 5);
   const c = CLOSED.exec(all); if (c) o.closed = all.slice(Math.max(0, c.index - 120), c.index + 160);
   await page.close();
   return o;
