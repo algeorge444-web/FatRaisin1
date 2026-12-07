@@ -14762,7 +14762,6 @@
 ["Locust Grove Brewing Company","162 N Rd, Milton, NY 12547","Hudson Valley, NY","845-795-4104","locustgrovefruitfarm.com/brewery",41.661543,-73.955938,"ovt",0,"brewery","cv5tnyx"],
 ["The Hudson House & Distillery","1835 Route 9W, West Park, NY 12493","Hudson Valley, NY","845-834-6007","theknot.com/marketplace/the-hudson-house-and-distillery-west-park-ny-2089324",41.784705,-73.958885,"ovt",0,"distillery","clf4mqg"],
 ["Red Barn Cidery","306 NY-304, Clarkstown, NY 10920","Westchester & Lower Hudson, NY","845-267-8193","redbarncidery.com",41.171538,-73.950529,"ovt",0,"cidery","c326mv3"],
-["Hudson River Brewery","3199 Albany Post Rd, Buchanan, NY 10511","Westchester & Lower Hudson, NY","914-227-4986","hudsonriverbrewery.com",41.26417,-73.936952,"ovt",0,"brewery","c8qfrtl"],
 ["Peekskill Brewery","47-53 S Water St, Peekskill, NY 10566","Westchester & Lower Hudson, NY","914-734-2337","peekskillbrewery.com",41.286814,-73.929354,"ovt",0,"brewery","clvklam"],
 ["Mill House Brewing Company","289 Mill St, Poughkeepsie, NY 12601","Hudson Valley, NY","845-485-2739","millhousebrewing.com",41.705207,-73.926469,"ovt",0,"brewery","c88cylw"],
 ["Don Tony Perez Wines","927 Old Nepperhan Ave, Yonkers, NY 10703","Westchester & Lower Hudson, NY","914-375-6900","dontonyperez.com",40.95529,-73.87468,"ovt",0,"winery","cgkqmzx"],
