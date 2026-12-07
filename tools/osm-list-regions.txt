@@ -1,6 +1,2 @@
-canada/saskatchewan
-canada/manitoba
-canada/new-brunswick
-canada/nova-scotia
-canada/prince-edward-island
-canada/newfoundland-and-labrador
+canada/ontario
+canada/british-columbia
