@@ -1805,5 +1805,8 @@
 ["Coldstream Clear Distillery","87 Main St W, Stewiacke, NS B0N 2J0","Nova Scotia","902-639-9030","coldstreamclear.com",45.140374,-63.361652,"claude",0,"distillery","c78y1cj"],
 ["Lunenburg County Winery","813 Walburne Rd, Newburne, NS B0R 1A0","Nova Scotia","902-644-2415","canada-wine.com",44.590734,-64.57507,"claude",0,"winery","c7fqw69"],
 ["Les Brasseurs du Petit-Sault","45 rue de l'Église, Edmundston, NB E3V 1J4","New Brunswick, NB","506-733-1313","petitsault.com",47.366252,-68.327167,"claude",0,"brewery","ctv0zdt"],
-["Roof Hound Brewing Co.","573 Main St, Kingston, NS B0P 1R0","Nova Scotia","902-765-0102","roofhound.ca",44.987402,-64.949813,"claude",0,"brewery","cy040j8"]
+["Roof Hound Brewing Co.","573 Main St, Kingston, NS B0P 1R0","Nova Scotia","902-765-0102","roofhound.ca",44.987402,-64.949813,"claude",0,"brewery","cy040j8"],
+["Brasserie Distillerie Champ Libre","260 boul. Saint-Jean-Baptiste, Mercier, QC J6R 2B8","Montérégie, QC","450-507-3533","champlibre.co",45.335772,-73.731384,"claude",0,"brewery","co5nigv"],
+["Ninepenny Brewing","75 Conception Bay Hwy, Conception Bay South, NL A1W 3A3","Newfoundland and Labrador, NL","709-240-5000","ninepennybrewing.ca",47.519505,-52.953184,"claude",0,"brewery","c4cczd7"],
+["Obsolete Brewing Company","24 2nd Ave NW, Dauphin, MB R7N 1H2","Manitoba","204-647-5903","obsoletebrewingco.com",51.151049,-100.049975,"claude",0,"brewery","cflb5q3"]
 ];
