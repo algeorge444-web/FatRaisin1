@@ -4336,7 +4336,7 @@ function hoursFor(w,ymd,noSeason){
    shared place data (sea), shared/hours_<id>.seaJson, and FR_MEDIA.SEA[name] (copied by tools/place-photos.mjs).
    The regular hours (hr) apply on dates no season covers. ===== */
 var SEAS=FRL.SEA||{};
-var SEA_DEF={Winter:['11-01','04-30'],Summer:['05-01','10-31'],Spring:['03-01','05-31'],Fall:['09-01','11-30'],'Off-season':['11-01','04-30'],'Holiday season':['12-01','12-31']};
+var SEA_DEF={Winter:['11-01','04-30'],Summer:['05-01','10-31'],Spring:['03-01','05-31'],Fall:['09-01','11-30'],'Off-season':['11-01','04-30'],'Holiday season':['12-01','12-31'],'Closed for the season':['11-01','04-30']};
 var MON3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function seaClean(x){
   if(!Array.isArray(x))return null;var out=[];
@@ -4354,6 +4354,9 @@ function seaFor(w,ymd){
 }
 function seaMd(md){var m=+md.slice(0,2),d=+md.slice(3);return MON3[m-1]+' '+d}
 function seaRange(e){return seaMd(e.f)+' – '+seaMd(e.t)}
+function seaShut(e){return !!e&&e.hr.every(function(l){return /: Closed$/i.test(l)})}
+/* the day after the season ends, e.g. 'May 1' */
+function seaReopen(e){var y=new Date().getFullYear(),d=new Date(y,+e.t.slice(0,2)-1,+e.t.slice(3)+1);return MON3[d.getMonth()]+' '+d.getDate()}
 /* splits pasted text at season headings ("Winter hours (Nov–Apr)", "Summer hours:", "Off-season") */
 function seaSplit(txt){
   var rx=/(^|\n)[^\n]*?\b(winter|summer|spring|fall|autumn|off[- ]?season|low season|high season|peak season)\b[^\n]*/gi,m,cuts=[];
@@ -4386,6 +4389,7 @@ function hoursCardHTML(w){
   if(g&&g.closed)return '<p class="hours" style="color:#B3261E">'+I.clock+' Permanently closed</p>';
   var hd=holUpcoming(w,0)[0];
   if(hd&&hd.txt)return '<p class="hours">'+I.clock+' Today ('+esc(hd.name)+'): '+esc(hd.txt)+'</p>';
+  if(g&&g.season&&seaShut(g.season))return '<p class="hours">'+I.clock+' Closed for the season \u00b7 reopens '+esc(seaReopen(g.season))+'</p>';
   if(g&&g.week)return '<p class="hours">'+I.clock+' Today'+(g.season?' ('+esc(g.season.n.toLowerCase())+' hours)':'')+': '+esc(todayHoursLine(g.week))+(hd?' \u00b7 '+esc(hd.name)+', may differ':'')+'</p>';
   return w.hours&&typeof w.hours==='string'?'<p class="hours">'+I.clock+' '+esc(w.hours)+'</p>':'';
 }
@@ -4393,14 +4397,14 @@ function hoursCardHTML(w){
 function seaOtherHTML(w,g){
   var L=seaOwn(w);if(!L)return '';var out=[];
   if(g.season){var reg=hoursFor(w,null,true);if(reg&&reg.week)out.push({t:'Rest of the year',wk:reg.week})}
-  L.forEach(function(e){if(e!==g.season)out.push({t:e.n+' hours \u00b7 '+seaRange(e),wk:e.hr})});
+  L.forEach(function(e){if(e!==g.season)out.push({t:(seaShut(e)?'Closed for the season':e.n+' hours')+' \u00b7 '+seaRange(e),wk:e.hr})});
   return out.map(function(o){return '<details style="margin-top:10px"><summary style="cursor:pointer">'+esc(o.t)+'</summary>'+hoursWeekHTML(o.wk)+'</details>'}).join('');
 }
 function hoursDetailHTML(w){
   var g=hoursFor(w),own=isOwner()?' <button class="link hrslink" data-action="hrs-open" data-id="'+w.id+'">'+(g&&g.week?'Change hours':'Add hours')+'</button>':'';
   if(g&&g.closed)return '<p class="hours" style="color:var(--danger)">'+I.clock+' This place is listed as permanently closed.</p>';
   var warn=holWarnHTML(w),hc=holCardHTML(w);
-  if(g&&g.week)return '<div class="dcard dhours">'+warn+'<h3>'+(g.season?esc(g.season.n)+' hours':'Opening hours')+own+'</h3>'+(g.season?'<p class="note" style="margin:-4px 0 8px">'+esc(seaRange(g.season))+'</p>':'')+hoursWeekHTML(g.week,seaOtherHTML(w,g)+'<p class="note">Hours from the place’s website or OpenStreetMap. Holiday and seasonal hours can differ, so check before you go.</p>')+'</div>'+hc;
+  if(g&&g.week)return '<div class="dcard dhours">'+warn+'<h3>'+(g.season?(seaShut(g.season)?'Closed for the season':esc(g.season.n)+' hours'):'Opening hours')+own+'</h3>'+(g.season?'<p class="note" style="margin:-4px 0 8px">'+(seaShut(g.season)?'Reopens '+esc(seaReopen(g.season)):esc(seaRange(g.season)))+'</p>':'')+hoursWeekHTML(g.week,seaOtherHTML(w,g)+'<p class="note">Hours from the place’s website or OpenStreetMap. Holiday and seasonal hours can differ, so check before you go.</p>')+'</div>'+hc;
   return (warn?'<div class="dcard dhours">'+warn+'</div>':'')+(w.hours&&typeof w.hours==='string'?'<p class="hours">'+I.clock+' '+esc(w.hours)+'</p>':'')+(own?'<p class="hours">'+I.clock+own+'</p>':'')+hc;
 }
 /* ===== Owner tool: opening hours pasted from a website (Owner tools > Opening hours, or "Set hours" on a place).
