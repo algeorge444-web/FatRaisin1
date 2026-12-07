@@ -1791,7 +1791,7 @@
 ["Randolph Beer – DUMBO","82 Prospect St, New York, NY 11251","New York City, NY","718-298-3331","randolphbeer.com",40.70052,-73.987527,"osm",0,"brewery","cnzylw8"],
 ["White Hill Vineyard","1335 White Hill Rd, Yorktown Heights, NY 10598","Westchester & Lower Hudson, NY","914-245-5111","wilkensfarm.com/white-hill-vineyard",41.276661,-73.825816,"osm",0,"winery","cxjq3tg"],
 ["Wolf & Warrior Brewing Company","195 E Post Rd, White Plains, NY 10601","Westchester & Lower Hudson, NY","914-368-8617","wolfandwarrior.com",41.029807,-73.763679,"osm",0,"brewery","cttiqjx"],
-["The Red Hook Winery","175 Van Dyke St, New York, NY 11231","New York City, NY","646-551-0295","redhookbarrelyard.com",40.676749,-74.019038,"osm",0,"winery","c3d7dsy"],
+["The Red Hook Winery","185 Van Dyke St (Pier 41), Brooklyn, NY 11231","New York City, NY","646-551-0295","redhookbarrelyard.com",40.676749,-74.019038,"osm",0,"winery","c3d7dsy"],
 ["Other Half Brewing – Domino Park","34 River St, Brooklyn, NY 11249","New York City, NY","718-362-6199","otherhalfbrewing.com/location/domino-park",40.715923,-73.966893,"osm",0,"brewery","ccuo0qx"],
 ["Strong Rope Brewery","185 Van Dyke St, Brooklyn, NY 11231","New York City, NY","929-294-9379","strongropebrewery.com",40.677192,-74.018799,"osm",0,"brewery","c5hocer"],
 ["Montauk Distilling Co.","24 E Second St, Riverhead, NY 11901","Long Island – North Fork & Hamptons, NY","631-727-6326","montaukdistillingco.com",40.919176,-72.661879,"osm",0,"distillery","c1zy7wy"],
