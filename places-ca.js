@@ -1804,5 +1804,6 @@
 ["King Street Beer Company","463 King St, Bridgewater, NS B4V 1B2","Nova Scotia","902-541-4757","kingstreetbeer.ca",44.376311,-64.517529,"claude",0,"brewery","cit0ki0"],
 ["Coldstream Clear Distillery","87 Main St W, Stewiacke, NS B0N 2J0","Nova Scotia","902-639-9030","coldstreamclear.com",45.140374,-63.361652,"claude",0,"distillery","c78y1cj"],
 ["Lunenburg County Winery","813 Walburne Rd, Newburne, NS B0R 1A0","Nova Scotia","902-644-2415","canada-wine.com",44.590734,-64.57507,"claude",0,"winery","c7fqw69"],
-["Les Brasseurs du Petit-Sault","45 rue de l'Église, Edmundston, NB E3V 1J4","New Brunswick, NB","506-733-1313","petitsault.com",47.366252,-68.327167,"claude",0,"brewery","ctv0zdt"]
+["Les Brasseurs du Petit-Sault","45 rue de l'Église, Edmundston, NB E3V 1J4","New Brunswick, NB","506-733-1313","petitsault.com",47.366252,-68.327167,"claude",0,"brewery","ctv0zdt"],
+["Roof Hound Brewing Co.","573 Main St, Kingston, NS B0P 1R0","Nova Scotia","902-765-0102","roofhound.ca",44.987402,-64.949813,"claude",0,"brewery","cy040j8"]
 ];
