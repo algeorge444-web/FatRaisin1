@@ -2329,7 +2329,7 @@ var OWNER_ACTIONS={'data':1,'import':1,'copy':1,'reset':1,'clear-samples':1,'hou
   'pin-find':1,'pin-fix':1,'pin-here':1,'pin-place':1,'pin-place-cancel':1,'pin-reset':1,'pin-stop':1,'pinreview-open':1,
   'pins-copy':1,'pins-download':1,'pins-download-all':1,'review-back':1,'review-copy-list':1,'review-more':1,'review-show':1,
   'edit-winery':1,'del-winery':1,'save-winery':1,'edit-event':1,'del-event':1,'save-event':1,'sheetkind':1,
-  'helper-setup':1,'cat-clean':1,'cat-del':1,'gchk-dl-nc':1,'gchk-dl-wrong':1,'sph-open':1,'hrs-open':1,'hrs-pick':1,'hrs-change':1,'hrs-save':1,'hrs-remove':1,'hrs-split':1,'hrs-unsplit':1,'sph-tab':1,'sph-use':1,'sph-unuse':1,'sph-del':1,'sph-more':1,'helper-save':1,'helper-remove':1,'add':1,'cimp-open':1,'addr-open':1,'addr-again':1,'addr-copymiss':1,'gchk-open':1,'gchk-ok':1,'gchk-ncall':1,'gchk-okall':1,'town-ok':1,'town-undo':1,'town-dl':1,'info-dl':1,'gchk-dl-town':1,'osm-open':1,'tool-country':1,'osm-run':1,'osm-stop':1,'osm-all':1,'p50-run':1,'review-p50':1,'p50-stop':1,'p50-dl':1,'p50-all':1,'p50-ok':1,'p50-google':1,'p50-show':1,'nostreet-dl':1,'gchk-dl-contact':1,'gchk-cok':1,'gchk-full':1,'gchk-run':1,'ph-run':1,'ph-stop':1,'ph-save':1,'gchk-reset':1,'gchk-stop':1,'gchk-copy':1,'addr-run':1,'addr-web':1,'addr-stop':1,'addr-none':1,'addr-save':1,'shfb-publish':1,'disc-open':1,'disc-run':1,'disc-add':1,'disc-type':1,'disc-save':1,'disc-back':1,'rpt-open':1,'rpt-remove':1,'rpt-keep':1,'rpt-view':1,'rev-remove':1,'fap-run':1,'fap-stop':1,'site-find':1,'site-stop':1,'ev-clean':1,'ev-find':1,'ev-stop':1,'ev-reset':1,'crx-run':1,'bc-run':1,'bc-stop':1,'shop-run':1,'shop-stop':1,'shop-reset':1,'off-run':1,'off-stop':1,'ig-find':1,'ig-stop':1,'ig-retry':1,'verify-pins':1,'verify-stop':1,'sug-open':1,'sug-copy':1,'sug-copyall':1,'sug-del':1,'sug-add':1,'cimp-pick':1,'cimp-paste':1,'cimp-run':1,'cimp-stop':1};
+  'helper-setup':1,'cat-clean':1,'cat-del':1,'gchk-dl-nc':1,'gchk-dl-wrong':1,'sph-open':1,'hrs-open':1,'hrs-pick':1,'hrs-change':1,'hrs-save':1,'hrs-remove':1,'hrs-split':1,'hrs-unsplit':1,'hrs-sea-add':1,'hrs-sea-del':1,'sph-tab':1,'sph-use':1,'sph-unuse':1,'sph-del':1,'sph-more':1,'helper-save':1,'helper-remove':1,'add':1,'cimp-open':1,'addr-open':1,'addr-again':1,'addr-copymiss':1,'gchk-open':1,'gchk-ok':1,'gchk-ncall':1,'gchk-okall':1,'town-ok':1,'town-undo':1,'town-dl':1,'info-dl':1,'gchk-dl-town':1,'osm-open':1,'tool-country':1,'osm-run':1,'osm-stop':1,'osm-all':1,'p50-run':1,'review-p50':1,'p50-stop':1,'p50-dl':1,'p50-all':1,'p50-ok':1,'p50-google':1,'p50-show':1,'nostreet-dl':1,'gchk-dl-contact':1,'gchk-cok':1,'gchk-full':1,'gchk-run':1,'ph-run':1,'ph-stop':1,'ph-save':1,'gchk-reset':1,'gchk-stop':1,'gchk-copy':1,'addr-run':1,'addr-web':1,'addr-stop':1,'addr-none':1,'addr-save':1,'shfb-publish':1,'disc-open':1,'disc-run':1,'disc-add':1,'disc-type':1,'disc-save':1,'disc-back':1,'rpt-open':1,'rpt-remove':1,'rpt-keep':1,'rpt-view':1,'rev-remove':1,'fap-run':1,'fap-stop':1,'site-find':1,'site-stop':1,'ev-clean':1,'ev-find':1,'ev-stop':1,'ev-reset':1,'crx-run':1,'bc-run':1,'bc-stop':1,'shop-run':1,'shop-stop':1,'shop-reset':1,'off-run':1,'off-stop':1,'ig-find':1,'ig-stop':1,'ig-retry':1,'verify-pins':1,'verify-stop':1,'sug-open':1,'sug-copy':1,'sug-copyall':1,'sug-del':1,'sug-add':1,'cimp-pick':1,'cimp-paste':1,'cimp-run':1,'cimp-stop':1};
 function ownerOnlyAction(a){return OWNER_ACTIONS[a]&&!(a==='add'&&S.tab==='cellar')}
 function openOwnerTools(){
   ensureFirebase();
@@ -2579,13 +2579,13 @@ function loadSharedPins(){
 function pinsExportObj(includeAll){
   var out={};
   function slot(id){var w=winery(id);return out[id]=out[id]||{n:w?w.name:((SHARED[id]&&SHARED[id].n)||'')}}
-  Object.keys(SHARED).forEach(function(id){var q=SHARED[id];if(!q)return;var o=slot(id);if(q.g){o.g=q.g;if(q.fx===1)o.fx=1}if(q.ig)o.ig=q.ig;if(q.hc)o.hc=1;if(q.w&&q.ws===1){o.w=q.w;o.ws=1}if(q.ph)o.ph=q.ph;if(q.img)o.img=q.img;if(q.hr)o.hr=q.hr;if(q.hol)o.hol=q.hol;if(q.m===1){o.lat=q.lat;o.lng=q.lng;o.m=1}});
-  Object.keys(S.ghours).forEach(function(id){var g=S.ghours[id];if(!/^c/.test(id)||!g)return;if(!(g.gid||g.ig||g.closed||g.site||g.ph||g.img||g.hr||g.hol))return;var o=slot(id);if(g.img)o.img=g.img;if(g.hr)o.hr=g.hr;if(g.hol)o.hol=g.hol;if(g.gid){o.g=g.gid;if(SEED_FIX_IDS.indexOf(id)>-1)o.fx=1}if(g.ig)o.ig=g.ig;if(g.closed)o.hc=1;if(g.site){o.w=g.site;o.ws=1}if(g.ph)o.ph=g.ph;});
+  Object.keys(SHARED).forEach(function(id){var q=SHARED[id];if(!q)return;var o=slot(id);if(q.g){o.g=q.g;if(q.fx===1)o.fx=1}if(q.ig)o.ig=q.ig;if(q.hc)o.hc=1;if(q.w&&q.ws===1){o.w=q.w;o.ws=1}if(q.ph)o.ph=q.ph;if(q.img)o.img=q.img;if(q.hr)o.hr=q.hr;if(q.hol)o.hol=q.hol;if(q.sea)o.sea=q.sea;if(q.m===1){o.lat=q.lat;o.lng=q.lng;o.m=1}});
+  Object.keys(S.ghours).forEach(function(id){var g=S.ghours[id];if(!/^c/.test(id)||!g)return;if(!(g.gid||g.ig||g.closed||g.site||g.ph||g.img||g.hr||g.hol||g.sea))return;var o=slot(id);if(g.img)o.img=g.img;if(g.hr)o.hr=g.hr;if(g.hol)o.hol=g.hol;if(g.sea)o.sea=g.sea;if(g.gid){o.g=g.gid;if(SEED_FIX_IDS.indexOf(id)>-1)o.fx=1}if(g.ig)o.ig=g.ig;if(g.closed)o.hc=1;if(g.site){o.w=g.site;o.ws=1}if(g.ph)o.ph=g.ph;});
   Object.keys(SHARED).forEach(function(id){if(SHARED[id]&&SHARED[id].a){var w0=winery(id);if(w0&&Object.prototype.hasOwnProperty.call(ADDR_CORRECT,w0.name)&&!ADDR_CORRECT[w0.name])return;slot(id).a=SHARED[id].a}});
   var fx=addrFixes();Object.keys(fx).forEach(function(id){if(winery(id))slot(id).a=fx[id]});
   /* only pins you placed by hand: positions from Google can't be shared */
   Object.keys(S.pins).forEach(function(id){var q=S.pins[id];if(!/^c/.test(id)||!q||(q.src!=='manual'&&q.src!=='osm')||typeof q.lat!=='number')return;var o=slot(id);o.lat=Math.round(q.lat*1e6)/1e6;o.lng=Math.round(q.lng*1e6)/1e6;o.m=1});
-  Object.keys(out).forEach(function(id){var o=out[id];if(!o.g&&!o.ig&&!o.hc&&!o.m&&!o.w&&!o.a&&!o.ph&&!o.img&&!o.hr&&!o.hol)delete out[id]});
+  Object.keys(out).forEach(function(id){var o=out[id];if(!o.g&&!o.ig&&!o.hc&&!o.m&&!o.w&&!o.a&&!o.ph&&!o.img&&!o.hr&&!o.hol&&!o.sea)delete out[id]});
   return {version:2,updated:new Date().toISOString().slice(0,10),pins:out};
 }
 function pinsNotShared(verifiedOnly){
@@ -3161,7 +3161,7 @@ function dayHours0(w,ymd,hol){
   var res=dayHours1(w,ymd);if(res&&hol&&!hol.txt&&!res.closed)res.hol=hol.name;return res;
 }
 function dayHours1(w,ymd){
-  var h=hoursFor(w);if(!h)return null;if(h.closed)return {closed:true,perm:true,txt:'Permanently closed'};
+  var h=hoursFor(w,ymd);if(!h)return null;if(h.closed)return {closed:true,perm:true,txt:'Permanently closed'};
   var wk=h.week;if(!wk||wk.length!==7)return null;
   var d=parseYmd(ymd),name=d.toLocaleDateString('en-US',{weekday:'long'}).toLowerCase();
   var line=String(wk.filter(function(x){return String(x).toLowerCase().indexOf(name)===0})[0]||wk[(d.getDay()+6)%7]).replace(/^[^:]+:\s*/,'');
@@ -3640,7 +3640,7 @@ function placesForSaving(){
 }
 /* one-time clean-up of Google details saved by earlier versions */
 function purgeStoredGoogleData(){
-  var keep=['gid','closed','at','v','lk','none','ig','igsrc','igTried','site','siteTried','img','imgTried','addrTried','ph','hr','hrAt','hol'],ch=false;
+  var keep=['gid','closed','at','v','lk','none','ig','igsrc','igTried','site','siteTried','img','imgTried','addrTried','ph','hr','hrAt','hol','sea'],ch=false;
   Object.keys(S.ghours||{}).forEach(function(id){
     var g=S.ghours[id],n={};if(!g)return;
     keep.forEach(function(k){if(g[k]!==undefined)n[k]=g[k]});
@@ -4244,6 +4244,7 @@ function cleanShared(pins){
     if(q.m===1&&typeof q.lat==='number'&&typeof q.lng==='number'){n.lat=q.lat;n.lng=q.lng;n.m=1}
     if(typeof q.a==='string'&&/\d/.test(q.a)&&q.a.length<=160)n.a=q.a;
     if(q.hol&&typeof q.hol==='object'&&!Array.isArray(q.hol)){var hl={};Object.keys(q.hol).slice(0,40).forEach(function(k){var v=q.hol[k];if(/^([a-z0-9]{2,12}|\d{4}-\d\d-\d\d)$/.test(k)&&typeof v==='string'&&v.length<=60)hl[k]=v});if(Object.keys(hl).length)n.hol=hl}
+    var sq=seaClean(q.sea);if(sq)n.sea=sq;
     if(Array.isArray(q.hr)&&q.hr.length===7&&q.hr.every(function(x){return typeof x==='string'&&x.length<=90&&/^(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day: /.test(x)}))n.hr=q.hr.slice();
     out[id]=n;
   });
@@ -4320,13 +4321,59 @@ function refineVisibleMarkers(){
 }
 /* opening hours collected from each place's own website (its search-engine details) or OpenStreetMap, in place-lists.js */
 var HOURS=FRL.HOURS||{};
-function hoursFor(w){
+function hoursFor(w,ymd,noSeason){
   var d=GLIVE[w.id];
   if(d&&(d.week||d.closed))return {week:d.week||null,closed:!!d.closed,at:''};
+  if(!noSeason){var se=seaFor(w,ymd);if(se)return {week:se.hr,closed:false,at:'',src:'owner',season:se}}
   var own=hrsOwnFor(w);if(own)return {week:own,closed:false,at:'',src:'owner'};
   var h=HOURS[w.name];if(h&&h.length===7)return {week:h,closed:false,at:'',src:'listed'};
   if(Array.isArray(w.hours)&&w.hours.length===7)return {week:w.hours,closed:false,at:'',src:'listed'};
   return null;
+}
+
+/* ===== Seasonal hours (Dec 6): the owner can add up to 3 extra schedules that apply between two dates every year,
+   e.g. Winter Nov 1 – Apr 30. Stored as sea:[{n:'Winter',f:'11-01',t:'04-30',hr:[7 lines]}] in S.ghours[id].sea,
+   shared place data (sea), shared/hours_<id>.seaJson, and FR_MEDIA.SEA[name] (copied by tools/place-photos.mjs).
+   The regular hours (hr) apply on dates no season covers. ===== */
+var SEAS=FRL.SEA||{};
+var SEA_DEF={Winter:['11-01','04-30'],Summer:['05-01','10-31'],Spring:['03-01','05-31'],Fall:['09-01','11-30'],'Off-season':['11-01','04-30'],'Holiday season':['12-01','12-31']};
+var MON3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function seaClean(x){
+  if(!Array.isArray(x))return null;var out=[];
+  x.slice(0,3).forEach(function(e){if(!e||typeof e!=='object')return;
+    if(typeof e.n!=='string'||e.n.length>30||!/^\d\d-\d\d$/.test(e.f||'')||!/^\d\d-\d\d$/.test(e.t||''))return;
+    if(!Array.isArray(e.hr)||e.hr.length!==7||!e.hr.every(function(l){return typeof l==='string'&&l.length<=90&&/^(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day: /.test(l)}))return;
+    out.push({n:e.n,f:e.f,t:e.t,hr:e.hr.slice()})});
+  return out.length?out:null;
+}
+function seaOwn(w){var g=S.ghours[w.id]||{},q=SHARED[w.id]||{};return g.sea||q.sea||SEAS[w.name]||null}
+function seaIn(md,f,t){return f<=t?(md>=f&&md<=t):(md>=f||md<=t)}
+function seaFor(w,ymd){
+  var L=seaOwn(w);if(!L)return null;if(!ymd){var n=new Date();ymd=holYmd(n.getFullYear(),n.getMonth()+1,n.getDate())}
+  var md=ymd.slice(5);for(var i=0;i<L.length;i++)if(seaIn(md,L[i].f,L[i].t))return L[i];return null;
+}
+function seaMd(md){var m=+md.slice(0,2),d=+md.slice(3);return MON3[m-1]+' '+d}
+function seaRange(e){return seaMd(e.f)+' – '+seaMd(e.t)}
+/* splits pasted text at season headings ("Winter hours (Nov–Apr)", "Summer hours:", "Off-season") */
+function seaSplit(txt){
+  var rx=/(^|\n)[^\n]*?\b(winter|summer|spring|fall|autumn|off[- ]?season|low season|high season|peak season)\b[^\n]*/gi,m,cuts=[];
+  while((m=rx.exec(txt))){var line=m[0].replace(/^\n/,''),st=m.index+(m[1]?1:0);
+    /* the heading line itself may hold hours ("Winter hours: Thu-Sun 11-5") */
+    cuts.push({at:st,head:line,word:m[2].toLowerCase()})}
+  if(cuts.length<1)return null;
+  var segs=[];if(cuts[0].at>0&&/\d/.test(txt.slice(0,cuts[0].at))&&parseHoursText(txt.slice(0,cuts[0].at)).days)segs.push({n:'',text:txt.slice(0,cuts[0].at)});
+  cuts.forEach(function(c,i){var end=i+1<cuts.length?cuts[i+1].at:txt.length,w=c.word;
+    var n=/winter/.test(w)?'Winter':/summer|high|peak/.test(w)?'Summer':/spring/.test(w)?'Spring':/fall|autumn/.test(w)?'Fall':'Off-season';
+    segs.push({n:n,head:c.head,text:txt.slice(c.at,end).replace(/\b(winter|summer|spring|fall|autumn|off[- ]?season|low season|high season|peak season)\s*(hours)?\b/gi,' ')})});
+  segs=segs.filter(function(g){return parseHoursText(g.text).days});
+  return segs.length?segs:null;
+}
+/* "Nov 1 – Apr 30", "November to April", "(Oct–May)" in a heading → ['11-01','04-30'] */
+function seaDates(head){
+  var mo='(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?',rx=new RegExp(mo+'\\s*(\\d{1,2})?(?:st|nd|rd|th)?\\s*(?:-|–|—|to|through|until|till|thru)\\s*'+mo+'\\s*(\\d{1,2})?','i'),m=String(head||'').match(rx);
+  if(!m)return null;var mi=function(x){return ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(x.toLowerCase().slice(0,3))+1};
+  var a=mi(m[1]),b=mi(m[3]),last=[31,29,31,30,31,30,31,31,30,31,30,31][b-1],p=function(n){return (n<10?'0':'')+n};
+  return [p(a)+'-'+p(m[2]?Math.min(+m[2],31):1),p(b)+'-'+p(m[4]?Math.min(+m[4],last):last)];
 }
 function todayHoursLine(week){
   if(!week||week.length!==7)return '';
@@ -4339,14 +4386,21 @@ function hoursCardHTML(w){
   if(g&&g.closed)return '<p class="hours" style="color:#B3261E">'+I.clock+' Permanently closed</p>';
   var hd=holUpcoming(w,0)[0];
   if(hd&&hd.txt)return '<p class="hours">'+I.clock+' Today ('+esc(hd.name)+'): '+esc(hd.txt)+'</p>';
-  if(g&&g.week)return '<p class="hours">'+I.clock+' Today: '+esc(todayHoursLine(g.week))+(hd?' \u00b7 '+esc(hd.name)+', may differ':'')+'</p>';
+  if(g&&g.week)return '<p class="hours">'+I.clock+' Today'+(g.season?' ('+esc(g.season.n.toLowerCase())+' hours)':'')+': '+esc(todayHoursLine(g.week))+(hd?' \u00b7 '+esc(hd.name)+', may differ':'')+'</p>';
   return w.hours&&typeof w.hours==='string'?'<p class="hours">'+I.clock+' '+esc(w.hours)+'</p>':'';
+}
+/* the place's other schedules (the regular hours while a season is on, and seasons not on now), folded */
+function seaOtherHTML(w,g){
+  var L=seaOwn(w);if(!L)return '';var out=[];
+  if(g.season){var reg=hoursFor(w,null,true);if(reg&&reg.week)out.push({t:'Rest of the year',wk:reg.week})}
+  L.forEach(function(e){if(e!==g.season)out.push({t:e.n+' hours \u00b7 '+seaRange(e),wk:e.hr})});
+  return out.map(function(o){return '<details style="margin-top:10px"><summary style="cursor:pointer">'+esc(o.t)+'</summary>'+hoursWeekHTML(o.wk)+'</details>'}).join('');
 }
 function hoursDetailHTML(w){
   var g=hoursFor(w),own=isOwner()?' <button class="link hrslink" data-action="hrs-open" data-id="'+w.id+'">'+(g&&g.week?'Change hours':'Add hours')+'</button>':'';
   if(g&&g.closed)return '<p class="hours" style="color:var(--danger)">'+I.clock+' This place is listed as permanently closed.</p>';
   var warn=holWarnHTML(w),hc=holCardHTML(w);
-  if(g&&g.week)return '<div class="dcard dhours">'+warn+'<h3>Opening hours'+own+'</h3>'+hoursWeekHTML(g.week,'<p class="note">Hours from the place’s website or OpenStreetMap. Holiday and seasonal hours can differ, so check before you go.</p>')+'</div>'+hc;
+  if(g&&g.week)return '<div class="dcard dhours">'+warn+'<h3>'+(g.season?esc(g.season.n)+' hours':'Opening hours')+own+'</h3>'+(g.season?'<p class="note" style="margin:-4px 0 8px">'+esc(seaRange(g.season))+'</p>':'')+hoursWeekHTML(g.week,seaOtherHTML(w,g)+'<p class="note">Hours from the place’s website or OpenStreetMap. Holiday and seasonal hours can differ, so check before you go.</p>')+'</div>'+hc;
   return (warn?'<div class="dcard dhours">'+warn+'</div>':'')+(w.hours&&typeof w.hours==='string'?'<p class="hours">'+I.clock+' '+esc(w.hours)+'</p>':'')+(own?'<p class="hours">'+I.clock+own+'</p>':'')+hc;
 }
 /* ===== Owner tool: opening hours pasted from a website (Owner tools > Opening hours, or "Set hours" on a place).
@@ -4450,7 +4504,7 @@ function hoursWeekHTML(week,note){
 }
 var HRS={};
 function hrsOpen(id){
-  var w=id?winery(id):null;HRS={id:w?w.id:'',fixed:!!w,hol:w?holOwn(w):null,holText:'',holNotes:[],q:'',text:'',notes:[],days:w?(hrsFromWeek((hoursFor(w)||{}).week)||null):null,msg:'',busy:false};
+  var w=id?winery(id):null;HRS={id:w?w.id:'',fixed:!!w,hol:w?holOwn(w):null,holText:'',holNotes:[],q:'',text:'',notes:[],days:w?(hrsFromWeek((hoursFor(w,null,true)||{}).week)||null):null,sea:w?seaLoad(w):[],msg:'',busy:false};
   S.sheet={kind:'hours'};renderSheet();
 }
 function hrsTimeVal(m){m=((m%1440)+1440)%1440;var h=Math.floor(m/60),mi=m%60;return (h<10?'0':'')+h+':'+(mi<10?'0':'')+mi}
@@ -4463,20 +4517,55 @@ function hrsOutHTML(){
   var w=winery(HRS.id),days=HRS.days,h=(HRS.notes&&HRS.notes.length?'<div class="note" style="background:var(--soft);border-radius:10px;padding:8px 10px;margin-bottom:12px">'+HRS.notes.map(esc).join('<br>')+'</div>':'');
   if(days){
     h+='<h3 style="margin:14px 0 4px">How it will look</h3><div class="dcard dhours" style="margin:0 0 12px">'+hoursWeekHTML(hrsWeek(days))+'</div>'+
-      '<details'+(HRS.openFix?' open':'')+' id="hrsFix"><summary style="cursor:pointer;margin-bottom:8px">Something wrong? Fix a day</summary>'+
-      days.map(function(d,i){
-        var r=d.r&&d.r.length?d.r:[[660,1020]];
-        return '<div style="display:grid;grid-template-columns:44px 1fr;gap:6px;align-items:center;padding:6px 0;border-top:1px solid rgba(128,128,128,.2)"><span>'+HDN[i].slice(0,3)+'</span><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">'+
-          '<select data-hday="'+i+'">'+[['open','Open'],['closed','Closed'],['appt','By appointment'],['h24','24 hours'],['season','Closed for season']].map(function(o){return '<option value="'+o[0]+'"'+(d.k===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>'+
-          (d.k==='open'?r.map(function(x,ri){return '<span style="display:inline-flex;gap:4px;align-items:center"><input type="time" data-hday="'+i+'" data-hr="'+ri+'" data-he="0" value="'+hrsTimeVal(x[0])+'" style="width:auto"> – <input type="time" data-hday="'+i+'" data-hr="'+ri+'" data-he="1" value="'+hrsTimeVal(x[1])+'" style="width:auto"></span>'}).join('')+
-            (r.length<2?'<button class="link" data-action="hrs-split" data-val="'+i+'">+ second time</button>':'<button class="link" data-action="hrs-unsplit" data-val="'+i+'">remove second time</button>'):'')+
-          '</div></div>'}).join('')+'</details>';
+      '<details'+(HRS.openFix?' open':'')+' id="hrsFix"><summary style="cursor:pointer;margin-bottom:8px">Something wrong? Fix a day</summary>'+hrsFixRows(days,'')+'</details>';
   }
-  h+='<div class="field" style="margin-top:16px"><label for="hrsHol">Holiday hours (optional)</label><textarea id="hrsHol" rows="3" placeholder="Christmas Eve 11\u20133&#10;Christmas Day &amp; Boxing Day: Closed&#10;Dec 31: 11am\u20134pm">'+esc(HRS.holText||'')+'</textarea></div>'+
+  h+=hrsSeaHTML();
+  h+='<div class="field" style="margin-top:16px"><label for="hrsHol">Holiday hours (optional)</label>';
+  h+='<textarea id="hrsHol" rows="3" placeholder="Christmas Eve 11\u20133&#10;Christmas Day &amp; Boxing Day: Closed&#10;Dec 31: 11am\u20134pm">'+esc(HRS.holText||'')+'</textarea></div>'+
     '<p class="note" style="margin:-6px 0 10px">Holiday names (Christmas Day, Canada Day, Thanksgiving\u2026) repeat every year. Dates (Dec 31) are for that day only. Every place already shows a \u201chours may differ\u201d note on holidays.</p><div id="hrsHolOut">'+hrsHolOutHTML()+'</div>';
   return h+'<div class="err" role="alert">'+esc(HRS.msg||'')+'</div><div class="sheet-actions">'+
-    (w&&(hrsOwnFor(w)||(S.ghours[w.id]||{}).hol||(SHARED[w.id]||{}).hol)?'<button class="btn" data-action="hrs-remove">Remove my hours</button>':'<button class="btn" data-action="close">Cancel</button>')+
-    (days||HRS.hol?'<button class="btn primary" data-action="hrs-save">'+(HRS.busy?'Saving…':'Save for everyone')+'</button>':'')+'</div>';
+    (w&&(hrsOwnFor(w)||(S.ghours[w.id]||{}).hol||(SHARED[w.id]||{}).hol||seaOwn(w))?'<button class="btn" data-action="hrs-remove">Remove my hours</button>':'<button class="btn" data-action="close">Cancel</button>')+
+    (days||HRS.hol||(HRS.sea||[]).some(function(e){return e.days})?'<button class="btn primary" data-action="hrs-save">'+(HRS.busy?'Saving…':'Save for everyone')+'</button>':'')+'</div>';
+}
+function hrsFixRows(days,si){
+  var sa=si===''?'':' data-hsea="'+si+'"';
+  return days.map(function(d,i){
+        var r=d.r&&d.r.length?d.r:[[660,1020]];
+        return '<div style="display:grid;grid-template-columns:44px 1fr;gap:6px;align-items:center;padding:6px 0;border-top:1px solid rgba(128,128,128,.2)"><span>'+HDN[i].slice(0,3)+'</span><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">'+
+          '<select data-hday="'+i+'"'+sa+'>'+[['open','Open'],['closed','Closed'],['appt','By appointment'],['h24','24 hours'],['season','Closed for season']].map(function(o){return '<option value="'+o[0]+'"'+(d.k===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>'+
+          (d.k==='open'?r.map(function(x,ri){return '<span style="display:inline-flex;gap:4px;align-items:center"><input type="time" data-hday="'+i+'"'+sa+' data-hr="'+ri+'" data-he="0" value="'+hrsTimeVal(x[0])+'" style="width:auto"> – <input type="time" data-hday="'+i+'"'+sa+' data-hr="'+ri+'" data-he="1" value="'+hrsTimeVal(x[1])+'" style="width:auto"></span>'}).join('')+
+            (r.length<2?'<button class="link" data-action="hrs-split" data-val="'+i+'"'+sa+'>+ second time</button>':'<button class="link" data-action="hrs-unsplit" data-val="'+i+'"'+sa+'>remove second time</button>'):'')+
+          '</div></div>'}).join('')
+}
+function seaLoad(w){return (seaOwn(w)||[]).map(function(e){return {n:e.n,f:e.f,t:e.t,text:'',days:hrsFromWeek(e.hr),notes:[]}})}
+function seaMdSel(si,k,md){
+  var m=+md.slice(0,2),d=+md.slice(3);
+  return '<select data-hsea="'+si+'" data-sf="'+k+'m" aria-label="Month">'+MON3.map(function(x,i){return '<option value="'+(i+1)+'"'+(i+1===m?' selected':'')+'>'+x+'</option>'}).join('')+'</select>'+
+    '<select data-hsea="'+si+'" data-sf="'+k+'d" aria-label="Day">'+Array.apply(null,Array(31)).map(function(_,i){return '<option'+(i+1===d?' selected':'')+'>'+(i+1)+'</option>'}).join('')+'</select>';
+}
+function hrsSeaHTML(){
+  var L=HRS.sea||[],h='<h3 style="margin:18px 0 4px">Seasonal hours <span class="note" style="font-weight:400">(optional)</span></h3>'+
+    '<p class="note" style="margin:0 0 10px">For places with different hours part of the year, like winter. Between the dates you pick, these hours show instead of the ones above'+(L.length?'':'. If you paste text with “Winter hours” and “Summer hours” above, the app sets this up by itself')+'.</p>';
+  L.forEach(function(e,si){
+    h+='<div class="dcard" style="margin:0 0 12px;padding:12px"><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px">'+
+      '<select data-hsea="'+si+'" data-sf="n" aria-label="Season">'+Object.keys(SEA_DEF).concat(SEA_DEF[e.n]?[]:[e.n]).map(function(n){return '<option'+(n===e.n?' selected':'')+'>'+esc(n)+'</option>'}).join('')+'</select>'+
+      '<span>from</span>'+seaMdSel(si,'f',e.f)+'<span>to</span>'+seaMdSel(si,'t',e.t)+
+      '<button class="link" data-action="hrs-sea-del" data-val="'+si+'" style="margin-left:auto">Remove</button></div>'+
+      '<textarea data-hsea="'+si+'" data-sf="text" rows="3" placeholder="Paste the '+esc(e.n.toLowerCase())+' hours, e.g. Fri–Sun 12–5">'+esc(e.text||'')+'</textarea>'+
+      (e.notes&&e.notes.length?'<div class="note" style="margin-top:6px">'+e.notes.map(esc).join('<br>')+'</div>':'')+
+      (e.days?'<div class="dcard dhours" style="margin:10px 0 0">'+hoursWeekHTML(hrsWeek(e.days))+'</div><details style="margin-top:6px"><summary style="cursor:pointer">Fix a day</summary>'+hrsFixRows(e.days,si)+'</details>':'')+
+      '</div>'});
+  if(L.length<3)h+='<div style="display:flex;flex-wrap:wrap;gap:8px">'+(L.some(function(e){return e.n==='Winter'})?'':'<button class="btn" data-action="hrs-sea-add" data-val="Winter">+ Winter hours</button>')+(L.some(function(e){return e.n==='Summer'})?'':'<button class="btn" data-action="hrs-sea-add" data-val="Summer">+ Summer hours</button>')+'<button class="btn" data-action="hrs-sea-add" data-val="Spring">+ Other season</button></div>';
+  return h;
+}
+function hrsSeaInput(t){
+  var si=+t.dataset.hsea,e=(HRS.sea||[])[si],k=t.dataset.sf;if(!e)return;
+  if(k==='text'){e.text=t.value;clearTimeout(HRS.st);HRS.st=setTimeout(function(){var p=parseHoursText(e.text);e.notes=e.text.trim()?p.notes.filter(function(n){return !/mentions a season/.test(n)}):[];if(p.days)e.days=p.days;var ae=document.activeElement,keep=ae&&ae.dataset&&ae.dataset.sf==='text'?+ae.dataset.hsea:-1,pos=keep>-1?ae.selectionStart:0;hrsOutRefresh();if(keep>-1){var nt=document.querySelector('textarea[data-hsea="'+keep+'"]');if(nt){nt.focus();try{nt.setSelectionRange(pos,pos)}catch(x){}}}},t._paste?0:700);return}
+  var p2=function(n){return (n<10?'0':'')+n};
+  if(k==='n'){var old=SEA_DEF[e.n]||[];if(SEA_DEF[t.value]&&(e.f===old[0]&&e.t===old[1])){e.f=SEA_DEF[t.value][0];e.t=SEA_DEF[t.value][1]}e.n=t.value}
+  else if(k==='fm')e.f=p2(+t.value)+e.f.slice(2);else if(k==='fd')e.f=e.f.slice(0,3)+p2(+t.value);
+  else if(k==='tm'){var LD=[31,29,31,30,31,30,31,31,30,31,30,31],om=+e.t.slice(0,2),od=+e.t.slice(3),nm=+t.value;e.t=p2(nm)+'-'+p2(od>=LD[om-1]?LD[nm-1]:Math.min(od,LD[nm-1]))}else if(k==='td')e.t=e.t.slice(0,3)+p2(+t.value);
+  hrsOutRefresh();
 }
 function hrsOutRefresh(){var o=$('#hrsOut');if(o){var f=$('#hrsFix');if(f)HRS.openFix=f.open;o.innerHTML=hrsOutHTML()}}
 function hoursToolHTML(){
@@ -4493,26 +4582,36 @@ function hrsHolOutHTML(){
     (L.length?'<div class="dcard dhours" style="margin:0 0 12px"><h3>Holiday hours</h3><div class="hourslist">'+L.slice(0,10).map(function(h){return '<div class="hrow"><span>'+esc(h.name||holDate(h.ymd))+'<small class="holdate">'+esc(h.name?holDate(h.ymd):holDate(h.ymd,true))+'</small></span><span'+(/^closed/i.test(h.txt)?' class="cl"':'')+'>'+esc(h.txt)+'</span></div>'}).join('')+'</div></div>':'');
 }
 function hrsRead(){var el=$('#hrsText');HRS.text=el?el.value:HRS.text;if(!HRS.text.trim()){HRS.notes=[];hrsOutRefresh();return}
+  var sg=seaSplit(HRS.text);
+  if(sg&&(sg.length>1||sg[0].n)){
+    /* the regular hours: text before any season heading, else summer, else the first part */
+    var reg=sg.filter(function(g){return !g.n})[0]||sg.filter(function(g){return g.n==='Summer'})[0]||(sg.length>1?null:null),rest=sg.filter(function(g){return g!==reg}),nt=[];
+    if(reg){var pr=parseHoursText(reg.text);HRS.days=pr.days}
+    HRS.sea=rest.slice(0,3).map(function(g){var dd=seaDates(g.head)||SEA_DEF[g.n]||SEA_DEF.Winter,pp=parseHoursText(g.text);return {n:g.n,f:dd[0],t:dd[1],text:g.text.trim(),days:pp.days,notes:[]}});
+    nt.push('Found '+sg.map(function(g){return g.n?g.n.toLowerCase()+' hours':'regular hours'}).join(' and ')+'. '+(reg?(reg.n?'The '+reg.n.toLowerCase()+' hours are used for the rest of the year':'The regular hours are used for the rest of the year')+'. ':'')+'Check the dates under Seasonal hours.');
+    if(!reg&&!HRS.days)nt.push('Only seasonal hours were found, so add the regular hours too, or the place shows no hours outside those dates.');
+    HRS.notes=nt;HRS.msg='';hrsOutRefresh();return;
+  }
   var p=parseHoursText(HRS.text);HRS.notes=p.notes;if(p.days)HRS.days=p.days;HRS.msg='';hrsOutRefresh();}
 function hrsFixInput(t){
-  var i=+t.dataset.hday;if(!HRS.days||!HRS.days[i])return;var d=HRS.days[i];
+  var i=+t.dataset.hday,D=t.dataset.hsea!==undefined?((HRS.sea||[])[+t.dataset.hsea]||{}).days:HRS.days;if(!D||!D[i])return;var d=D[i];
   if(t.tagName==='SELECT'){d.k=t.value;d.r=t.value==='open'?(d.r&&d.r.length&&d.r[0][1]-d.r[0][0]<1440?d.r:[[660,1020]]):t.value==='h24'?[[0,1440]]:[];HRS.openFix=true;hrsOutRefresh();return}
   var m=t.value.match(/^(\d{1,2}):(\d{2})/);if(!m)return;var v=(+m[1])*60+(+m[2]),ri=+t.dataset.hr;d.r=d.r&&d.r.length?d.r:[[660,1020]];var r=d.r[ri];if(!r)return;
   if(t.dataset.he==='0')r[0]=v;else{r[1]=v;if(r[1]<=r[0])r[1]+=1440}
-  if(r[1]-r[0]>1440)r[1]-=1440;var o=$('#hrsOut .hourslist');if(o)o.outerHTML=hoursWeekHTML(hrsWeek(HRS.days));
+  if(r[1]-r[0]>1440)r[1]-=1440;if(t.dataset.hsea!==undefined){hrsOutRefresh();return}var o=$('#hrsOut .hourslist');if(o)o.outerHTML=hoursWeekHTML(hrsWeek(HRS.days));
 }
 function hrsSave(){
-  var w=winery(HRS.id);if(!w||!(HRS.days||HRS.hol))return;var week=HRS.days?hrsWeek(HRS.days):null;
-  var g=S.ghours[w.id]=S.ghours[w.id]||{};if(week)g.hr=week;if(HRS.hol)g.hol=HRS.hol;g.hrAt=new Date().toISOString();
+  var w=winery(HRS.id);var seaOut=(HRS.sea||[]).filter(function(e){return e.days}).map(function(e){return {n:e.n,f:e.f,t:e.t,hr:hrsWeek(e.days)}});if(!w||!(HRS.days||HRS.hol||seaOut.length))return;var week=HRS.days?hrsWeek(HRS.days):null;
+  var g=S.ghours[w.id]=S.ghours[w.id]||{};if(week)g.hr=week;if(HRS.hol)g.hol=HRS.hol;if(seaOut.length)g.sea=seaOut;else delete g.sea;if(SHARED[w.id]&&!seaOut.length)delete SHARED[w.id].sea;g.hrAt=new Date().toISOString();
   if(w.hours&&typeof w.hours==='string')w.hours='';
   HRS.busy=true;hrsOutRefresh();saveGHours();
   var done=function(ok){HRS.busy=false;S.sheet=null;renderSheet();render();toast(ok?'Hours saved. Everyone will see them.':'Hours saved on this phone. Sign in so everyone sees them.')};
   if(!S.fbUser)return done(false);
-  catDb().then(function(db){return db.collection('shared').doc('hours_'+w.id).set(Object.assign({pid:w.id,name:w.name,at:Date.now()},g.hr?{hr:g.hr}:{},g.hol?{holJson:JSON.stringify(g.hol)}:{}))}).then(function(){done(true)}).catch(function(){done(true)});
+  catDb().then(function(db){return db.collection('shared').doc('hours_'+w.id).set(Object.assign({pid:w.id,name:w.name,at:Date.now()},g.hr?{hr:g.hr}:{},g.hol?{holJson:JSON.stringify(g.hol)}:{},{seaJson:g.sea?JSON.stringify(g.sea):''}))}).then(function(){done(true)}).catch(function(){done(true)});
 }
 function hrsRemove(){
-  var w=winery(HRS.id);if(!w)return;var g=S.ghours[w.id]||{};delete g.hr;delete g.hol;g.hrAt=new Date().toISOString();
-  if(SHARED[w.id]){delete SHARED[w.id].hr;delete SHARED[w.id].hol}saveGHours();
+  var w=winery(HRS.id);if(!w)return;var g=S.ghours[w.id]||{};delete g.hr;delete g.hol;delete g.sea;g.hrAt=new Date().toISOString();
+  if(SHARED[w.id]){delete SHARED[w.id].hr;delete SHARED[w.id].hol;delete SHARED[w.id].sea}saveGHours();
   if(S.fbUser)catDb().then(function(db){return db.collection('shared').doc('hours_'+w.id).delete()}).catch(function(){});
   S.sheet=null;renderSheet();render();toast('Your hours for this place were removed.');
 }
@@ -4810,6 +4909,7 @@ function loadMedia(){
     if(M.LOGOS)LOGOS=Object.assign({},M.LOGOS,FRL.LOGOS||{});
     if(M.HOURS)HOURS=Object.assign({},M.HOURS,FRL.HOURS||{});
     if(M.HOL)HOLS=Object.assign({},M.HOL,FRL.HOL||{});
+    if(M.SEA)SEAS=Object.assign({},M.SEA,FRL.SEA||{});
     if(M.TAGS)TAGS=M.TAGS;
     MEDIA_READY=true;try{renderSoon();if(S.sheet)renderSheet()}catch(e){}};
   sc.onerror=function(){window.__mediaLoading=0};
@@ -5331,7 +5431,7 @@ function fbApplyCloud(data){
     /* an older copy from the account mustn't undo checks done on this phone */
     ['igTried','siteTried','imgTried','addrTried'].forEach(function(f){if(l[f]&&(!c[f]||l[f]>c[f]))m[f]=l[f]});
     ['ig','igsrc','site','img'].forEach(function(f){if(l[f]&&!c[f])m[f]=l[f]});
-    if((l.hr||l.hol)&&(l.hrAt||'')>(c.hrAt||'')){m.hr=l.hr;m.hol=l.hol;m.hrAt=l.hrAt;if(!m.hr)delete m.hr;if(!m.hol)delete m.hol}
+    if((l.hr||l.hol||l.sea)&&(l.hrAt||'')>(c.hrAt||'')){m.hr=l.hr;m.hol=l.hol;m.sea=l.sea;m.hrAt=l.hrAt;if(!m.hr)delete m.hr;if(!m.hol)delete m.hol;if(!m.sea)delete m.sea}
     S.ghours[k]=m});try{localStorage.setItem(GHKEY,JSON.stringify(S.ghours))}catch(e){}}
   if(data.pins){Object.keys(data.pins).forEach(function(k){if(data.pins[k]&&data.pins[k].src==='manual')S.pins[k]=data.pins[k]});try{localStorage.setItem(PNKEY,JSON.stringify(S.pins))}catch(e){}applyPins()}
   try{purgeStoredGoogleData()}catch(e){}
@@ -12524,12 +12624,14 @@ document.addEventListener('click',function(ev){
     case 'lb-join':lbJoin();break;
     case 'lb-leave':lbLeave();break;
     case 'hrs-open':hrsOpen(id||'');break;
-    case 'hrs-pick':HRS.id=id;HRS.fixed=false;var hw=winery(id);HRS.hol=hw?holOwn(hw):null;HRS.holText='';HRS.holNotes=[];HRS.days=hw?hrsFromWeek((hoursFor(hw)||{}).week):null;HRS.text='';HRS.notes=[];renderSheet();break;
+    case 'hrs-pick':HRS.id=id;HRS.fixed=false;var hw=winery(id);HRS.hol=hw?holOwn(hw):null;HRS.holText='';HRS.holNotes=[];HRS.days=hw?hrsFromWeek((hoursFor(hw,null,true)||{}).week):null;HRS.sea=hw?seaLoad(hw):[];HRS.text='';HRS.notes=[];renderSheet();break;
     case 'hrs-change':HRS.id='';HRS.days=null;HRS.text='';HRS.notes=[];renderSheet();break;
     case 'hrs-save':hrsSave();break;
+    case 'hrs-sea-add':var sn=t.dataset.val,sdf=SEA_DEF[sn]||SEA_DEF.Winter;HRS.sea=HRS.sea||[];HRS.sea.push({n:sn,f:sdf[0],t:sdf[1],text:'',days:null,notes:[]});hrsOutRefresh();var nta=document.querySelector('textarea[data-hsea="'+(HRS.sea.length-1)+'"]');if(nta)nta.focus();break;
+    case 'hrs-sea-del':(HRS.sea||[]).splice(+t.dataset.val,1);hrsOutRefresh();break;
     case 'hrs-remove':hrsRemove();break;
-    case 'hrs-split':var sd=HRS.days&&HRS.days[+t.dataset.val];if(sd){var lr=sd.r[sd.r.length-1]||[660,1020];sd.r.push([Math.min(lr[1]+60,1380),Math.min(lr[1]+240,1439)]);HRS.openFix=true;hrsOutRefresh()}break;
-    case 'hrs-unsplit':var ud=HRS.days&&HRS.days[+t.dataset.val];if(ud){ud.r=ud.r.slice(0,1);HRS.openFix=true;hrsOutRefresh()}break;
+    case 'hrs-split':var sD=t.dataset.hsea!==undefined?((HRS.sea||[])[+t.dataset.hsea]||{}).days:HRS.days,sd=sD&&sD[+t.dataset.val];if(sd){var lr=sd.r[sd.r.length-1]||[660,1020];sd.r.push([Math.min(lr[1]+60,1380),Math.min(lr[1]+240,1439)]);HRS.openFix=true;hrsOutRefresh()}break;
+    case 'hrs-unsplit':var uD=t.dataset.hsea!==undefined?((HRS.sea||[])[+t.dataset.hsea]||{}).days:HRS.days,ud=uD&&uD[+t.dataset.val];if(ud){ud.r=ud.r.slice(0,1);HRS.openFix=true;hrsOutRefresh()}break;
     case 'sph-open':SPH.rows=null;SPH.chosen=null;S.sheet={kind:'stampphotos'};renderSheet();break;
     case 'sph-tab':SPH.tab=t.dataset.val;renderSheet();break;
     case 'sph-use':sphUse(t.dataset.val);break;
@@ -12883,6 +12985,7 @@ document.addEventListener('click',function(ev){
 document.addEventListener('change',function(ev){
   var t=ev.target;
   if(t.dataset&&t.dataset.hday!==undefined){hrsFixInput(t);return}
+  if(t.dataset&&t.dataset.hsea!==undefined&&t.tagName==='SELECT'){hrsSeaInput(t);return}
   if(t&&t.parentNode&&t.parentNode.id==='fileHold'){if(FPICK.el===t)FPICK.el=null;setTimeout(function(){if(t.parentNode)t.parentNode.removeChild(t)},0)}
   if(t.id==='reviewTab'){S.reviewTab=t.value;S.reviewLimit=40;renderSheet()}
   else if(t.id==='fWinery'){S.fWinery=t.value;render()}
@@ -12929,6 +13032,7 @@ function handlePhoto(file){
 document.addEventListener('input',function(ev){
   if(ev.target.id==='hrsQ'){HRS.q=ev.target.value;var hl=$('#hrsList');if(hl)hl.innerHTML=hrsListHTML()}
   if(ev.target.id==='hrsHol'){HRS.holText=ev.target.value;clearTimeout(HRS.ht);HRS.ht=setTimeout(function(){var p=parseHolidayText(HRS.holText);HRS.holNotes=HRS.holText.trim()?p.notes:[];if(p.hol)HRS.hol=p.hol;var o=$('#hrsHolOut');if(o)o.innerHTML=hrsHolOutHTML();var sa=$('#hrsOut .sheet-actions');if(sa&&!sa.querySelector('[data-action="hrs-save"]'))hrsOutRefresh()},ev.inputType==='insertFromPaste'?0:700)}
+  if(ev.target.dataset&&ev.target.dataset.hsea!==undefined&&ev.target.dataset.sf==='text'){ev.target._paste=ev.inputType==='insertFromPaste';hrsSeaInput(ev.target)}
   if(ev.target.id==='hrsText'){HRS.text=ev.target.value;clearTimeout(HRS.t);HRS.t=setTimeout(hrsRead,ev.inputType==='insertFromPaste'?0:700)}
   if(ev.target.dataset&&ev.target.dataset.hday!==undefined&&ev.target.tagName==='INPUT')hrsFixInput(ev.target);
   if(ev.target.id==='revText'){var rc=$('#revCount');if(rc)rc.textContent=ev.target.value.length+' / 500'}

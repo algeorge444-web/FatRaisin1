@@ -1,6 +1,7 @@
 // Puts the stamp photos the owner chose ("Use for this place" in Owner tools > Stamp photos) into the app for everyone.
 // The owner's choice is saved in Firestore as shared/photo_<place id> {pid, name, img (JPEG data), at}. This copies each
 // one to img/places/<place id>.jpg and points WEB_PHOTOS in place-media.js at it; a choice the owner took back is removed.
+// Seasonal hours (seaJson: [{n, f:'MM-DD', t:'MM-DD', hr}]) go to FR_MEDIA.SEA[name].
 // Also copies opening hours the owner saved with Owner tools > Opening hours (shared/hours_<place id> {pid, name, hr: 7 lines})
 // into FR_MEDIA.HOURS, so they're part of the app's own data.
 // Runs on GitHub every few hours (.github/workflows/place-photos.yml). Bumps the data version when anything changed.
@@ -9,11 +10,11 @@ const html = fs.readFileSync('index.html', 'utf8');
 const key = (html.match(/AIza[0-9A-Za-z_-]{35}/) || [])[0];
 let docs = [], tok = '';
 do {
-  const u = `https://firestore.googleapis.com/v1/projects/fatraisin-a163e/databases/(default)/documents/shared?pageSize=100&mask.fieldPaths=pid&mask.fieldPaths=name&mask.fieldPaths=img&mask.fieldPaths=at&mask.fieldPaths=hr&mask.fieldPaths=holJson&key=${key}` + (tok ? '&pageToken=' + tok : '');
+  const u = `https://firestore.googleapis.com/v1/projects/fatraisin-a163e/databases/(default)/documents/shared?pageSize=100&mask.fieldPaths=pid&mask.fieldPaths=name&mask.fieldPaths=img&mask.fieldPaths=at&mask.fieldPaths=hr&mask.fieldPaths=holJson&mask.fieldPaths=seaJson&key=${key}` + (tok ? '&pageToken=' + tok : '');
   const r = await fetch(u); if (!r.ok) throw new Error('Firestore answered ' + r.status);
   const j = await r.json(); docs = docs.concat(j.documents || []); tok = j.nextPageToken || '';
 } while (tok);
-const want = {}, hrs = {}, hols = {};
+const want = {}, hrs = {}, hols = {}, seas = {};
 const HL = /^(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day: .{1,80}$/;
 for (const d of docs) {
   const id = d.name.split('/').pop();
@@ -24,6 +25,12 @@ for (const d of docs) {
       const hj = f.holJson && JSON.parse(f.holJson.stringValue), ok = {};
       for (const [k, v] of Object.entries(hj || {})) if (/^([a-z0-9]{2,12}|\d{4}-\d\d-\d\d)$/.test(k) && typeof v === 'string' && v.length <= 60) ok[k] = v;
       if (name && Object.keys(ok).length) hols[name] = ok;
+    } catch (e) {}
+    try {
+      const sj = f.seaJson && f.seaJson.stringValue ? JSON.parse(f.seaJson.stringValue) : [];
+      const ok = (Array.isArray(sj) ? sj : []).slice(0, 3).filter(e => e && typeof e.n === 'string' && e.n.length <= 30 && /^\d\d-\d\d$/.test(e.f || '') && /^\d\d-\d\d$/.test(e.t || '') && Array.isArray(e.hr) && e.hr.length === 7 && e.hr.every(v => HL.test(v || '')))
+        .map(e => ({ n: e.n, f: e.f, t: e.t, hr: e.hr }));
+      if (name) seas[name] = ok;
     } catch (e) {}
     continue;
   }
@@ -53,6 +60,11 @@ for (const [name, hr] of Object.entries(hrs)) {
 for (const [name, h] of Object.entries(hols)) {
   M.HOL = M.HOL || {};
   if (JSON.stringify(M.HOL[name]) !== JSON.stringify(h)) { M.HOL[name] = h; changed++; }
+}
+for (const [name, L] of Object.entries(seas)) {
+  M.SEA = M.SEA || {};
+  if (!L.length) { if (M.SEA[name]) { delete M.SEA[name]; changed++; } continue; }
+  if (JSON.stringify(M.SEA[name]) !== JSON.stringify(L)) { M.SEA[name] = L; changed++; }
 }
 /* choices the owner took back */
 for (const [name, url] of Object.entries(M.WEB_PHOTOS)) {
