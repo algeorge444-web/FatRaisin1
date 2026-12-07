@@ -1808,5 +1808,18 @@
 ["Roof Hound Brewing Co.","573 Main St, Kingston, NS B0P 1R0","Nova Scotia","902-765-0102","roofhound.ca",44.987402,-64.949813,"claude",0,"brewery","cy040j8"],
 ["Brasserie Distillerie Champ Libre","260 boul. Saint-Jean-Baptiste, Mercier, QC J6R 2B8","Montérégie, QC","450-507-3533","champlibre.co",45.335772,-73.731384,"claude",0,"brewery","co5nigv"],
 ["Ninepenny Brewing","75 Conception Bay Hwy, Conception Bay South, NL A1W 3A3","Newfoundland and Labrador, NL","709-240-5000","ninepennybrewing.ca",47.519505,-52.953184,"claude",0,"brewery","c4cczd7"],
-["Obsolete Brewing Company","24 2nd Ave NW, Dauphin, MB R7N 1H2","Manitoba","204-647-5903","obsoletebrewingco.com",51.151049,-100.049975,"claude",0,"brewery","cflb5q3"]
+["Obsolete Brewing Company","24 2nd Ave NW, Dauphin, MB R7N 1H2","Manitoba","204-647-5903","obsoletebrewingco.com",51.151049,-100.049975,"claude",0,"brewery","cflb5q3"],
+["Brunswick Bierworks","25 Curity Ave, East York, ON M4B 3M2","Toronto Area, ON","416-285-1269","brunswickbierworks.com",43.710134,-79.316841,"claude",0,"brewery","ct2d5mb"],
+["Gravelhill Vineyards","567 Closson Rd, Hillier, ON K0K 2J0","Prince Edward County, ON","613-399-1857","gravelhillvineyards.ca",44.000358,-77.389022,"claude",0,"winery","ctei1na"],
+["Vancouver Urban Winery","55 Dunlevy Ave, Vancouver, BC V6A 3A3","Vancouver, BC","604-699-1989","vancouverurbanwinery.com",49.284266,-123.095525,"claude",0,"winery","caxjqbk"],
+["Blind Tiger Vineyards","11014 Bond Rd, Lake Country, BC V4V 1J6","Okanagan Valley, BC","250-766-0622","blindtigervineyards.ca",50.043044,-119.426951,"claude",0,"winery","cvgoydo"],
+["Frind Estate Winery","3725 Boucherie Rd, West Kelowna, BC V4T 0A8","Okanagan Valley, BC","778-754-1118","frindwinery.com",49.82978,-119.578216,"claude",0,"winery","cuutumq"],
+["Canuck Empire Brewing","33797 King Rd, Unit C, Abbotsford, BC V2S 7P2","Fraser Valley, BC","604-746-3616","canuckempirebrewing.com",49.031734,-122.287993,"claude",0,"brewery","cekcs4p"],
+["Lighthouse Brewing Company","2010 Government St, Victoria, BC V8T 4P1","Greater Victoria, BC","250-383-6500","lighthousebrewing.com",48.432113,-123.367985,"claude",0,"brewery","cmb7ydr"],
+["Back Door Winery","9752 Jones Flat Rd, Summerland, BC V0H 1Z3","Okanagan Valley, BC","250-800-1199","backdoorwinery.ca",49.615476,-119.679345,"claude",0,"winery","cflefc7"],
+["Cobble Hill Winery","3500 Telegraph Rd, Cobble Hill, BC V8H 0E1","Vancouver Island, BC","250-743-4100","cobblehillwinery.ca",48.685941,-123.555274,"claude",0,"winery","cfghvl1"],
+["Mission Springs Brewing","7160 Oliver St, Mission, BC V2V 6K5","Fraser Valley, BC","604-820-1009","springsgroup.ca/missionsprings",49.132222,-122.341868,"claude",0,"brewery","cwszsm9"],
+["Macaloney's Distillery & Brewery","761 Enterprise Cres, Saanich, BC V8Z 6P7","Greater Victoria, BC","778-401-0410","macaloneys.com",48.484645,-123.38717,"claude",0,"distillery","cqb60o9"],
+["Salt Spring Island Ales","270 Furness Rd, Salt Spring Island, BC V8K 1Z7","Gulf Islands, BC","778-354-1121","saltspringislandales.com",48.779013,-123.504008,"claude",0,"brewery","clxblqk"],
+["Vivezza Vineyard","1625 North End Rd, Salt Spring Island, BC V8K 1C6","Gulf Islands, BC","250-931-8787","vivezza.com",48.905028,-123.536149,"claude",0,"winery","cgvwvll"]
 ];
