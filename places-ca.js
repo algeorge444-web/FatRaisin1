@@ -1831,5 +1831,16 @@
 ["Frequency Winery","3210 Gulley Rd, Kelowna, BC V1W 4E4","Okanagan Valley, BC","604-715-2197","frequencywinery.com",49.841404,-119.410154,"claude",0,"winery","c2niyh5"],
 ["Red Truck Brewing","295 East 1st Ave, Vancouver, BC V5T 1A7","Vancouver, BC","604-682-4733","redtruckbeer.com",49.268919,-123.096538,"claude",0,"brewery","cd31x8d"],
 ["Garry Oaks Winery","1880 Fulford-Ganges Rd, Salt Spring Island, BC V8K 2H7","Gulf Islands, BC","250-653-4687","garryoakswinery.com",48.792511,-123.499053,"claude",0,"winery","csmbv3h"],
-["House of Rose Winery","2270 Garner Rd, Kelowna, BC V1X 7K5","Okanagan Valley, BC","877-765-0802","houseofrose.ca",49.860839,-119.37694,"claude",0,"winery","c1t86qo"]
+["House of Rose Winery","2270 Garner Rd, Kelowna, BC V1X 7K5","Okanagan Valley, BC","877-765-0802","houseofrose.ca",49.860839,-119.37694,"claude",0,"winery","c1t86qo"],
+["Alderlea Vineyards","1751 Stamps Rd, Duncan, BC V9L 5W2","Vancouver Island, BC","250-746-7122","alderlea.ca",48.815502,-123.651755,"claude",0,"winery","cdg2e84"],
+["Enrico Winery","3280 Telegraph Rd, Mill Bay, BC V0R 2P3","Vancouver Island, BC","250-733-2356","enricowinery.com",48.676995,-123.551571,"claude",0,"winery","cluwctx"],
+["Indigenous World Winery","2218 Horizon Dr, West Kelowna, BC V1Z 3L4","Okanagan Valley, BC","250-769-2824","indigenousworldwinery.com",49.875069,-119.544345,"claude",0,"winery","campvju"],
+["Kraze Legz Vineyard and Winery","141 Fir Ave, Kaleden, BC V0H 1K0","Okanagan Valley, BC","250-497-6957","krazelegz.com",49.381072,-119.591036,"claude",0,"winery","cspt8ty"],
+["Three Ranges Brewing Company","1160 5th Ave, Valemount, BC V0E 2Z0","Cariboo, BC","250-566-0024","threeranges.com",52.832344,-119.26336,"claude",0,"brewery","cdy8cz3"],
+["Mayne Island Brewing Co.","490 Fernhill Rd, Mayne Island, BC V0N 2J2","Gulf Islands, BC","250-526-0711","mayneislandbrewingco.com",48.84854,-123.28909,"claude",0,"brewery","cp7wuds"],
+["Dairy Distillery","34 Industrial Dr, Almonte, ON K0A 1A0","Lanark County, ON","613-256-6136","dairydistillery.com",45.232199,-76.182031,"claude",0,"distillery","cs7ynzl"],
+["Dobbin Estate","3403 Eleventh St, Lincoln, ON L2R 6P7","Niagara Escarpment, ON","416-848-1486","dobbinestate.com",43.133877,-79.325895,"claude",0,"winery","cbd3b9z"],
+["Mill St. Brew Pub Ottawa","555 Wellington St, Ottawa, ON K1R 1C5","Ottawa Region, ON","613-567-2337","millstreetbrewery.com",45.419593,-75.712844,"claude",0,"brewery","caan759"],
+["Creemore Springs Brewery","139 Mill St, Creemore, ON L0M 1G0","Georgian Bay, ON","705-466-2240","creemoresprings.com",44.40819,-80.09042,"claude",0,"brewery","c7g9o5e"],
+["New Ontario Brewing Company","1401 Seymour St, North Bay, ON P1B 8G4","Northern Ontario, ON","705-707-1659","newontariobrewing.com",46.309141,-79.436664,"claude",0,"brewery","c972b4w"]
 ];
