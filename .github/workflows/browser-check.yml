@@ -16,11 +16,11 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,7 +31,7 @@ jobs:
           npm install --no-save playwright@1.49.1
           npx playwright install --with-deps chromium
       - name: Open this job's share of the websites
-        run: SHARD=${{ matrix.shard }} SHARDS=8 node tools/browser-check.mjs || echo "{}" > parts/b-${{ matrix.shard }}.json
+        run: SHARD=${{ matrix.shard }} SHARDS=20 node tools/browser-check.mjs || echo "{}" > parts/b-${{ matrix.shard }}.json
       - uses: actions/upload-artifact@v4
         with:
           name: browser-part-${{ matrix.shard }}

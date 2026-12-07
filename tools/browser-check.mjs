@@ -11,6 +11,9 @@ const SH = +(process.env.SHARD || 0), N = +(process.env.SHARDS || 1);
 const LIST = ALL.filter((_, i) => i % N === SH);
 const SALE = /(domain (name )?(is |may be )?for sale|buy this domain|this (website|domain) is for sale|hugedomains|afternic|sedoparking|parkingcrew|bodis\.com|domain has expired|website expired|account (has been )?suspended|parked free)/i;
 const CLOSED = /(permanently closed|closed permanently|we have (officially |permanently )?closed|closed for good|closed (our|its) doors|ceased operations|no longer (open|operating|in business)|out of business|have made the (difficult|hard|tough) decision to close)/i;
+const TEMP = /(temporarily closed|closed temporarily|closed until further notice|closed for the (season|winter)|closed for renovations?|reopening (soon|in|this)|currently closed)/i;
+const GENERIC = new Set('the and of a at by on in co company winery wineries vineyard vineyards cellars cellar estate estates brewing brewery brewpub brewhouse beer ales ale cidery cider ciderworks distillery distilling spirits wine wines taproom tap room tasting house kitchen restaurant bar grill pub farm farms craft family meadery mead works inc llc ltd'.split(' '));
+const norm = t => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ');
 const CHAL = /(just a moment|attention required|verify you are human|checking your browser|access denied|are you a robot|captcha)/i;
 const PH = /(?:\+?1[\s.-]?)?\(?([2-9]\d{2})\)?[\s.-]{0,2}(\d{3})[\s.-](\d{4})\b/g;
 const browser = await chromium.launch();
@@ -35,6 +38,9 @@ async function one(ctx, p) {
   o.challenge = CHAL.test((r.title || '') + ' ' + (r.text || '').slice(0, 400));
   const s = SALE.exec((r.title || '') + ' ' + (r.text || '').slice(0, 6000)); o.sale = s ? s[0] : '';
   const c = CLOSED.exec(r.text || ''); o.closed = c ? r.text.slice(Math.max(0, c.index - 120), c.index + 140).replace(/\s+/g, ' ') : '';
+  const tm = TEMP.exec(r.text || ''); o.temp = tm ? r.text.slice(Math.max(0, tm.index - 100), tm.index + 120).replace(/\s+/g, ' ') : '';
+  if (p.namecheck) { const words = norm(p.name).split(' ').filter(w => w.length > 1 && !GENERIC.has(w)); const hay = ' ' + norm((r.title || '') + ' ' + (r.alts || '') + ' ' + (r.text || '').slice(0, 20000) + ' ' + (r.final || '')).replace(/ /g, '  ') + ' ';
+    const hay2 = hay.replace(/\s+/g, ''); o.nm = words.length ? words.filter(w => hay.includes(' ' + w + ' ') || hay2.includes(w)).length / words.length : 1; o.len = (r.text || '').length; }
   if (p.wanttext) o.txt = ((r.title || '') + ' | ' + (r.alts || '') + ' | ' + (r.text || '')).replace(/\s+/g, ' ').slice(0, 6000);
   if (p.phonecheck) {
     let phones = phonesIn(r.text, r.tels);
