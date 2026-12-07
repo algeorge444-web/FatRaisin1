@@ -1422,7 +1422,7 @@ document.write('<script src="data-version.js?t='+Date.now()+'"><\/script>');
 <script>
 (function(){
 'use strict';
-var KEY='cellardoor:v2',KEY1='cellardoor:v1',PKEY='cellardoor:photos:v1',RKEY='cellardoor:route:v1',FKEY='cellardoor:favs:v1',FBKEY='cellardoor:fbconfig:v1',SVKEY='cellardoor:seedver:v1',LPKEY='cellardoor:localprofile:v1',CHKEY='cellardoor:acctchoice:v1',LDKEY='cellardoor:locdismiss:v1',SKEY='cellardoor:sort:v1',PNKEY='cellardoor:pins:v1',PMKEY='cellardoor:pinmiss:v3',TDKEY='cellardoor:tips:v1',IDKEY='cellardoor:instdismiss:v1',SPKEY='cellardoor:sharedpins:v1',GHKEY='cellardoor:ghours:v1',GKEY='cellardoor:gmaps:key';
+var KEY='cellardoor:v2',KEY1='cellardoor:v1',PKEY='cellardoor:photos:v1',RKEY='cellardoor:route:v1',RAKEY='cellardoor:routeat:v1',FKEY='cellardoor:favs:v1',FBKEY='cellardoor:fbconfig:v1',SVKEY='cellardoor:seedver:v1',LPKEY='cellardoor:localprofile:v1',CHKEY='cellardoor:acctchoice:v1',LDKEY='cellardoor:locdismiss:v1',SKEY='cellardoor:sort:v1',PNKEY='cellardoor:pins:v1',PMKEY='cellardoor:pinmiss:v3',TDKEY='cellardoor:tips:v1',IDKEY='cellardoor:instdismiss:v1',SPKEY='cellardoor:sharedpins:v1',GHKEY='cellardoor:ghours:v1',GKEY='cellardoor:gmaps:key';
 var COLORS=['#8C2F4B','#3F6B4A','#B07A1E','#3B5F8A','#7A4C8C','#B4553A','#2F7A78','#6B6B2C'];
 var TYPES=['Tasting','Live music','Dinner','Release','Harvest','Class','Other'];
 
@@ -1799,7 +1799,9 @@ function removeClosedPlaces(){
   return names;
 }
 function tidyFavRoute(){var h={};S.wineries.forEach(function(w){h[w.id]=1});S.route=S.route.filter(function(id){return h[id]});S.favorites=S.favorites.filter(function(id){return h[id]})}
-function saveRoute(){try{localStorage.setItem(RKEY,JSON.stringify(S.route))}catch(e){}}
+function saveRoute(){try{var nw=JSON.stringify(S.route);if(localStorage.getItem(RKEY)!==nw)localStorage.setItem(RAKEY,String(Date.now()));localStorage.setItem(RKEY,nw)}catch(e){}}
+/* how old the route is (ms since it last changed); a route saved before this was added counts as a day old */
+function routeAge(){try{var t=+localStorage.getItem(RAKEY);if(!t){t=Date.now()-864e5;localStorage.setItem(RAKEY,String(t))}return Date.now()-t}catch(e){return 0}}
 function saveFavorites(){try{localStorage.setItem(FKEY,JSON.stringify(S.favorites))}catch(e){}fbPushDebounced()}
 function isFav(id){return S.favorites.indexOf(id)>-1}
 
@@ -3404,7 +3406,14 @@ function routeBarHTML(){
   if(!n)return '';
   return trailBar+routeBarHTML2(n);
 }
+function routeOldHTML(){var age=routeAge();if(age<864e5)return '';var d=Math.floor(age/864e5);
+  return '<div class="routebar"><div><b>'+(d<2?'Planned yesterday':'Planned '+d+' days ago')+'</b><br><small style="color:var(--muted)">Still using this route?</small></div>'+
+    '<div class="rb-actions"><button class="btn small" data-action="route-keep">Keep it</button><button class="btn small primary" data-action="route-clear">End route</button></div></div>'}
 function routeBarHTML2(n){
+  var age=routeAge();
+  if(age>=864e5){var d=Math.floor(age/864e5);
+    return '<div class="routebar"><div><b>Route</b> \u00b7 '+plural(n,'stop')+'<br><small style="color:var(--muted)">Planned '+(d<2?'yesterday':d+' days ago')+'. Still going?</small></div>'+
+      '<div class="rb-actions"><button class="btn small" data-action="route-keep">Keep it</button><button class="btn small primary" data-action="route-clear">End route</button></div></div>'}
   return '<div class="routebar"><div><b>Route</b> \u00b7 '+plural(n,'stop')+(RT.info?' \u00b7 '+RT.info.km+' km \u00b7 '+fmtDrive(RT.info.min):'')+'</div>'+
     '<div class="rb-actions"><button class="btn small" data-action="route-open">Reorder</button>'+(n>1?'<button class="btn small primary" data-action="route-best">Best order</button>':'')+'</div>'+
     '</div>';
@@ -11922,7 +11931,7 @@ function renderSheet(){
     var selW=selId?winery(selId):null,selI=selW?stops.indexOf(selW):-1;
     var rp=stops.length?routePlanHTML(stops,selId):null;
     h='<div class="sheet-head"><h2 id="sheetTitle">Plan a route</h2><button class="btn icon" data-action="close" aria-label="Close">'+I.x+'</button></div>'+
-      (stops.length?(
+      (stops.length?routeOldHTML():'')+(stops.length?(
       rp.head+
       '<div class="rstats">'+rp.sum+'</div>'+
       '<div class="routemap" id="routeMapSlot"></div>'+
@@ -12276,7 +12285,7 @@ function render(){
     $('#app').innerHTML=lazyBg((S.tab==='account'||S.tab==='favorites'||S.tab==='cellar'?'':locPromptHTML())+(S.tab==='home'||S.tab==='account'||S.tab==='favorites'||S.tab==='cellar'?'':bannerHTML())+body);
   }
   var rb=$('#routeBtn');
-  if(S.route.length){rb.classList.add('on');rb.innerHTML=I.route+'<span>Plan route \u00b7 '+S.route.length+'</span>'}
+  if(S.route.length){var rAge=routeAge(),rD=Math.floor(rAge/864e5);rb.classList.add('on');rb.innerHTML=I.route+'<span>'+(rAge>=864e5?'Route from '+(rD<2?'yesterday':rD+' days ago')+' \u00b7 end it?':'Plan route \u00b7 '+S.route.length)+'</span>'}
   else{rb.classList.remove('on');rb.innerHTML=''}
   renderSheet();
   if(S.pinPlace&&(S.tab!=='map'||S.detailId)){var pid=S.pinPlace;S.pinPlace=null;dimOldPin(pid,false)}
@@ -12685,6 +12694,7 @@ document.addEventListener('click',function(ev){
     case 'share-route-app':shareRoute();break;
     case 'routeshared-use':applySharedRoute('replace');break;
     case 'routeshared-add':applySharedRoute('add');break;
+    case 'route-keep':try{localStorage.setItem(RAKEY,String(Date.now()))}catch(e){}render();toast('Route kept.');break;
     case 'route-clear':S.route=[];saveRoute();S.sheet=null;render();routeChanged();break;
     case 'route-remove':S.route=S.route.filter(function(x){return x!==id});saveRoute();S.sheet=S.route.length?{kind:'route'}:null;render();routeChanged();break;
     case 'route-up':moveRouteItem(id,-1);break;
