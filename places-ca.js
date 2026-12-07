@@ -206,7 +206,6 @@
 ["Ex Nihilo Vineyards","1525 Camp Road, Lake Country, BC V4V 1K1","Okanagan Valley, BC","+1-250-766-5522","https://www.exnihilovineyards.com/",50.047084,-119.436973,"winebc",0,"winery","cldc4or"],
 ["Fairview Cellars","989 Cellar Road, Oliver, BC V0X 1C0","Okanagan Valley, BC","250-498-2211","https://www.fairviewcellars.ca/",49.168121,-119.595383,"winebc",0,"winery","c8zsoqp"],
 ["Foolish Wine","100 Enterprise Way, Oliver, BC V0H 1T2 (District Wine Village)","Okanagan Valley, BC","250-404-1042","https://www.foolishwine.com/",49.236172,-119.528587,"winebc",0,"winery","c9nfnqh"],
-["Garnet Valley Ranch Winery","26405 Garnet Valley Road, Summerland, BC V0H 1Z3","Okanagan Valley, BC","250-494-4445","okanagancrushpad.com/discover-garnet-valley",49.651938,-119.725966,"winebc",0,"winery","cyy0a7t"],
 ["Gehringer Brothers Estate Winery","876 Road 8, Oliver, BC V0H 1T1","Okanagan Valley, BC","250-498-3537","https://www.gehringerwines.ca/",49.146766,-119.59441,"winebc",0,"winery","c54xxoo"],
 ["Gneiss Wines","100 Enterprise Way #106, Oliver, BC V0H 1T2 (District Wine Village)","Okanagan Valley, BC","250-485-4932","https://www.gneisswines.com/",49.236382,-119.528328,"winebc",0,"winery","cpzdogf"],
 ["Gold Hill Winery","3502 Fruitvale Way, Oliver, BC V0H 1T1","Okanagan Valley, BC","250-495-8152","https://www.goldhillwinery.com/",49.085072,-119.550201,"winebc",0,"winery","cycfm7t"],
