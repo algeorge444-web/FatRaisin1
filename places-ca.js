@@ -1814,7 +1814,6 @@
 ["Blind Tiger Vineyards","11014 Bond Rd, Lake Country, BC V4V 1J6","Okanagan Valley, BC","250-766-0622","blindtigervineyards.ca",50.043044,-119.426951,"claude",0,"winery","cvgoydo"],
 ["Frind Estate Winery","3725 Boucherie Rd, West Kelowna, BC V4T 0A8","Okanagan Valley, BC","778-754-1118","frindwinery.com",49.82978,-119.578216,"claude",0,"winery","cuutumq"],
 ["Canuck Empire Brewing","33797 King Rd, Unit C, Abbotsford, BC V2S 7P2","Fraser Valley, BC","604-746-3616","canuckempirebrewing.com",49.031734,-122.287993,"claude",0,"brewery","cekcs4p"],
-["Lighthouse Brewing Company","2010 Government St, Victoria, BC V8T 4P1","Greater Victoria, BC","250-383-6500","lighthousebrewing.com",48.432113,-123.367985,"claude",0,"brewery","cmb7ydr"],
 ["Back Door Winery","9752 Jones Flat Rd, Summerland, BC V0H 1Z3","Okanagan Valley, BC","250-800-1199","backdoorwinery.ca",49.615476,-119.679345,"claude",0,"winery","cflefc7"],
 ["Cobble Hill Winery","3500 Telegraph Rd, Cobble Hill, BC V8H 0E1","Vancouver Island, BC","250-743-4100","cobblehillwinery.ca",48.685941,-123.555274,"claude",0,"winery","cfghvl1"],
 ["Mission Springs Brewing","7160 Oliver St, Mission, BC V2V 6K5","Fraser Valley, BC","604-820-1009","springsgroup.ca/missionsprings",49.132222,-122.341868,"claude",0,"brewery","cwszsm9"],
