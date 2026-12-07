@@ -1821,5 +1821,15 @@
 ["Mission Springs Brewing","7160 Oliver St, Mission, BC V2V 6K5","Fraser Valley, BC","604-820-1009","springsgroup.ca/missionsprings",49.132222,-122.341868,"claude",0,"brewery","cwszsm9"],
 ["Macaloney's Distillery & Brewery","761 Enterprise Cres, Saanich, BC V8Z 6P7","Greater Victoria, BC","778-401-0410","macaloneys.com",48.484645,-123.38717,"claude",0,"distillery","cqb60o9"],
 ["Salt Spring Island Ales","270 Furness Rd, Salt Spring Island, BC V8K 1Z7","Gulf Islands, BC","778-354-1121","saltspringislandales.com",48.779013,-123.504008,"claude",0,"brewery","clxblqk"],
-["Vivezza Vineyard","1625 North End Rd, Salt Spring Island, BC V8K 1C6","Gulf Islands, BC","250-931-8787","vivezza.com",48.905028,-123.536149,"claude",0,"winery","cgvwvll"]
+["Vivezza Vineyard","1625 North End Rd, Salt Spring Island, BC V8K 1C6","Gulf Islands, BC","250-931-8787","vivezza.com",48.905028,-123.536149,"claude",0,"winery","cgvwvll"],
+["Yaletown Brewing Company","1111 Mainland St, Vancouver, BC V6B 2T9","Vancouver, BC","604-681-2739","yaletownbrewing.com",49.275505,-123.120967,"claude",0,"brewery","cuytweq"],
+["Algoma Highlands Wild Blueberry Farm & Winery","1 Pinewood Dr, Wawa, ON P0S 1K0","Northern Ontario, ON","705-856-4401","algomahighlands.ca",47.963354,-84.792953,"claude",0,"winery","cw504lz"],
+["Core Winery","3870 Tintern Rd, Lincoln, ON L3J 1E7","Niagara Escarpment, ON","905-643-9332","corewinery.com",43.148217,-79.425468,"claude",0,"winery","cg78wqp"],
+["Dim Wine Co.","2703 King St, Lincoln, ON L0R 1S0","Niagara Escarpment, ON","905-329-6052","dimwineco.ca",43.14145,-79.358986,"claude",0,"winery","cqro035"],
+["Cassel Brewery","715 Principale St, Casselman, ON K0A 1M0","Ottawa Region, ON","613-369-4394","casselbrewery.ca",45.312595,-75.087188,"claude",0,"brewery","caqp0vo"],
+["Hoity Toity Cellars","1723 Highway 9, Mildmay, ON N0G 2V0","Grey County, ON","519-507-1723","hoitytoitycellars.ca",44.093291,-81.145273,"claude",0,"winery","c13b60e"],
+["Frequency Winery","3210 Gulley Rd, Kelowna, BC V1W 4E4","Okanagan Valley, BC","604-715-2197","frequencywinery.com",49.841404,-119.410154,"claude",0,"winery","c2niyh5"],
+["Red Truck Brewing","295 East 1st Ave, Vancouver, BC V5T 1A7","Vancouver, BC","604-682-4733","redtruckbeer.com",49.268919,-123.096538,"claude",0,"brewery","cd31x8d"],
+["Garry Oaks Winery","1880 Fulford-Ganges Rd, Salt Spring Island, BC V8K 2H7","Gulf Islands, BC","250-653-4687","garryoakswinery.com",48.792511,-123.499053,"claude",0,"winery","csmbv3h"],
+["House of Rose Winery","2270 Garner Rd, Kelowna, BC V1X 7K5","Okanagan Valley, BC","877-765-0802","houseofrose.ca",49.860839,-119.37694,"claude",0,"winery","c1t86qo"]
 ];
