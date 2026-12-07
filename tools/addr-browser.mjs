@@ -15,7 +15,7 @@ const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const browser = await chromium.launch();
 async function look(page, url) {
   try {
-    const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
     await page.waitForTimeout(3000);
     const text = await page.evaluate(() => document.body ? document.body.innerText : '').catch(() => '');
     const extra = await page.evaluate(() => [...document.querySelectorAll('iframe[src*="map"],a[href*="maps"]')].map(e => decodeURIComponent((e.getAttribute('src') || e.getAttribute('href') || '').replace(/\+/g, ' '))).join(' | ').slice(0, 3000)).catch(() => '');
@@ -57,7 +57,7 @@ const out = {};
 const ctx = await browser.newContext({ userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', locale: 'en-US' });
 let i = 0;
 async function worker() { while (i < LIST.length) { const p = LIST[i++]; try { out[p.id] = await one(ctx, p); } catch (e) { out[p.id] = { st: 0 }; } } }
-await Promise.all(Array.from({ length: 4 }, worker));
+await Promise.all(Array.from({ length: 2 }, worker));
 await browser.close();
 fs.mkdirSync('parts', { recursive: true });
 fs.writeFileSync('parts/a-' + SH + '.json', JSON.stringify(out));
