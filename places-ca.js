@@ -6,7 +6,6 @@
 ["Holland Marsh Wineries","18270 Keele Street, Newmarket, ON L3Y 4V9","Toronto Area, ON","905-775-4924","https://www.hmwineries.ca/",44.056374,-79.560555,"wco",0,"winery","c9m4zt4"],
 ["Magnotta Winery (Vaughan)","271 Chrislea Road, Vaughan, ON L4L 8N6","Toronto Area, ON","905-738-9463","magnotta.com",43.797441,-79.543823,"wco",0,"winery","c8u2v28"],
 ["Willow Springs Winery","5572 Bethesda Road, Stouffville, ON L4A 3A2","Toronto Area, ON","905-642-9463","https://www.willowspringswinery.com/",43.980855,-79.275287,"wco",0,"winery","cahhsrm"],
-["Windrush Estate Winery","3100 Concession Road 3 Adjala, Palgrave, ON L0N 1P0","Toronto Area, ON","905-729-0060","https://windrushestatewinery.com/",44.04481,-79.940506,"wco",0,"winery","cqupl92"],
 ["Burning Kiln Winery","1709 Front Road, St. Williams, ON N0E 1P0","Norfolk County, ON","519-586-9858","https://www.burningkilnwinery.ca/",42.68829,-80.352367,"wco",0,"winery","ccxjjf7"],
 ["Smoke & Gamble – Frisky Beaver","455 Radical Road, Port Dover, ON N3Y 4K2","Norfolk County, ON","519-900-3034","https://smokegamble-friskybeaver.com/",42.78071,-80.238377,"wco",0,"winery","cabgw16"],
 ["Front Road Cellars","1195 Front Road, St. Williams, ON N0E 1P0","Norfolk County, ON","519-586-2256","blueberryhill.ca",42.67098,-80.390689,"wco",0,"winery","c16q5h0"],
