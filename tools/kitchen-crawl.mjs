@@ -53,7 +53,9 @@ function daysIn(line) {
   }
   return [...out];
 }
-const KCLOSE = /kitchen\s*(?:closes?|closing|stops? serving|open until|until|hours? end)\s*(?:at|@)?\s*(\d{1,2}(?::\d\d)?\s*(?:am|pm)?|noon|midnight)/i;
+const T_ = '(\\d{1,2}(?::\\d\\d)?\\s*(?:am|pm)?|noon|midnight)';
+const KRANGE = new RegExp('kitchen[a-z ]{0,14}?:?\\s*(?:open\\s*)?' + T_ + '\\s*(?:-|–|—|to)\\s*' + T_, 'i');
+const KCLOSE = /kitchen\s*(?:closes?|closing|stops? serving|open until|until|till|til|hours? end)\s*(?:at|@)?\s*(\d{1,2}(?::\d\d)?\s*(?:am|pm)?|noon|midnight)/i;
 const KBEFORE = /kitchen\s*(?:closes?|closing|stops? serving)\s*(\d+|one|an?|half an?|30|thirty)\s*(hours?|hr|minutes?|min)\s*(?:before|prior)/i;
 function tmin(t) {
   t = t.toLowerCase().trim(); if (t === 'noon') return 720; if (t === 'midnight') return 1440;
@@ -62,28 +64,30 @@ function tmin(t) {
 }
 function closes(L, i) {
   const a = Math.max(0, i - 16), W = L.slice(a, i + 18);
-  if (!W.some(l => KCLOSE.test(l) || KBEFORE.test(l))) return null;
+  if (!W.some(l => KCLOSE.test(l) || KBEFORE.test(l) || KRANGE.test(l))) return null;
   const plain = W.map(l => l.replace(/\(?\s*kitchen[^)\n]*\)?/gi, ' ')).join('\n');
   const reg = lib.parseHoursText(plain);
   if (!reg.days || reg.notes.some(n => /No days were named/.test(n))) return null;
   const open = reg.days.filter(d => d.k === 'open').length; if (open < 2) return null;
-  const close = [null, null, null, null, null, null, null]; let off = null;
+  const close = [null, null, null, null, null, null, null], start = [null, null, null, null, null, null, null]; let off = null;
   W.forEach((l, j) => {
     const b = l.match(KBEFORE);
     if (b) { const n = /half/.test(b[1]) ? 0.5 : /^(one|an?)$/i.test(b[1]) ? 1 : +b[1]; off = /min/i.test(b[2]) ? n : n * 60; return; }
-    const m = l.match(KCLOSE); if (!m) return;
-    const t = tmin(m[1]); if (t == null) return;
-    let ds = daysIn(l.replace(KCLOSE, ' '));
+    const g = l.match(KRANGE), m = g ? null : l.match(KCLOSE); if (!g && !m) return;
+    const t = tmin(g ? g[2] : m[1]); if (t == null) return;
+    const s0 = g ? tmin(g[1]) : null;
+    let ds = daysIn(l.replace(g ? KRANGE : KCLOSE, ' '));
     for (let k = 1; !ds.length && k <= 3 && j - k >= 0; k++) ds = daysIn(W[j - k]);
     if (!ds.length) ds = [0, 1, 2, 3, 4, 5, 6];
-    ds.forEach(d => { close[d] = t; });
+    ds.forEach(d => { close[d] = t; if (s0 != null) start[d] = s0; });
   });
   const known = close.filter(x => x != null).length;
   if (!off && known < 1) return null;
   const days = reg.days.map((d, k) => {
     if (d.k !== 'open') return { k: d.k, r: [] };
-    const r = d.r[d.r.length - 1], st = d.r[0][0]; let e = close[k];
-    if (e != null) { if (e <= st) e += 1440; if (e > r[1] + 30 || e - st < 60) return null; }
+    const r = d.r[d.r.length - 1]; let st = d.r[0][0], e = close[k];
+    if (start[k] != null) { st = start[k]; if (st < d.r[0][0] - 30) { st = st + 720 <= r[1] ? st + 720 : st; } }
+    if (e != null) { while (e <= st) e += 720; if (e > r[1] + 30 || e - st < 60) return null; }
     else if (off) e = r[1] - off; else e = r[1];
     return { k: 'open', r: [[st, e]] };
   });
@@ -92,10 +96,12 @@ function closes(L, i) {
 }
 function find(t) {
   const L = t.split('\n');
-  for (let i = 0; i < L.length; i++) if ((KCLOSE.test(L[i]) || KBEFORE.test(L[i])) && L[i].length < 200) { const c = closes(L, i); if (c) return c; }
+  for (let i = 0; i < L.length; i++) if ((KCLOSE.test(L[i]) || KBEFORE.test(L[i]) || KRANGE.test(L[i])) && L[i].length < 200) { const c = closes(L, i); if (c) return c; }
   for (let i = 0; i < L.length; i++) {
     if (!lib.KIT_RX.test(L[i]) || L[i].length > 160 || KCLOSE.test(L[i]) || KBEFORE.test(L[i])) continue;
-    if (/kitchen\s*(closes?|closing|stops?)/i.test(L[i])) continue;
+    if (/kitchen\s*(closes?|closing|stops?)/i.test(L[i]) || KRANGE.test(L[i])) continue;
+    // a heading: only kitchen/food words left, e.g. "Kitchen Hours", "Food served:", "KITCHEN"; not "Taproom & Kitchen Hours"
+    if (!/\d|noon/.test(L[i])) { const left = L[i].replace(lib.KIT_RX, ' ').replace(/\b(hours?|menu|service|served|is|are|the|our|times?|open|daily)\b|[^a-z]/gi, ' ').trim(); if (left) continue; }
     // the kitchen line must be a heading ("Kitchen Hours", "Food served:") or hold the times itself, not a sentence
     const own = /\d|noon/.test(L[i]);
     if (!own && L[i].replace(/[^a-z ]/gi, '').trim().split(/\s+/).length > 5) continue;
