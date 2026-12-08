@@ -1,0 +1,62 @@
+name: Find kitchen hours on websites
+# Runs when tools/kitchen-list.json changes (or by hand). Looks for kitchen (food service) hours on each listed
+# place's website with tools/kitchen-crawl.mjs and saves tools/kitchen-result.json. Changes no place data.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/kitchen-list.json'
+      - 'tools/kitchen-crawl.mjs'
+permissions:
+  contents: write
+concurrency:
+  group: kitchen-crawl
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read this job's share of the websites
+        run: SHARD=${{ matrix.shard }} SHARDS=20 node tools/kitchen-crawl.mjs || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kitchen-part-${{ matrix.shard }}
+          path: parts/
+  save:
+    needs: check
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - name: Join the results and save them
+        run: |
+          node -e "
+            const fs=require('fs'),path=require('path');const out={};
+            const walk=d=>fs.readdirSync(d).forEach(f=>{const p=path.join(d,f);fs.statSync(p).isDirectory()?walk(p):Object.assign(out,JSON.parse(fs.readFileSync(p,'utf8')))});
+            walk('parts');fs.writeFileSync('tools/kitchen-result.json',JSON.stringify(out));console.log(Object.keys(out).length,'saved');"
+          git config user.name "FatRaisin kitchen hours"
+          git config user.email "actions@users.noreply.github.com"
+          for try in 1 2 3; do
+            cp tools/kitchen-result.json "$RUNNER_TEMP/r.json"
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp "$RUNNER_TEMP/r.json" tools/kitchen-result.json
+            git add tools/kitchen-result.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Kitchen hours found on websites"
+            git push -q origin HEAD:main && exit 0
+            sleep 15
+          done
+          exit 1
