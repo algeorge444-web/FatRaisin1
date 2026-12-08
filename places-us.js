@@ -6897,6 +6897,7 @@
 ["Grain Station Brew Works","220 Pacific Ave S, Monmouth, OR 97361","Salem, OR","503-838-1730","grainstation.com",44.849727,-123.229583,"ovt",0,"brewery","clm4tbj"],
 ["Left Coast Estate","4225 N Pacific Hwy W, Rickreall, OR 97371","Salem, OR","503-831-4916","leftcoastwine.com",44.993564,-123.224145,"ovt",0,"winery","c4n5p2i"],
 ["Denison Cellars","1722 SW Hwy 18 Ste C, McMinnville, OR 97128","Willamette Valley, OR","541-517-3370","denisoncellars.com",45.186808,-123.220423,"ovt",0,"winery","cq31k4g"],
+["Five Points Vineyard","6915 SE Eola Hills Rd, Amity, OR 97101","Willamette Valley, OR","704-904-8914","fivepointsvineyard.com",45.101725,-123.166259,"owner",0,"winery","ckumsax"],
 ["Redolent Wine","203 5th St, Amity, OR 97101","Willamette Valley, OR","503-830-7738","redolentwine.com",45.115171,-123.207687,"ovt",0,"winery","crva05r"],
 ["VinTyr","3336 SE Amity Dayton Hwy, Amity, OR 97101","Willamette Valley, OR","971-264-0881","vintyrwine.com",45.135738,-123.204735,"ovt",0,"winery","cmwd2ih"],
 ["Kristin Hill Winery","3336 SE Amity Dayton Hwy, Amity, OR 97101","Willamette Valley, OR","503-502-4463","kristinhillwinery.com",45.134476,-123.206097,"ovt",0,"winery","cr64vb7"],
