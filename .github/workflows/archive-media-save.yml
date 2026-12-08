@@ -1,0 +1,40 @@
+name: Save chosen place photos from the Internet Archive
+# Runs when tools/archive-media-pick.json changes (the pictures approved by eye). Downloads each one from
+# archive.org into img/places/<id>.jpg or img/logos/<id>.png and lists them in tools/archive-media-saved.json.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/archive-media-pick.json'
+permissions:
+  contents: write
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow==11.0.0
+      - run: MODE=save python tools/archive-media.py
+      - name: Save the pictures
+        run: |
+          git config user.name "FatRaisin archive photos"
+          git config user.email "actions@users.noreply.github.com"
+          mkdir -p "$RUNNER_TEMP/keep" && cp -r img/places img/logos tools/archive-media-saved.json "$RUNNER_TEMP/keep/" 2>/dev/null || true
+          for try in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            mkdir -p img/places img/logos
+            cp -r "$RUNNER_TEMP/keep/places/." img/places/ 2>/dev/null || true
+            cp -r "$RUNNER_TEMP/keep/logos/." img/logos/ 2>/dev/null || true
+            cp "$RUNNER_TEMP/keep/archive-media-saved.json" tools/
+            git add img/places img/logos tools/archive-media-saved.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Place photos from the Internet Archive"
+            git push -q origin HEAD:main && exit 0
+            sleep 15
+          done
+          exit 1

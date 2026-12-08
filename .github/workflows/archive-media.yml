@@ -1,0 +1,63 @@
+name: Find place photos through the Internet Archive
+# Runs when tools/archive-media-list.json changes (or by hand). Looks at saved copies of each listed website on
+# archive.org for a photo of the place (or its logo) and saves small previews to tools/archive-media-result.json
+# for checking by eye. Changes no place data.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/archive-media-list.json'
+permissions:
+  contents: write
+concurrency:
+  group: archive-media
+  cancel-in-progress: true
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow==11.0.0
+      - name: Look through this job's share of the websites
+        run: SHARD=${{ matrix.shard }} SHARDS=10 timeout 330m python tools/archive-media.py || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: media-part-${{ matrix.shard }}
+          path: parts/
+  save:
+    needs: find
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - name: Join the results and save them
+        run: |
+          node -e "
+            const fs=require('fs'),path=require('path');const out={};
+            const walk=d=>fs.readdirSync(d).forEach(f=>{const p=path.join(d,f);fs.statSync(p).isDirectory()?walk(p):Object.assign(out,JSON.parse(fs.readFileSync(p,'utf8')))});
+            walk('parts');fs.writeFileSync('tools/archive-media-result.json',JSON.stringify(out));console.log(Object.keys(out).length,'saved');"
+          git config user.name "FatRaisin archive photos"
+          git config user.email "actions@users.noreply.github.com"
+          for try in 1 2 3; do
+            cp tools/archive-media-result.json "$RUNNER_TEMP/r.json"
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp "$RUNNER_TEMP/r.json" tools/archive-media-result.json
+            git add tools/archive-media-result.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Archive photo candidates"
+            git push -q origin HEAD:main && exit 0
+            sleep 15
+          done
+          exit 1

@@ -1809,7 +1809,6 @@
 ["Algoma Highlands Wild Blueberry Farm & Winery","1 Pinewood Dr, Wawa, ON P0S 1K0","Northern Ontario, ON","705-856-4401","algomahighlands.ca",47.963354,-84.792953,"claude",0,"winery","cw504lz"],
 ["Core Winery","3870 Tintern Rd, Lincoln, ON L3J 1E7","Niagara Escarpment, ON","905-643-9332","corewinery.com",43.148217,-79.425468,"claude",0,"winery","cg78wqp"],
 ["Dim Wine Co.","2703 King St, Lincoln, ON L0R 1S0","Niagara Escarpment, ON","905-329-6052","dimwineco.ca",43.14145,-79.358986,"claude",0,"winery","cqro035"],
-["Cassel Brewery","715 Principale St, Casselman, ON K0A 1M0","Ottawa Region, ON","613-369-4394","casselbrewery.ca",45.312595,-75.087188,"claude",0,"brewery","caqp0vo"],
 ["Frequency Winery","3210 Gulley Rd, Kelowna, BC V1W 4E4","Okanagan Valley, BC","604-715-2197","frequencywinery.com",49.841404,-119.410154,"claude",0,"winery","c2niyh5"],
 ["Red Truck Brewing","295 East 1st Ave, Vancouver, BC V5T 1A7","Vancouver, BC","604-682-4733","redtruckbeer.com",49.268919,-123.096538,"claude",0,"brewery","cd31x8d"],
 ["Garry Oaks Winery","1880 Fulford-Ganges Rd, Salt Spring Island, BC V8K 2H7","Gulf Islands, BC","250-653-4687","garryoakswinery.com",48.792511,-123.499053,"claude",0,"winery","csmbv3h"],

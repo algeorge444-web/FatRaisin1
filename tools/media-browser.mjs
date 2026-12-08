@@ -7,7 +7,7 @@ import { chromium } from 'playwright';
 const ALL = JSON.parse(fs.readFileSync('tools/media-list.json', 'utf8'));
 const SH = +(process.env.SHARD || 0), N = +(process.env.SHARDS || 1);
 const LIST = ALL.filter((_, i) => i % N === SH);
-const BAD = /(favicon|sprite|placeholder|blank|spacer|pixel|badge|button|loader|avatar|emoji|signature|qr|seal|award|medal|untappd|facebook|instagram|twitter|google|yelp|tripadvisor|payment|visa|mastercard|age-?gate|editmysite\.com\/images\/site|wsimg\.com\/isteam\/ip\/static|evbstatic|wp\.com\/i\/|gravatar|\.gif(\?|$))/i;
+const BAD = /(favicon|sprite|placeholder|blank|spacer|pixel|badge|button|loader|avatar|emoji|signature|qr|seal|award|medal|untappd|facebook|fbcdn|instagram|twitter|google|yelp|tripadvisor|payment|visa|mastercard|age-?gate|editmysite\.com\/images\/site|wsimg\.com\/isteam\/ip\/static|evbstatic|wp\.com\/i\/|gravatar|\.gif(\?|$))/i;
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', locale: 'en-US', viewport: { width: 1366, height: 900 } });
 async function one(p) {
