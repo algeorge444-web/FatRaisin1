@@ -1289,7 +1289,7 @@
 ["Distillerie du Square","248 Chem. Old Chelsea, Chelsea, QC J9B 1J3","Laurentides, QC","819-827-2903","squareoldchelsea.ca/distillerie",45.503549,-75.810663,"ovt",0,"distillery","cmr3ofl"],
 ["Brasserie du Bas-Canada","95 Bd de la Technologie Local 114, Gatineau, QC J8Z 3G4","Laurentides, QC","819-771-5556","brasseriebascanada.com",45.47719,-75.778467,"ovt",0,"brewery","cj8c9tc"],
 ["Nita Beer Company","190 Colonnade Rd #17, Ottawa, ON K2E 7J5","Ottawa Region, ON","613-688-2337","nitabeer.com",45.342124,-75.715685,"ovt",0,"brewery","cc9d9xt"],
-["1000 Islands Brewery","65 King St W, Brockville, ON K6V 3P8","Thousand Islands, ON","613-342-3772","1000islandsbrewerybrockville.cafecityguide.website",44.58912,-75.684644,"ovt",0,"brewery","clzjdeh"],
+["1000 Islands Brewery","65 King St W, Brockville, ON K6V 3P8","Thousand Islands, ON","613-342-3772","1000islandsbrewery.ca",44.58912,-75.684644,"ovt",0,"brewery","clzjdeh"],
 ["The Wine Garden - Ottawa South","1501 Sieveright Rd, Ottawa, ON K1T 1M5","Ottawa Region, ON","613-737-6767","TheWineGarden.ca",45.355164,-75.639421,"ovt",0,"winery","c0iw7qv"],
 ["Kemptville Brewing Co.","386 Townline Rd RR 103, North Grenville, ON K0G 1J0","Ottawa Region, ON","613-713-5226","kemptvillebrewingco.ca",45.022477,-75.621354,"ovt",0,"brewery","cbgidge"],
 ["Green Gables Vines","1600 Porter Rd, North Grenville, ON K0G 1T0","Ottawa Region, ON","613-986-4318","greengablesvines.ca",44.926633,-75.557538,"ovt",0,"winery","c67ir3v"],
