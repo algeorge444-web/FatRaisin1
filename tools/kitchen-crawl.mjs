@@ -39,10 +39,63 @@ function links(h, base) {
   // pages naming hours, kitchen or food first
   return out.sort((a, b) => (/kitchen|food|menu|hours/i.test(b) ? 1 : 0) - (/kitchen|food|menu|hours/i.test(a) ? 1 : 0)).slice(0, 5);
 }
+// "Mon–Thu 11am–9pm (kitchen closes at 8pm)", "Kitchen closes 1 hour before closing": kitchen = opening time to that close
+const DN = { mon: 0, tue: 1, wed: 2, thu: 3, fri: 4, sat: 5, sun: 6 };
+const DTOK = /\b(mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?|\b(daily|every ?day|7 days)\b/gi;
+function daysIn(line) {
+  const s = line.toLowerCase().replace(/[–—]/g, '-').replace(/\b(to|thru|through)\b/g, '-'), out = new Set();
+  if (/\b(daily|every ?day|7 days)\b/.test(s)) return [0, 1, 2, 3, 4, 5, 6];
+  const toks = [...s.matchAll(/\b(mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?|-|,|&|\band\b/g)].map(m => m[1] ? DN[m[1]] : m[0]);
+  for (let k = 0; k < toks.length; k++) {
+    if (typeof toks[k] !== 'number') continue;
+    if (toks[k + 1] === '-' && typeof toks[k + 2] === 'number') { let a = toks[k]; out.add(a); while (a !== toks[k + 2]) { a = (a + 1) % 7; out.add(a); } k += 2; }
+    else out.add(toks[k]);
+  }
+  return [...out];
+}
+const KCLOSE = /kitchen\s*(?:closes?|closing|stops? serving|open until|until|hours? end)\s*(?:at|@)?\s*(\d{1,2}(?::\d\d)?\s*(?:am|pm)?|noon|midnight)/i;
+const KBEFORE = /kitchen\s*(?:closes?|closing|stops? serving)\s*(\d+|one|an?|half an?|30|thirty)\s*(hours?|hr|minutes?|min)\s*(?:before|prior)/i;
+function tmin(t) {
+  t = t.toLowerCase().trim(); if (t === 'noon') return 720; if (t === 'midnight') return 1440;
+  const m = t.match(/^(\d{1,2})(?::(\d\d))?\s*(am|pm)?$/); if (!m) return null;
+  let h = +m[1] % 12; if (m[3] === 'pm' || (!m[3] && h < 9)) h += 12; return h * 60 + (+m[2] || 0);
+}
+function closes(L, i) {
+  const a = Math.max(0, i - 16), W = L.slice(a, i + 18);
+  if (!W.some(l => KCLOSE.test(l) || KBEFORE.test(l))) return null;
+  const plain = W.map(l => l.replace(/\(?\s*kitchen[^)\n]*\)?/gi, ' ')).join('\n');
+  const reg = lib.parseHoursText(plain);
+  if (!reg.days || reg.notes.some(n => /No days were named/.test(n))) return null;
+  const open = reg.days.filter(d => d.k === 'open').length; if (open < 2) return null;
+  const close = [null, null, null, null, null, null, null]; let off = null;
+  W.forEach((l, j) => {
+    const b = l.match(KBEFORE);
+    if (b) { const n = /half/.test(b[1]) ? 0.5 : /^(one|an?)$/i.test(b[1]) ? 1 : +b[1]; off = /min/i.test(b[2]) ? n : n * 60; return; }
+    const m = l.match(KCLOSE); if (!m) return;
+    const t = tmin(m[1]); if (t == null) return;
+    let ds = daysIn(l.replace(KCLOSE, ' '));
+    for (let k = 1; !ds.length && k <= 3 && j - k >= 0; k++) ds = daysIn(W[j - k]);
+    if (!ds.length) ds = [0, 1, 2, 3, 4, 5, 6];
+    ds.forEach(d => { close[d] = t; });
+  });
+  const known = close.filter(x => x != null).length;
+  if (!off && known < 1) return null;
+  const days = reg.days.map((d, k) => {
+    if (d.k !== 'open') return { k: d.k, r: [] };
+    const r = d.r[d.r.length - 1], st = d.r[0][0]; let e = close[k];
+    if (e != null) { if (e <= st) e += 1440; if (e > r[1] + 30 || e - st < 60) return null; }
+    else if (off) e = r[1] - off; else e = r[1];
+    return { k: 'open', r: [[st, e]] };
+  });
+  if (days.some(d => d === null)) return null;
+  return { kh: lib.hrsWeek(days), seg: W.join('\n').slice(0, 600), how: 'closes' };
+}
 function find(t) {
   const L = t.split('\n');
+  for (let i = 0; i < L.length; i++) if ((KCLOSE.test(L[i]) || KBEFORE.test(L[i])) && L[i].length < 200) { const c = closes(L, i); if (c) return c; }
   for (let i = 0; i < L.length; i++) {
-    if (!lib.KIT_RX.test(L[i]) || L[i].length > 160) continue;
+    if (!lib.KIT_RX.test(L[i]) || L[i].length > 160 || KCLOSE.test(L[i]) || KBEFORE.test(L[i])) continue;
+    if (/kitchen\s*(closes?|closing|stops?)/i.test(L[i])) continue;
     // the kitchen line must be a heading ("Kitchen Hours", "Food served:") or hold the times itself, not a sentence
     const own = /\d|noon/.test(L[i]);
     if (!own && L[i].replace(/[^a-z ]/gi, '').trim().split(/\s+/).length > 5) continue;
