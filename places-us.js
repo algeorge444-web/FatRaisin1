@@ -4018,7 +4018,6 @@
 ["Westport Rivers Vineyard & Winery","417 Hixbridge Rd, Westport, MA 02790","Southeastern Massachusetts, MA","508-636-3423","westportrivers.com/our-story",41.569089,-71.061466,"ovt",0,"winery","ccna6sb"],
 ["Woods Hole Martha's Vineyard","1 Water St, Vineyard Haven, MA 02568","Cape Cod & Islands, MA","508-693-9130","steamshipauthority.com",41.455061,-70.601007,"ovt",0,"winery","cv2pcq3"],
 ["Offshore Ale Co","30 Kennebec Ave, Oak Bluffs, MA 02557","Cape Cod & Islands, MA","508-693-2626","offshoreale.com",41.456127,-70.557277,"ovt",0,"brewery","caqq2gk"],
-["Martha's Vineyard","1 Railroad Ave, Falmouth, MA 02543","Cape Cod & Islands, MA","508-687-1100","marthas-vineyard.com",41.522709,-70.670438,"ovt",0,"winery","c3o2sh2"],
 ["Aquatic Brewing","661 Main St, Falmouth, MA 02540","Cape Cod & Islands, MA","508-444-2155","aquaticbrewing.com",41.552237,-70.604686,"ovt",0,"brewery","cdaiv5o"],
 ["Cape Cod Winery","4 Oxbow Rd, Falmouth, MA 02536","Cape Cod & Islands, MA","508-457-5592","capecodwinery.com",41.578088,-70.577618,"ovt",0,"winery","cf65w32"],
 ["Naukabout Brewery and Taproom","13 Lake Ave, Mashpee, MA 02649","Cape Cod & Islands, MA","508-444-9822","naukabout.com",41.650043,-70.484075,"ovt",0,"brewery","cj4xdh4"],
