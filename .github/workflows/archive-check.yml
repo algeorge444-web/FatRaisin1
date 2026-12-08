@@ -1,0 +1,62 @@
+name: Check websites through the Internet Archive
+# Runs when tools/archive-check-list.json changes (or by hand). Reads the newest archive.org copy of each
+# listed website (for sites that block automated checks) and saves tools/archive-check-result.json. Changes no place data.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/archive-check-list.json'
+      - 'tools/archive-check.mjs'
+permissions:
+  contents: write
+concurrency:
+  group: archive-check
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read this job's share from the archive
+        run: SHARD=${{ matrix.shard }} SHARDS=4 node tools/archive-check.mjs || echo "{}" > parts/a-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archive-part-${{ matrix.shard }}
+          path: parts/
+  save:
+    needs: check
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - name: Join the results and save them
+        run: |
+          node -e "
+            const fs=require('fs'),path=require('path');const out={};
+            const walk=d=>fs.readdirSync(d).forEach(f=>{const p=path.join(d,f);fs.statSync(p).isDirectory()?walk(p):Object.assign(out,JSON.parse(fs.readFileSync(p,'utf8')))});
+            walk('parts');fs.writeFileSync('tools/archive-check-result.json',JSON.stringify(out));console.log(Object.keys(out).length,'saved');"
+          git config user.name "FatRaisin archive check"
+          git config user.email "actions@users.noreply.github.com"
+          for try in 1 2 3; do
+            cp tools/archive-check-result.json "$RUNNER_TEMP/r.json"
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp "$RUNNER_TEMP/r.json" tools/archive-check-result.json
+            git add tools/archive-check-result.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Archive website check results"
+            git push -q origin HEAD:main && exit 0
+            sleep 15
+          done
+          exit 1
