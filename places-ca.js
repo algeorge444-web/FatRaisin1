@@ -1133,7 +1133,6 @@
 ["The Open Tap","4245 Rochdale Blvd, Regina, SK S4X 4R3","Saskatchewan","306-737-2737","thetap.ca",50.496074,-104.642045,"ovt",0,"brewery","chm9zcv"],
 ["Sperling Silver YQR Distillery","1700 Elphinstone St, Regina, SK S4P 2Z6","Saskatchewan","306-751-0020","yqrdistillery.com",50.450418,-104.639045,"ovt",0,"distillery","cizosma"],
 ["Pile O' Bones Brewing Company","1808 Cameron St, Regina, SK S4T 7R7","Saskatchewan","306-546-2337","pileobonesbrewing.com",50.449564,-104.625596,"ovt",0,"brewery","cz5xqap"],
-["Last Straw Brew Pub","127 Albert St N, Regina, SK S4R 3B8","Saskatchewan","306-543-3331","the-last-straw-brew-pub-canada.food96.com",50.477338,-104.617283,"ovt",0,"brewery","c66hbfc"],
 ["Copperhead Brewing Co","1377 Hamilton St #102, Regina, SK S4R 2B6","Saskatchewan","306-565-2337","copperheadbrewingco.com",50.457486,-104.609085,"ovt",0,"brewery","cqdty2t"],
 ["Rebellion Brewing Co","1901 Dewdney Ave, Regina, SK S4R 8R2","Saskatchewan","306-522-4666","rebellionbrewing.ca",50.454835,-104.607989,"ovt",0,"brewery","ctsxav1"],
 ["Dobrowody Distilleries","132 2 Ave W, Rama, SK S0A 0G6","Saskatchewan, SK","306-620-3569","dobrowodydistillery.ca/locations",51.760762,-103.002211,"ovt",0,"distillery","c2ldzes"],
