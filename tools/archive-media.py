@@ -132,9 +132,14 @@ def find():
 
 def save():
     P = json.load(open('tools/archive-media-pick.json'))
-    os.makedirs('img/places', exist_ok=True); os.makedirs('img/logos', exist_ok=True)
+    try: have = json.load(open('tools/archive-media-saved.json'))
+    except Exception: have = {}
+    mine = [p for k, p in enumerate(P) if k % N == SH and p['id'] not in have]
+    os.makedirs('img/places', exist_ok=True); os.makedirs('img/logos', exist_ok=True); os.makedirs('parts', exist_ok=True)
+    stop = time.time() + float(os.environ.get('SAVE_MINUTES', 100)) * 60
     done = {}
-    for p in P:
+    for p in mine:
+        if time.time() > stop: print('time up, run again for the rest'); break
         im = fetch_img(p['ts'], p['u']); time.sleep(1)
         if im is None: continue
         if p['kind'] == 'p':
@@ -144,7 +149,8 @@ def save():
             im = im.convert('RGBA'); im.thumbnail((500, 500))
             f = f"img/logos/{p['id']}.png"; im.save(f, 'PNG', optimize=True)
         done[p['id']] = f + '?v=' + str(os.path.getsize(f))
-    json.dump(done, open('tools/archive-media-saved.json', 'w'))
-    print(len(done), 'saved of', len(P))
+        json.dump(done, open(f'parts/s-{SH}.json', 'w'))
+    json.dump(done, open(f'parts/s-{SH}.json', 'w'))
+    print(len(done), 'saved of', len(mine))
 
 find() if MODE == 'find' else save()

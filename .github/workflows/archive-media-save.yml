@@ -1,6 +1,7 @@
 name: Save chosen place photos from the Internet Archive
-# Runs when tools/archive-media-pick.json changes (the pictures approved by eye). Downloads each one from
-# archive.org into img/places/<id>.jpg or img/logos/<id>.png and lists them in tools/archive-media-saved.json.
+# Runs when tools/archive-media-pick.json changes (the pictures approved by eye), or by hand to finish the rest.
+# 8 parts each download their share from archive.org into img/places/<id>.jpg or img/logos/<id>.png;
+# the last job adds them to tools/archive-media-saved.json. Pictures already saved are skipped.
 on:
   workflow_dispatch:
   push:
@@ -9,28 +10,56 @@ on:
       - 'tools/archive-media-pick.json'
 permissions:
   contents: write
+concurrency:
+  group: archive-media-save
 jobs:
-  save:
+  fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install pillow==11.0.0
-      - run: MODE=save python tools/archive-media.py
+      - run: MODE=save SHARD=${{ matrix.shard }} SHARDS=8 SAVE_MINUTES=95 python tools/archive-media.py || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: save-part-${{ matrix.shard }}
+          path: |
+            parts/
+            img/places/
+            img/logos/
+          if-no-files-found: ignore
+  commit:
+    needs: fetch
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: got
       - name: Save the pictures
         run: |
           git config user.name "FatRaisin archive photos"
           git config user.email "actions@users.noreply.github.com"
-          mkdir -p "$RUNNER_TEMP/keep" && cp -r img/places img/logos tools/archive-media-saved.json "$RUNNER_TEMP/keep/" 2>/dev/null || true
           for try in 1 2 3; do
             git fetch -q origin main && git reset -q --hard origin/main
             mkdir -p img/places img/logos
-            cp -r "$RUNNER_TEMP/keep/places/." img/places/ 2>/dev/null || true
-            cp -r "$RUNNER_TEMP/keep/logos/." img/logos/ 2>/dev/null || true
-            cp "$RUNNER_TEMP/keep/archive-media-saved.json" tools/
+            for d in got/*/; do
+              [ -d "$d/img/places" ] && cp -r "$d/img/places/." img/places/
+              [ -d "$d/img/logos" ] && cp -r "$d/img/logos/." img/logos/
+            done
+            node -e "
+              const fs=require('fs'),path=require('path');let s={};try{s=JSON.parse(fs.readFileSync('tools/archive-media-saved.json','utf8'))}catch(e){}
+              const walk=d=>fs.existsSync(d)&&fs.readdirSync(d).forEach(f=>{const p=path.join(d,f);fs.statSync(p).isDirectory()?walk(p):/s-\d+\.json$/.test(f)&&Object.assign(s,JSON.parse(fs.readFileSync(p,'utf8')))});
+              walk('got');fs.writeFileSync('tools/archive-media-saved.json',JSON.stringify(s));console.log(Object.keys(s).length,'saved in all')"
             git add img/places img/logos tools/archive-media-saved.json
             git diff --cached --quiet && exit 0
             git commit -q -m "Place photos from the Internet Archive"
