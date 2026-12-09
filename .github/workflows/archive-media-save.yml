@@ -10,6 +10,7 @@ on:
       - 'tools/archive-media-pick.json'
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: archive-media-save
 jobs:
@@ -45,7 +46,9 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: got
-      - name: Save the pictures
+      - name: Save the pictures, and run again if some are left
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "FatRaisin archive photos"
           git config user.email "actions@users.noreply.github.com"
@@ -59,11 +62,14 @@ jobs:
             node -e "
               const fs=require('fs'),path=require('path');let s={};try{s=JSON.parse(fs.readFileSync('tools/archive-media-saved.json','utf8'))}catch(e){}
               const walk=d=>fs.existsSync(d)&&fs.readdirSync(d).forEach(f=>{const p=path.join(d,f);fs.statSync(p).isDirectory()?walk(p):/s-\d+\.json$/.test(f)&&Object.assign(s,JSON.parse(fs.readFileSync(p,'utf8')))});
-              walk('got');fs.writeFileSync('tools/archive-media-saved.json',JSON.stringify(s));console.log(Object.keys(s).length,'saved in all')"
+              const before=(()=>{try{return Object.keys(JSON.parse(fs.readFileSync('tools/archive-media-saved.json','utf8'))).length}catch(e){return 0}})();
+              walk('got');fs.writeFileSync('tools/archive-media-saved.json',JSON.stringify(s));
+              const P=JSON.parse(fs.readFileSync('tools/archive-media-pick.json','utf8')),left=P.filter(p=>!(p.id in s)).length;
+              console.log(Object.keys(s).length,'saved in all,',left,'left');fs.writeFileSync(process.env.RUNNER_TEMP+'/again',(left&&Object.keys(s).length>before)?'1':'0')"
             git add img/places img/logos tools/archive-media-saved.json
-            git diff --cached --quiet && exit 0
+            git diff --cached --quiet && break
             git commit -q -m "Place photos from the Internet Archive"
-            git push -q origin HEAD:main && exit 0
+            git push -q origin HEAD:main && break
             sleep 15
           done
-          exit 1
+          if [ "$(cat $RUNNER_TEMP/again)" = 1 ]; then gh api -X POST repos/${{ github.repository }}/actions/workflows/archive-media-save.yml/dispatches -f ref=main && echo "started the next round"; fi

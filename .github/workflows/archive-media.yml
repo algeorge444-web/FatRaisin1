@@ -10,6 +10,7 @@ on:
       - 'tools/archive-media-list.json'
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: archive-media
   cancel-in-progress: true
@@ -42,22 +43,27 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: parts
-      - name: Join the results and save them
+      - name: Join the results, save them, and keep going if places are left
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          node -e "
-            const fs=require('fs'),path=require('path');const out={};
-            const walk=d=>fs.readdirSync(d).forEach(f=>{const p=path.join(d,f);fs.statSync(p).isDirectory()?walk(p):Object.assign(out,JSON.parse(fs.readFileSync(p,'utf8')))});
-            walk('parts');fs.writeFileSync('tools/archive-media-result.json',JSON.stringify(out));console.log(Object.keys(out).length,'saved');"
           git config user.name "FatRaisin archive photos"
           git config user.email "actions@users.noreply.github.com"
           for try in 1 2 3; do
-            cp tools/archive-media-result.json "$RUNNER_TEMP/r.json"
             git fetch -q origin main && git reset -q --hard origin/main
-            cp "$RUNNER_TEMP/r.json" tools/archive-media-result.json
-            git add tools/archive-media-result.json
-            git diff --cached --quiet && exit 0
+            node -e "
+              const fs=require('fs'),path=require('path');let out={};try{out=JSON.parse(fs.readFileSync('tools/archive-media-result.json','utf8'))}catch(e){}
+              const before=Object.keys(out).length;
+              const walk=d=>fs.existsSync(d)&&fs.readdirSync(d).forEach(f=>{const p=path.join(d,f);fs.statSync(p).isDirectory()?walk(p):Object.assign(out,JSON.parse(fs.readFileSync(p,'utf8')))});
+              walk('parts');fs.writeFileSync('tools/archive-media-result.json',JSON.stringify(out));
+              const L=JSON.parse(fs.readFileSync('tools/archive-media-list.json','utf8')).filter(p=>!(p.id in out));
+              fs.writeFileSync('tools/archive-media-list.json',JSON.stringify(L));
+              const grew=Object.keys(out).length-before;console.log(grew,'looked up this run,',L.length,'left');
+              fs.writeFileSync(process.env.RUNNER_TEMP+'/again',(L.length&&grew>0)?'1':'0');"
+            git add tools/archive-media-result.json tools/archive-media-list.json
+            git diff --cached --quiet && break
             git commit -q -m "Archive photo candidates"
-            git push -q origin HEAD:main && exit 0
+            git push -q origin HEAD:main && break
             sleep 15
           done
-          exit 1
+          if [ "$(cat $RUNNER_TEMP/again)" = 1 ]; then gh api -X POST repos/${{ github.repository }}/actions/workflows/archive-media.yml/dispatches -f ref=main && echo "started the next round"; fi
