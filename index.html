@@ -1104,6 +1104,11 @@ button.gtk{cursor:pointer}button.gtk[aria-pressed="true"]{background:var(--accen
 .evplace select{width:100%;min-height:40px;border:1px dashed rgba(92,16,39,.22);border-radius:999px;background:transparent;color:var(--muted);padding:6px 14px 6px 36px;font:inherit;font-size:14px}
 .evplace.on select{border-style:solid;background:#5C1027;color:#F6E7C8;border-color:#5C1027}
 .evplace.on>.i{color:#E6C27A}
+/* iPhone Safari ignores left padding on its own dropdown style, so the text ran under the pin/magnifier icons: draw our own arrow instead */
+.evtop .evprov select,.evplace select{-webkit-appearance:none;appearance:none;padding-right:38px;background-repeat:no-repeat;background-position:right 14px center;background-size:12px 12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%235C1027' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5 6 1.8 9 4.5M3 7.5 6 10.2 9 7.5'/%3E%3C/svg%3E")}
+.evtop .evprov select{background-color:var(--surface)}
+.evplace.on select,:root[data-theme="dark"] .evtop .evprov select,:root[data-theme="dark"] .evplace select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23E6C27A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5 6 1.8 9 4.5M3 7.5 6 10.2 9 7.5'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .evtop .evprov select,:root:not([data-theme="light"]) .evplace select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23E6C27A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5 6 1.8 9 4.5M3 7.5 6 10.2 9 7.5'/%3E%3C/svg%3E")}}
 .calwrap{border:1px solid rgba(92,16,39,.08);border-radius:22px;box-shadow:0 10px 26px -18px rgba(60,8,24,.5);padding:16px 12px 12px;position:relative;overflow:hidden}
 .calwrap::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#A47424,#E6C27A 50%,#A47424)}
 .cal-head2 h2{color:var(--head)}.cal-head2 h2 span{color:#A47424;font-weight:500}
