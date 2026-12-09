@@ -2,7 +2,7 @@
 # for places whose live site has no usable picture or blocks automated checks. Runs on GitHub.
 # MODE=find (default): input tools/archive-media-list.json [{id,name,url,logo:0/1}] -> parts/m-<shard>.json
 #   {id:{ts, p:[[image url, small preview data-URI, w, h]], l:[image url, preview, w, h]}}  (previews are checked by eye)
-# MODE=save: input tools/archive-media-pick.json [{id, ts, u, kind:'p'|'l'}] -> img/places/<id>.jpg, img/logos/<id>.png
+# MODE=save: input tools/archive-media-pick.json [{id, ts, u, kind:'p'|'l'}] -> img/archive/<id>.jpg (NOT img/places: place-photos.mjs deletes img/places files the owner didn't choose), img/logos/<id>.png
 import json, io, os, re, sys, time, base64, html, urllib.request, urllib.parse
 from PIL import Image, ImageStat
 
@@ -135,7 +135,7 @@ def save():
     try: have = json.load(open('tools/archive-media-saved.json'))
     except Exception: have = {}
     mine = [p for k, p in enumerate(P) if k % N == SH and p['id'] not in have]
-    os.makedirs('img/places', exist_ok=True); os.makedirs('img/logos', exist_ok=True); os.makedirs('parts', exist_ok=True)
+    os.makedirs('img/archive', exist_ok=True); os.makedirs('img/logos', exist_ok=True); os.makedirs('parts', exist_ok=True)
     stop = time.time() + float(os.environ.get('SAVE_MINUTES', 100)) * 60
     done = {}
     for p in mine:
@@ -144,7 +144,7 @@ def save():
         if im is None: continue
         if p['kind'] == 'p':
             im = im.convert('RGB'); im.thumbnail((1200, 1200))
-            f = f"img/places/{p['id']}.jpg"; im.save(f, 'JPEG', quality=80, optimize=True)
+            f = f"img/archive/{p['id']}.jpg"; im.save(f, 'JPEG', quality=80, optimize=True)
         else:
             im = im.convert('RGBA'); im.thumbnail((500, 500))
             f = f"img/logos/{p['id']}.png"; im.save(f, 'PNG', optimize=True)

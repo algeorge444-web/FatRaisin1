@@ -1,6 +1,6 @@
 name: Save chosen place photos from the Internet Archive
 # Runs when tools/archive-media-pick.json changes (the pictures approved by eye), or by hand to finish the rest.
-# 8 parts each download their share from archive.org into img/places/<id>.jpg or img/logos/<id>.png;
+# 8 parts each download their share from archive.org into img/archive/<id>.jpg or img/logos/<id>.png;
 # the last job adds them to tools/archive-media-saved.json. Pictures already saved are skipped.
 on:
   workflow_dispatch:
@@ -34,7 +34,7 @@ jobs:
           name: save-part-${{ matrix.shard }}
           path: |
             parts/
-            img/places/
+            img/archive/
             img/logos/
           if-no-files-found: ignore
   commit:
@@ -54,9 +54,9 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           for try in 1 2 3; do
             git fetch -q origin main && git reset -q --hard origin/main
-            mkdir -p img/places img/logos
+            mkdir -p img/archive img/logos
             for d in got/*/; do
-              [ -d "$d/img/places" ] && cp -r "$d/img/places/." img/places/
+              [ -d "$d/img/archive" ] && cp -r "$d/img/archive/." img/archive/
               [ -d "$d/img/logos" ] && cp -r "$d/img/logos/." img/logos/
             done
             node -e "
@@ -66,7 +66,7 @@ jobs:
               walk('got');fs.writeFileSync('tools/archive-media-saved.json',JSON.stringify(s));
               const P=JSON.parse(fs.readFileSync('tools/archive-media-pick.json','utf8')),left=P.filter(p=>!(p.id in s)).length;
               console.log(Object.keys(s).length,'saved in all,',left,'left');fs.writeFileSync(process.env.RUNNER_TEMP+'/again',(left&&Object.keys(s).length>before)?'1':'0')"
-            git add img/places img/logos tools/archive-media-saved.json
+            git add img/archive img/logos tools/archive-media-saved.json
             git diff --cached --quiet && break
             git commit -q -m "Place photos from the Internet Archive"
             git push -q origin HEAD:main && break
