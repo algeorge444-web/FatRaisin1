@@ -1,0 +1,34 @@
+name: Check place photo links
+# Opens every place photo and logo link in place-media.js and lists the broken ones in tools/photo-linkcheck.json.
+# Changes no place data (broken ones are removed after a look). Runs by hand and on the 1st and 15th of each month.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 7 1,15 * *'
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/photo-linkcheck.mjs
+      - name: Save the result
+        run: |
+          git config user.name "FatRaisin photo check"
+          git config user.email "actions@users.noreply.github.com"
+          cp tools/photo-linkcheck.json "$RUNNER_TEMP/r.json"
+          for try in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp "$RUNNER_TEMP/r.json" tools/photo-linkcheck.json
+            git add tools/photo-linkcheck.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Photo link check"
+            git push -q origin HEAD:main && exit 0
+            sleep 15
+          done
+          exit 1
