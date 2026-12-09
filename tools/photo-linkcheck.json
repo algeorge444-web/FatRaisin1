@@ -1,0 +1,2042 @@
+{
+ "at": "2026-12-09T02:24:13.782Z",
+ "checked": 18581,
+ "broken": [
+  {
+   "name": "Ore Dock Brewing Co.",
+   "kind": "photo",
+   "url": "https://oredockbrewing.com/wp-content/uploads/2023/09/hero-1-2500x1370.jpg",
+   "why": "ENOTFOUND"
+  },
+  {
+   "name": "Samuel Adams Cincinnati Taproom",
+   "kind": "photo",
+   "url": "https://edge.sitecorecloud.io/bostonbeerc916d-bostonbeerda77-prod8a10-c798/media/images/social-thumbnail/samuel-adams/samuel-adams-home.jpg?h=630&iar=0&w=1200",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Cellar 1914",
+   "kind": "photo",
+   "url": "https://cellar1914.com/wp-content/uploads/2024/07/a1fa69_e44a3406bfa345e0a4d576cfffdecca7mv2-1.webp",
+   "why": "ERR_TLS_CERT_ALTNAME_INVALID"
+  },
+  {
+   "name": "Oyster Bay Brewing",
+   "kind": "photo",
+   "url": "https://oysterbaybrewing.com/cdn/shop/articles/newspress-collage-z984pxe6o-1784248293444_1024x1024.webp?v=1790787069",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Bell's Eccentric Café",
+   "kind": "photo",
+   "url": "https://bellsbeer.com/wp-content/uploads/2026/04/2H-OTH_CYT_Tour_SocialPosts_RD3-03-1080x675.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Water Street Brewery - Grafton",
+   "kind": "photo",
+   "url": "https://static.spotapps.co/web/waterstreetbrewery--com/custom/curbside_back.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Water Street Brewery - Lake County",
+   "kind": "photo",
+   "url": "https://static.spotapps.co/web/waterstreetbrewery--com/custom/curbside_back.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Water Street Brewery",
+   "kind": "photo",
+   "url": "https://static.spotapps.co/web/waterstreetbrewery--com/custom/curbside_back.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Nk’Mip Cellars",
+   "kind": "photo",
+   "url": "https://www.nkmipcellars.com/assets/images/contentblock/photos/about-1.jpg",
+   "why": "not a picture (text/html)"
+  },
+  {
+   "name": "Elephant Island Winery",
+   "kind": "photo",
+   "url": "https://elephantislandwine.com/wp-content/uploads/2021/07/EI-Select-MarkBurnhamphotography-19.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "LoveShack Libations",
+   "kind": "photo",
+   "url": "https://loveshacklibations.com/__static/92cd6d3cbfaf34f186da7a6f83fd248b/a-53-i7943.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Deer Creek Winery",
+   "kind": "photo",
+   "url": "https://deercreekwine.com/nitropack_static/XQoVwHAnOEACBojcAMMHtfFVdxXRtclA/assets/images/optimized/rev-76be745/deercreekwine.com/wp-content/uploads/2025/09/brooksestate39.webp",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Lakeview Wine Co.",
+   "kind": "photo",
+   "url": "https://www.lakeviewwineco.com/files/abbey.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Vasanti Estate Winery",
+   "kind": "photo",
+   "url": "https://cdn-ilbdkgl.nitrocdn.com/zGsUpSCIszVoSEzfkiQMRARvkqbuRLyv/assets/images/optimized/rev-dac6063/vasantiwines.com/wp-content/uploads/2026/10/DSCF8009-1.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Market Garden Brewpub",
+   "kind": "photo",
+   "url": "https://www.marketgardenbrewery.com/og-default.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Market Garden Brewery – Irishtown Bend Taproom",
+   "kind": "photo",
+   "url": "https://www.marketgardenbrewery.com/og-default.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "End of the Road Winery",
+   "kind": "photo",
+   "url": "https://endoftheroadwinerymi.com/x/cdn/?https://storage.googleapis.com/production-sitelio-v1-0-7/027/298027/JagUKZkh/5541fb82a67d4871a7ffd6f2b536c37a",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Konzelmann Estate Winery",
+   "kind": "photo",
+   "url": "https://konzelmannwines.com/images/8093541-1920.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Lehman's Farmhouse",
+   "kind": "photo",
+   "url": "https://www.lehmansfarmhouse.com/uploads/8/6/9/1/86915390/background-images/1667740159.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Rusty Nickel Brewing Co.",
+   "kind": "photo",
+   "url": "https://rustynickelbrewing.com/wp-content/uploads/2025/07/DJI_20240608200952_0153_D.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Evolve Sparkling House",
+   "kind": "photo",
+   "url": "https://www.timewines.ca/wp-content/uploads/2026/07/Meet-in-Penticton-June-2026-Drone-e1791695177688.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Laughing Stock Vineyards",
+   "kind": "photo",
+   "url": "https://www.laughingstock.ca/assets/20th/assets/images/LFNG-landing-page_DINNER_bkrnd.png",
+   "why": "not a picture (text/html)"
+  },
+  {
+   "name": "Brass Ring Brewing",
+   "kind": "photo",
+   "url": "https://brassringbrewing.com/x/cdn/?https://storage.googleapis.com/wzukusers/user-26404852/images/5d3ca37bc3024UGY2V7A/20180108_155718.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Deer Creek Winery – Uniontown",
+   "kind": "photo",
+   "url": "https://deercreekwine.com/nitropack_static/XQoVwHAnOEACBojcAMMHtfFVdxXRtclA/assets/images/optimized/rev-76be745/deercreekwine.com/wp-content/uploads/2025/09/brooksestate39.webp",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "THEO Vineyard",
+   "kind": "photo",
+   "url": "https://theovineyard.com/wp-content/uploads/2025/01/dji_fly_20250612_174440_53_1749764709147_photo_optimized-e1749773884367.jpeg?w=1024",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Jackson Purchase Distillery",
+   "kind": "photo",
+   "url": "https://jacksonpurchasedistillery.com/wp-content/uploads/2025/12/water-1000px.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Brooklyn Brewery",
+   "kind": "photo",
+   "url": "https://brooklynbrewery.com/wp-content/uploads/2022/11/age-gate.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Salt Creek Winery Tasting Room",
+   "kind": "photo",
+   "url": "https://saltcreekwinery.com/uploads/3/4/1/3/34132621/published/freetown-winery.jpg?1767366728",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Samuel Adams Boston Brewery - Jamaica Plain",
+   "kind": "photo",
+   "url": "https://edge.sitecorecloud.io/bostonbeerc916d-bostonbeerda77-prod8a10-c798/media/images/social-thumbnail/samuel-adams/samuel-adams-home.jpg?h=630&iar=0&w=1200",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Fitzpatrick Family Vineyards",
+   "kind": "photo",
+   "url": "https://www.fitzwine.com/assets/images/contentblock/photos/vineyard-shot-large.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Stoneman Brewery",
+   "kind": "photo",
+   "url": "https://growbeer.com/rails/active_storage/disk/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaDdDVG9JYTJWNVNTSWhlR2htY1c5dGJHbzVhalJuWW13d09HRnhaM0J4WXpKblpHYzNad1k2QmtWVU9oQmthWE53YjNOcGRHbHZia2tpUVdsdWJHbHVaVHNnWm1sc1pXNWhiV1U5SW1OaGNIQnBibWN1Y0c1bklqc2dabWxzWlc1aGJXVXFQVlZVUmkwNEp5ZGpZWEJ3YVc1bkxuQnVad1k3QmxRNkVXTnZiblJsYm5SZmRIbHdaVWtpRG1sdFlXZGxMM0J1WndZN0JsUTZFWE5sY25acFkyVmZibUZ0WlRvS2JHOWpZV3c9IiwiZXhwIjoiMjAyNi0xMS0wOVQwMzozNTozMi44NjdaIiwicHVyIjoiYmxvYl9rZXkifX0=--d76cea1120bb1252ef3f66bf610cf6e4b98ab0e4/capping.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Deer Creek Winery at Millcreek Mall Complex",
+   "kind": "photo",
+   "url": "https://deercreekwine.com/nitropack_static/XQoVwHAnOEACBojcAMMHtfFVdxXRtclA/assets/images/optimized/rev-76be745/deercreekwine.com/wp-content/uploads/2025/09/brooksestate39.webp",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Sylvan Brewing",
+   "kind": "photo",
+   "url": "https://sylvan.blob.core.windows.net/website-media/965dca2be6c14b1db1c3d431b44b52ed.webp",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Three Notch'd Craft Kitchen and Brewery - Roanoke",
+   "kind": "photo",
+   "url": "https://threenotchdbrewing.com/cdn/shop/files/social_share_1200x1200.jpg?v=1662998328",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Three Notch'd Craft Kitchen",
+   "kind": "photo",
+   "url": "https://threenotchdbrewing.com/cdn/shop/files/social_share_1200x1200.jpg?v=1662998328",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "LTD Brewing Co.",
+   "kind": "photo",
+   "url": "https://ltdbrewing.com/mt-content/uploads/2016/04/thumbnails/wood-tap-handles_l_1200x800.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Three Notch'd Craft Kitchen & Brewery",
+   "kind": "photo",
+   "url": "https://threenotchdbrewing.com/cdn/shop/files/social_share_1200x1200.jpg?v=1662998328",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Three Notch'd Brewing Company",
+   "kind": "photo",
+   "url": "https://threenotchdbrewing.com/cdn/shop/files/social_share_1200x1200.jpg?v=1662998328",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Three Notch'd Brewing Company - Valley Collab House",
+   "kind": "photo",
+   "url": "https://threenotchdbrewing.com/cdn/shop/files/social_share_1200x1200.jpg?v=1662998328",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Wind Vineyards",
+   "kind": "photo",
+   "url": "https://i0.wp.com/windvineyards.com/wp-content/uploads/2022/10/sunflowers-front-of-building.jpg",
+   "why": "HTTP 400"
+  },
+  {
+   "name": "Flying Aces",
+   "kind": "photo",
+   "url": "https://flyingacefarm.com/wp-content/uploads/2021/10/2507_image_249235232_411068353972128_2141749646596428352_n.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Two Blokes Brewing",
+   "kind": "photo",
+   "url": "https://cdn1.twoblokesbrewing.com/pbc_1433481174/pq446djcj5kul7k/home_hero_mtp_cmiw35z7aw.jpg",
+   "why": "ENOTFOUND"
+  },
+  {
+   "name": "Bear Creek Wine Company and Brewery",
+   "kind": "photo",
+   "url": "https://bearcreekwinecompany.com/wp-content/uploads/2023/05/1_IMG_0420.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Muse Vineyards",
+   "kind": "photo",
+   "url": "https://musevineyards.com/wp-content/uploads/2025/05/Vineyard-Air-1024x576.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "The Star Spangled Brewing Co.",
+   "kind": "photo",
+   "url": "https://www.starspangledbrewingco.com/uploads/8/1/8/8/81880520/published/494371539-1197760895693587-8073846598750106908-n.jpg?1761937083",
+   "why": "not a picture (text/html)"
+  },
+  {
+   "name": "Star Spangled Brewing Company",
+   "kind": "photo",
+   "url": "https://www.starspangledbrewingco.com/uploads/8/1/8/8/81880520/published/494371539-1197760895693587-8073846598750106908-n.jpg?1761937083",
+   "why": "not a picture (text/html)"
+  },
+  {
+   "name": "Woodwright Brewing Company",
+   "kind": "photo",
+   "url": "https://woodwrightbrewing.com/wp-content/uploads/2018/09/Woodwright-Front.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Samuel Adams",
+   "kind": "photo",
+   "url": "https://edge.sitecorecloud.io/bostonbeerc916d-bostonbeerda77-prod8a10-c798/media/images/social-thumbnail/samuel-adams/samuel-adams-home.jpg?h=630&iar=0&w=1200",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Barnhouse Brewery",
+   "kind": "photo",
+   "url": "https://barnhousebrewery.com/Images/TastingRoomView.jpg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Crooked Thumb Brewery",
+   "kind": "photo",
+   "url": "https://crookedthumbbrew.com/wordpress/wp-content/uploads/2023/09/Crooked-Thumb-Beer-Garden-4-of-4-1012x675.jpg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "J. Scott Cellars",
+   "kind": "photo",
+   "url": "https://www.jscottcellars.com/assets/images/contentblock/photos/JScott-2-ZOJFBJ.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Caldera Tap House",
+   "kind": "photo",
+   "url": "https://cdn.calderabrewing.com/wp-content/uploads/2026/09/caldera-building-1200-1200x628.jpg",
+   "why": "ENOTFOUND"
+  },
+  {
+   "name": "Caldera Brewery & Restaurant",
+   "kind": "photo",
+   "url": "https://cdn.calderabrewing.com/wp-content/uploads/2026/06/caldera-restaurant-1200x628.jpg",
+   "why": "ENOTFOUND"
+  },
+  {
+   "name": "Chatham Cider Works",
+   "kind": "photo",
+   "url": "https://chathamcider.com/uploads/sites/chathamcidercom/20261109/an-de-lie-ge-mai-si-tan-xing-yun-yu-mei-xi-bing-jian-sui-yue-yi-ji-fei-su-fa-zhan-de-shi-dai-ji-yu-thumb.webp",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Nelson's Green Brier Distillery",
+   "kind": "photo",
+   "url": "https://greenbrierdistillery.com/cdn/shop/files/NGBD_-_Exteriors_06_600x600@2x.jpg?v=1750089962",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Becker Vineyard",
+   "kind": "photo",
+   "url": "https://www.beckerwine.com/wp-content/uploads/bb-plugin/cache/IMG_0562-1024x612-landscape.jpg",
+   "why": "not a picture (text/html)"
+  },
+  {
+   "name": "Elysian Brewing Company",
+   "kind": "photo",
+   "url": "https://www.elysianbrewing.com/sites/default/files/opengraph/ogimage.jpg",
+   "why": "HTTP 409"
+  },
+  {
+   "name": "Elysian Capitol Hill Brewery",
+   "kind": "photo",
+   "url": "https://www.elysianbrewing.com/sites/default/files/opengraph/ogimage.jpg",
+   "why": "HTTP 409"
+  },
+  {
+   "name": "Moonshot Brewing",
+   "kind": "photo",
+   "url": "https://moonshotbrewing.com/wp-content/uploads/2019/12/Moonshot.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Ashtown Brewing Co.",
+   "kind": "photo",
+   "url": "https://ashtownbrewing.com/wp-content/uploads/2024/09/IMG_7216-1-scaled.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Lagana Cellars",
+   "kind": "photo",
+   "url": "https://laganacellars.com/wp-content/uploads/2021/05/Eritage-Banner.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Moonshot Brewing Pub at the Park",
+   "kind": "photo",
+   "url": "https://moonshotbrewing.com/wp-content/uploads/2019/12/Moonshot.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Storm King Distilling Co.",
+   "kind": "photo",
+   "url": "https://www.stormkingdistilling.com/wp-content/uploads/2019/10/20191022_122228-1280x607.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Chainline Station",
+   "kind": "photo",
+   "url": "https://chainlinebrewing.com/wp-content/uploads/2022/08/MG_0504-scaled.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Lagrioth Winery",
+   "kind": "photo",
+   "url": "https://chelanvalleyfarms.com/wp-content/uploads/2021/09/rose-gather.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Rowdy's Brew Co.",
+   "kind": "photo",
+   "url": "https://rowdysbrewco.com/wp-content/uploads/2016/11/IMG_4594.jpg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Lightpost Winery",
+   "kind": "photo",
+   "url": "https://www.lightpostwinery.com/assets/images/contentblock/photos/Vineyard.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Francis Ford Coppola Winery",
+   "kind": "photo",
+   "url": "https://www.francisfordcoppolawinery.com/wp-content/uploads/2025/11/ffcw-visit-hero-01.jpg",
+   "why": "HTTP 400"
+  },
+  {
+   "name": "Adelaida Vineyards & Winery",
+   "kind": "photo",
+   "url": "https://www.adelaida.com/assets/images/contentblock/photos/Slider_3_3.13.19.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Henderson Brewing Co.",
+   "kind": "photo",
+   "url": "https://shophendersonbrewing.com/cdn/shop/files/Henderson_Brewing_-_Taproom_-_03.jpg?crop=center&height=1200&v=1742876549&width=1200",
+   "why": "not a picture (text/html)"
+  },
+  {
+   "name": "Palmaz Vineyards",
+   "kind": "photo",
+   "url": "https://palmazvineyards.com/content/images/vineyard-background.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Medlock Ames",
+   "kind": "photo",
+   "url": "https://www.medlockames.com/assets/images/contentblock/photos/medlock_dinner_landscape-6-SGMBUS.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "VJB Vineyards & Cellars",
+   "kind": "photo",
+   "url": "https://vjbcellars.com/wp-content/uploads/2025/12/VJB-slide-02.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Gekkeikan Sake",
+   "kind": "photo",
+   "url": "https://us.gekkeikan.com/wp-content/uploads/2024/09/pond-garden-map-scaled.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Hope & Grace Wines, Napa Valley",
+   "kind": "photo",
+   "url": "https://www.hopeandgracewines.com/wp-content/uploads/2026/09/VineyardRow-WADQIE.webp",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Cedar View Winery",
+   "kind": "photo",
+   "url": "https://www.cedarviewwinery.com/uploads/1/1/5/3/115375813/background-images/1366250879.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Second Rodeo Brewing",
+   "kind": "photo",
+   "url": "https://cdn-ilcenkn.nitrocdn.com/EmoLsBiHoGkuhHDICxdnjcTDHFkASiOd/assets/images/optimized/rev-32fb21a/secondrodeobrewing.com/wp-content/uploads/sites/2/2025/07/iStock-1689726941-1024x736.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Ten Acre Winery",
+   "kind": "photo",
+   "url": "https://www.tenacrewinery.com/assets/images/contentblock/photos/taw-1-CAPZOZ-mobile.jpg",
+   "why": "not a picture (text/html)"
+  },
+  {
+   "name": "Lochiel Brewing",
+   "kind": "photo",
+   "url": "https://lochielbrewing.com/wp-content/uploads/2019/12/0411191157a_HDR-scaled.jpg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Weinhof Winery",
+   "kind": "photo",
+   "url": "https://weinhofwinery.com/images/29465294-1920.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "West Mountain Brewing Co",
+   "kind": "photo",
+   "url": "https://mountainstatebrewing.com/templates/yootheme/cache/fe/2ecSCro7QbesmAYFzoc3_Screenshot%202023-03-02%20at%202.13.25%20PM-fea1f2fa.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Abettor Brewing Company",
+   "kind": "photo",
+   "url": "https://abettorbeer.com/wp-content/uploads/2023/12/399683811_874706664659851_1240503780598718835_n.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Maggie Mae's",
+   "kind": "photo",
+   "url": "https://www.maggiemaesnewpaltz.com/uploads/1/0/6/1/10617309/315477606-519074380275771-7087898205646906692-n.jpeg",
+   "why": "ECONNREFUSED"
+  },
+  {
+   "name": "Deer Creek Winery – Pittsburgh",
+   "kind": "photo",
+   "url": "https://deercreekwine.com/nitropack_static/XQoVwHAnOEACBojcAMMHtfFVdxXRtclA/assets/images/optimized/rev-4ebcac2/deercreekwine.com/wp-content/uploads/2025/09/brooksestate39.webp",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Carlson Vineyards Winery",
+   "kind": "photo",
+   "url": "https://www.carlsonvineyards.com/assets/new/Corks%20with%20Bottles.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Di Stasio Vineyards and Wines",
+   "kind": "photo",
+   "url": "https://www.distasiovineyards.com/assets/images/contentblock/photos/desktop2.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Elevee Winegrowers",
+   "kind": "photo",
+   "url": "https://www.eleveewines.com/assets/client/Image/TastingRoomSunset0623261.jpeg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Twelve Guns Brewing",
+   "kind": "photo",
+   "url": "https://www.twelvegunsbrewing.com/indeximage/weixintupian_20260924150227_509_33.jpg",
+   "why": "HTTP 500"
+  },
+  {
+   "name": "Mountain State Brewing Co.",
+   "kind": "photo",
+   "url": "https://mountainstatebrewing.com/templates/yootheme/cache/fe/2ecSCro7QbesmAYFzoc3_Screenshot%202023-03-02%20at%202.13.25%20PM-fea1f2fa.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Deer Creek Winery, Hermitage",
+   "kind": "photo",
+   "url": "https://deercreekwine.com/nitropack_static/XQoVwHAnOEACBojcAMMHtfFVdxXRtclA/assets/images/optimized/rev-4ebcac2/deercreekwine.com/wp-content/uploads/2025/09/brooksestate39.webp",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Mountain State Brewing Co – Bridgeport",
+   "kind": "photo",
+   "url": "https://mountainstatebrewing.com/templates/yootheme/cache/fe/2ecSCro7QbesmAYFzoc3_Screenshot%202023-03-02%20at%202.13.25%20PM-fea1f2fa.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Mountain State Brewing",
+   "kind": "photo",
+   "url": "https://mountainstatebrewing.com/templates/yootheme/cache/fe/2ecSCro7QbesmAYFzoc3_Screenshot%202023-03-02%20at%202.13.25%20PM-fea1f2fa.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Superior Lakes Mead, Wine and Cider",
+   "kind": "photo",
+   "url": "https://superiorlakes.com/wp-content/uploads/2013/01/feature4-2000x925.jpg",
+   "why": "DEPTH_ZERO_SELF_SIGNED_CERT"
+  },
+  {
+   "name": "Torch Lake Cellars",
+   "kind": "photo",
+   "url": "https://torchlakecellars.com/wp-content/uploads/2018/06/14409847_1764970797094205_4245757629577256195_o.jpg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Green Bird Organic Cellars & Farm",
+   "kind": "photo",
+   "url": "https://greenbirdcellars.com/img/hero1.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Sandbanks Estate Winery",
+   "kind": "photo",
+   "url": "https://www.sandbankswinery.com:443/assets/images/lifestyle-gazebo_2.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Lydian Stone Brewery",
+   "kind": "photo",
+   "url": "https://lydianstonebrewing.com/assets/home1.jpg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Bella Rose Vineyard & Winery",
+   "kind": "photo",
+   "url": "https://bellarosewinery.com/var/m_2/24/241/72798/838087-IMG_0718-6512b.w1024.JPG",
+   "why": "ERR_TLS_CERT_ALTNAME_INVALID"
+  },
+  {
+   "name": "District 1 Brewing Company",
+   "kind": "photo",
+   "url": "https://district1brewing.com/mt-content/uploads/2020/01/glassware.jpg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Red Hawk Brewing",
+   "kind": "photo",
+   "url": "https://www.redhawkbrewing.com/publishImages/index~~element32.jpg",
+   "why": "ERR_TLS_CERT_ALTNAME_INVALID"
+  },
+  {
+   "name": "Community Beer Works",
+   "kind": "photo",
+   "url": "https://communitybeerworks.com/renderings/3.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "DNA Vintners",
+   "kind": "photo",
+   "url": "https://dnavintners.com/images/1229front3.jpg",
+   "why": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE"
+  },
+  {
+   "name": "Coastline Brewing Company",
+   "kind": "photo",
+   "url": "https://cdn-eoeeh.nitrocdn.com/gfHzMpUbLoMBXxgGIAsAyHxTqsmHeydG/assets/images/optimized/rev-8e23f77/coastlinebrewingco.com/wp-content/uploads/2022/03/Best-beer-in-CT.jpeg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Alaro Craft Brewery",
+   "kind": "photo",
+   "url": "https://alarobrewing.com/wp-content/uploads/2025/05/Screenshot-2025-05-28-at-12.06.39-PM.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Mumm Napa",
+   "kind": "photo",
+   "url": "https://cdn-ileodbl.nitrocdn.com/CRLAfNcbqaTBFrFGENjeFRfGyTAEMyHx/assets/images/optimized/rev-bd4601f/www.mummnapa.com/wp-content/uploads/2024/09/Sparkling-Pinot-Noir-lifestyle-image-1050x0.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Bandon Rain",
+   "kind": "photo",
+   "url": "http://bandonrain.com/wp-content/uploads/2025/07/Untitled-design-1.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "O'Farrell Country Vineyards",
+   "kind": "photo",
+   "url": "https://www.ofarrellvineyard.com/DSC_4259_800x392.jpg",
+   "why": "ERR_TLS_CERT_ALTNAME_INVALID"
+  },
+  {
+   "name": "Village Brewing Company",
+   "kind": "photo",
+   "url": "https://www.villagebrewing.com/wp-content/uploads/2024/03/Screenshot-2024-03-12-092355.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Main Channel Brewing",
+   "kind": "photo",
+   "url": "https://mainchannelbrewing.com/wp-content/uploads/2025/04/MC-Featured.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Post Vineyard",
+   "kind": "photo",
+   "url": "https://postwinery.com/wp-content/uploads/2020/09/POST-restaurant-wine-1501×901.jpg",
+   "why": "ERR_SSL_WRONG_VERSION_NUMBER"
+  },
+  {
+   "name": "Silvestri Vineyards",
+   "kind": "photo",
+   "url": "https://www.silvestrivineyards.com/webart/slideshows/5.jpg",
+   "why": "HTTP 406"
+  },
+  {
+   "name": "Castelli Vineyards",
+   "kind": "photo",
+   "url": "https://castellivineyards.com/img/homeBackgroundGrapes.jpg",
+   "why": "ECONNREFUSED"
+  },
+  {
+   "name": "Vierra Anthony Dairy",
+   "kind": "photo",
+   "url": "https://www.vierradairy.com/wp-content/uploads/2025/01/vierra-hat.jpg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "The Wine Experience",
+   "kind": "photo",
+   "url": "https://www.wineexperience.org/webart/image-main.jpg",
+   "why": "HTTP 406"
+  },
+  {
+   "name": "Tipsy Afternoon Vineyards and Winery",
+   "kind": "photo",
+   "url": "https://www.tipsyafternoon.net/wp-content/uploads/2020/07/fullsizeoutput_9a1.jpeg",
+   "why": "ECONNREFUSED"
+  },
+  {
+   "name": "El Dorado Brewing Company",
+   "kind": "photo",
+   "url": "https://eldobrewing.com/images/bar_1-e1468278987233-1024x768.jpg",
+   "why": "ECONNREFUSED"
+  },
+  {
+   "name": "Bike Dog Brewing",
+   "kind": "photo",
+   "url": "https://i0.wp.com/bikedogbrewing.com/wp-content/uploads/2026/03/EAST-SAC-MENU-1-scaled.png?resize=2048%2C1152&ssl=1",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Paradox Beer Company",
+   "kind": "photo",
+   "url": "https://paradoxbeercompany.com/imagery/slideshow/paradox_slide_beer_cherryshade.jpg",
+   "why": "ERR_TLS_CERT_ALTNAME_INVALID"
+  },
+  {
+   "name": "Pearlessence Vineyard Inn",
+   "kind": "photo",
+   "url": "https://pearlessenceinn.com/images/home-slider/02-field.jpg",
+   "why": "ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR"
+  },
+  {
+   "name": "J Fargo's Family Dining and Micro Brewery",
+   "kind": "photo",
+   "url": "https://jfargos.com/web/wp-content/uploads/2022/05/fb-jfargos.jpg",
+   "why": "ERR_TLS_CERT_ALTNAME_INVALID"
+  },
+  {
+   "name": "Industry Brewing",
+   "kind": "photo",
+   "url": "https://www.industrybrew.com/wp-content/themes/industry-home/images/slider.jpg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Dorner Family Vineyard",
+   "kind": "photo",
+   "url": "https://dornerfamilyvineyard.com/wp-content/uploads/Dorner_Family_Vineyard_Tehachapi_CA-riesling-2013.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Gray Pine Winery",
+   "kind": "photo",
+   "url": "https://graypinewinery.com/2010_summer_11.JPG",
+   "why": "ECONNRESET"
+  },
+  {
+   "name": "Sandhills Brewing",
+   "kind": "photo",
+   "url": "https://sandhillsbrewing.com/wp-content/uploads/2024/01/IMG_0446-2048x1536.jpg",
+   "why": "HTTP 410"
+  },
+  {
+   "name": "Sandhills Brewing KC",
+   "kind": "photo",
+   "url": "https://sandhillsbrewing.com/wp-content/uploads/2024/01/IMG_0446-2048x1536.jpg",
+   "why": "HTTP 410"
+  },
+  {
+   "name": "Fox Ridge Winery",
+   "kind": "photo",
+   "url": "https://www.foxridgewine.com/Sites/99/image/buildingphoto.jpg",
+   "why": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
+  },
+  {
+   "name": "Apocalypse Brew Works",
+   "kind": "photo",
+   "url": "https://apocalypsebrewworks.com/wp-content/uploads/2020/08/cropped-ABW-outside-with-fence-sm-1.jpg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Bartlett Maine Estate Winery and Distillery",
+   "kind": "photo",
+   "url": "https://bartlettwinery.com/img/bartletthome2.jpg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Finback Brewery",
+   "kind": "photo",
+   "url": "https://freight.cargo.site/w/1000/i/P3025991278507494991807237017991/screenshot-1945940081.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Good-Rich Brewery & Tap Room",
+   "kind": "photo",
+   "url": "https://goodrichbrew.com/skin/cover/goodrichbrewcom/about-94.webp",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Storm Brewing – Flora",
+   "kind": "photo",
+   "url": "https://thestormisbrewing.com/__static/production-domaincom-4/394/1859394/ezYiU8FP/8de5d7cad46d4ce7a1f965e7006070d6",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Eden Oaks Vineyard",
+   "kind": "photo",
+   "url": "https://www.edenoaksvineyard.com/wp-content/uploads/2021/06/eden-oaks-vineyard-campground-eden-oaks-vineyard-campground-2.jpg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Harbinger Beer Company",
+   "kind": "photo",
+   "url": "https://harbingerbeer.com/wp-content/uploads/2020/08/sign-rotated-e1598028197619.jpg",
+   "why": "ERR_TLS_CERT_ALTNAME_INVALID"
+  },
+  {
+   "name": "Vineyards at Hickory Hill",
+   "kind": "photo",
+   "url": "https://www.vineyardsathh.com/__static/jdj5jdewjddfcetytdq1afjubut4c3e3/20260827_093935-1-1.jpg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Heritage Wine Cellars",
+   "kind": "photo",
+   "url": "https://www.pawinecellar.com/wp-content/uploads/2020/06/custom-bottles.jpg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Marks Ridge Winery",
+   "kind": "photo",
+   "url": "https://marksridge.com/library/page/golden-vines2web.jpg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Burrville Cider Mill",
+   "kind": "photo",
+   "url": "https://burrvillecidermill.com/__static/bc3f0431939956ddcfd4447f16b0880d/cidermill-falls.jpg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Galen Glen Winery",
+   "kind": "photo",
+   "url": "https://www.galenglen.com/wp-content/uploads/2025/03/hero-2.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Northfield Vineyards",
+   "kind": "photo",
+   "url": "https://northfieldvineyards.com/_images/_DSC6240Final2600.jpg",
+   "why": "ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR"
+  },
+  {
+   "name": "Swing On Brewing Company",
+   "kind": "photo",
+   "url": "https://swingonbrewing.com/assets/img/dbl_rainbow_hdr.jpg",
+   "why": "ERR_SSL_SSL/TLS_ALERT_HANDSHAKE_FAILURE"
+  },
+  {
+   "name": "Mineral Brewing",
+   "kind": "photo",
+   "url": "https://mineral.beer/images/Mineral-Brewing-Grand-Opening-Facebok-Event-1920x1005.jpg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "White Heron Cellars",
+   "kind": "photo",
+   "url": "https://whiteheronwine.com/pictures/mariposalillies2013.JPG",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Humble Hill Winery",
+   "kind": "photo",
+   "url": "https://humblehillwinery.com/assets/asset-1620584686955.png?v=0.15255400668309482",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Sumner Crest Winery",
+   "kind": "photo",
+   "url": "https://www.sumnercrestwinery.com/__static/jdj5jdewjdgvrhjkrwvwsenvedbqq1za/SCW.jpg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Broomtail Craft Brewery",
+   "kind": "photo",
+   "url": "https://static3.mysiteserver.net/Images/broomtailbrewing/site/images/universal/mission.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Heisen House Vineyards",
+   "kind": "photo",
+   "url": "https://heisenhousevineyards.com/__static/b069afeaaef19e7b08b103f3a040fe46/images-unsplash-com.jpeg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Catalina Brewing Company",
+   "kind": "photo",
+   "url": "https://www.catalinabrewingco.com/wp-content/uploads/2020/03/CBC-Sunset-Website-BG.jpg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Mountain State Brewing Co",
+   "kind": "photo",
+   "url": "https://mountainstatebrewing.com/templates/yootheme/cache/fe/2ecSCro7QbesmAYFzoc3_Screenshot%202023-03-02%20at%202.13.25%20PM-fea1f2fa.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Outer Planet Craft Brewing",
+   "kind": "photo",
+   "url": "https://outer-planet-brewing.evolutionary-eyes.com/images/taproom-exterior.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Willow Mountain Winery",
+   "kind": "photo",
+   "url": "https://willowmountainwinery.com/wp-content/uploads/winecheers_1b.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Travis' Vineyard",
+   "kind": "photo",
+   "url": "https://travisvineyard.com/Favorite.jpg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Ragtime Tavern Seafood and Grill",
+   "kind": "photo",
+   "url": "https://www.ragtimetavern.com/content/v1/59c145c329f1871d5e422539/1505851106933-6BQWL3TXBVJQGK73UNWN/RB_RB_Shrimp-N-Grits-300dpi_9876.jpg",
+   "why": "not a picture (text/html)"
+  },
+  {
+   "name": "Dew Point Brewing Company",
+   "kind": "photo",
+   "url": "https://cdn.simpletix.com/fab4043f-287a-4a19-9a97-04cc1488e038/shows/888/GermanDinner2.png",
+   "why": "not a picture (.png)"
+  },
+  {
+   "name": "Bell's Comstock Brewery",
+   "kind": "logo",
+   "url": "https://bellsbeer.com/wp-content/uploads/2021/11/Bells_Logo.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Crooked Tongue Brewing",
+   "kind": "logo",
+   "url": "http://crookedtonguebrewing.com/images/header-logo-text.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Mad Moon Cider Taproom",
+   "kind": "logo",
+   "url": "https://madmooncider.com/wp-content/uploads/2019/11/mm-logo@2x.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Storehouse Winery",
+   "kind": "logo",
+   "url": "https://www.storehousewinery.ca/uploads/b/7a82cd20-aba4-11eb-a9a9-4794b63b0def/icon_180x180_ios.png?width=180",
+   "why": "not a picture (text/html)"
+  },
+  {
+   "name": "Community Beer Works",
+   "kind": "logo",
+   "url": "https://communitybeerworks.com/favicon_io/apple-touch-icon.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Bièrerie Shelton",
+   "kind": "logo",
+   "url": "https://biererieshelton.com/apple-touch-icon.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Village Brewing Company",
+   "kind": "logo",
+   "url": "https://www.villagebrewing.com/wp-content/uploads/2019/02/Village-brewing-company-Logo-240.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Privateer Rum Distillery",
+   "kind": "logo",
+   "url": "https://privateerrum.com/wp-content/uploads/2017/10/Ship-Logo.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Silver Sage Winery",
+   "kind": "photo",
+   "url": "https://silversagewinery.com/wp-content/uploads/2014/12/silver-sage.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Coastline Brewing Company",
+   "kind": "logo",
+   "url": "https://cdn-eoeeh.nitrocdn.com/gfHzMpUbLoMBXxgGIAsAyHxTqsmHeydG/assets/images/optimized/rev-184b344/coastlinebrewingco.com/wp-content/uploads/2020/02/coastline-logo-trans-1-300x300.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Silver Bluff Brewing Company",
+   "kind": "logo",
+   "url": "https://cdn-jmkij.nitrocdn.com/FmDKSIEJPtscGPmSNJFikWxbaeYMiOJV/assets/images/optimized/rev-cb46dda/silverbluff.com/wp-content/uploads/2018/08/logo.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Sabbath Brewing",
+   "kind": "logo",
+   "url": "https://www.sabbathbrewing.com/uploads/b/3c2bb5b0-4328-11eb-a0c4-4b21137b39ea/icon_180x180_ios_width-180.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Sugarlands Distilling Company",
+   "kind": "logo",
+   "url": "https://www.sugarlands.com/wp-content/uploads/2022/09/sdc-logo.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Currahee Winery",
+   "kind": "logo",
+   "url": "https://www.curraheevineyards.com/apple-touch-icon.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Eunice Chiweshe Goldstein Winery",
+   "kind": "logo",
+   "url": "http://www.eunicechiweshegoldsteinwinery.com/uploads/1/2/0/5/120548852/cosmopolitan-best-charitable-award-1-25-22-x-1-25-22-2_orig.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Barking Frog Winery",
+   "kind": "logo",
+   "url": "https://barkingfrogwinery.com/assets/images/barking-frog-logo-transp-151x250.png",
+   "why": "ERR_TLS_CERT_ALTNAME_INVALID"
+  },
+  {
+   "name": "Outer Planet Craft Brewing",
+   "kind": "logo",
+   "url": "https://www.outerplanetbrewing.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Flogo.18apwoat_w_l6.png&w=384&q=75",
+   "why": "HTTP 400"
+  },
+  {
+   "name": "Silver Sage Winery",
+   "kind": "logo",
+   "url": "https://silversagewinery.com/wp-content/uploads/2014/12/logo.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Zenaida Cellars",
+   "kind": "logo",
+   "url": "https://www.zenaidacellars.com/wp-content/themes/zenaida/images/logo.png",
+   "why": "HTTP 400"
+  },
+  {
+   "name": "Calera Wine Company",
+   "kind": "logo",
+   "url": "https://www.calerawine.com/logos/calera-splash.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Napa Wine Company",
+   "kind": "logo",
+   "url": "https://napawineco.com/resources/img/cclogo.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Bella Luna Estate Winery",
+   "kind": "logo",
+   "url": "https://cdn-ilafial.nitrocdn.com/CfEjMdlKOerzurGcPCVmmbImEAHLKsmT/assets/images/optimized/rev-bb48eed/bellalunawine.com/wp-content/uploads/2022/07/Bella-Luna-Logo-WHITE.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "The Vineyard House Wine Estate",
+   "kind": "logo",
+   "url": "https://napavineyardhouse.com/wp-content/uploads/2023/12/amb98802.webp",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Napa Cellars",
+   "kind": "logo",
+   "url": "https://cdn-ileodbn.nitrocdn.com/aTtmIdOKYRWMQzlJGEdYgkCiiFRBErle/assets/images/optimized/rev-a39fc4f/www.napacellars.com/wp-content/uploads/2024/08/logo_header_dark@v2_2x.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Mumm Napa",
+   "kind": "logo",
+   "url": "https://cdn-ileodbl.nitrocdn.com/CRLAfNcbqaTBFrFGENjeFRfGyTAEMyHx/assets/images/optimized/rev-240366e/www.mummnapa.com/wp-content/uploads/2024/05/cropped-mp-favicon-180x180.webp",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Alaro Craft Brewery",
+   "kind": "logo",
+   "url": "https://alarobrewing.com/wp-content/uploads/2024/07/Forbes-logo-768x432.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Wellington Cellars",
+   "kind": "logo",
+   "url": "https://wellingtoncellars.com/wp-content/uploads/2022/12/logo-full.webp",
+   "why": "not a picture (text/html)"
+  },
+  {
+   "name": "Stama Winery",
+   "kind": "logo",
+   "url": "https://stamawinery.com/wp-content/uploads/2025/12/StamaChainLogo2.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Merlo Family Vineyards",
+   "kind": "logo",
+   "url": "https://merlovineyards.com/wp-content/uploads/2023/03/Logo-2024.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Shred Beer Company",
+   "kind": "logo",
+   "url": "https://shredbeercompany.com/wp-content/uploads/2025/03/Primary-positive.webp",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "LogOff Brewing",
+   "kind": "logo",
+   "url": "https://logoffbrewing.com/wp-content/uploads/2019/02/Text-White-Solid-transparent.png",
+   "why": "HTTP 410"
+  },
+  {
+   "name": "Four Peaks Wilson",
+   "kind": "logo",
+   "url": "https://www.fourpeaks.com/images/FourPeaks_IconicLogo_2023.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Four Peaks Brewing Company",
+   "kind": "logo",
+   "url": "https://www.fourpeaks.com/images/FourPeaks_IconicLogo_2023.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Four Peaks Brewing Company Airport",
+   "kind": "logo",
+   "url": "https://www.fourpeaks.com/images/FourPeaks_IconicLogo_2023.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Willow Mountain Winery",
+   "kind": "logo",
+   "url": "https://willowmountainwinery.com/wp-content/uploads/Willow-Mountain-Logo2.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Carlson Vineyards Downtown Tasting Room",
+   "kind": "logo",
+   "url": "https://www.carlsonvineyards.com/assets/images/logo.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Bear Island Brewing Co.",
+   "kind": "logo",
+   "url": "https://www.bearislandbrewing.com/wp-content/uploads/2019/11/bear-island-simple-logo.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "DC Brau Brewing Company",
+   "kind": "logo",
+   "url": "https://dc-brau.transforms.svdcdn.com/production/DCB-320x320-03.png?w=600&h=600&q=82&fm=png&fit=clip&dm=1681570671&s=2317f73ec4cb07c02ea5bb1d043239bc",
+   "why": "ERR_TLS_CERT_ALTNAME_INVALID"
+  },
+  {
+   "name": "Matsu Vineyard",
+   "kind": "photo",
+   "url": "https://www.matsuvineyard.ca/wp-content/uploads/2025/10/dji_fly_20251026_102110_807_1761499533225_photo_optimized-1-scaled.jpg",
+   "why": "UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "name": "Brice's Brewing Company",
+   "kind": "logo",
+   "url": "https://bricesbrewing.com/wp-content/uploads/2025/09/ext-custom-logo-1756976961269.webp",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Broomtail Craft Brewery",
+   "kind": "logo",
+   "url": "https://static2.mysiteserver.net/Images/broomtailbrewing/site/images/universal/broomtail-brewing-logo-lg.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Humble Bee Vineyards – Lakewood",
+   "kind": "logo",
+   "url": "https://humblebeevineyards.com/uploads/3/4/4/4/34447794/color-logo-on-black_orig.png",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Niagara College Teaching Brewery",
+   "kind": "logo",
+   "url": "https://www.ncteachingbrewery.ca/wp-content/themes/sparkling-child/img/nc-logo-teaching-brewery.png",
+   "why": "ENOTFOUND"
+  },
+  {
+   "name": "Kick and Push Brewing Company",
+   "kind": "logo",
+   "url": "https://kapbrewing.ca/wp-content/uploads/2022/04/KP-black-and-white-simple-02.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Benny Vino Urban Winery",
+   "kind": "logo",
+   "url": "https://bennyvinourbanwinery.com/images/logos/logo-bennyvino-winery.jpg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Oceanside Wine Works",
+   "kind": "logo",
+   "url": "https://oceansidewineworks.com/wp-content/uploads/2012/10/3-IMG_2192.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Larry's Hard Lemonade Brewing Co.",
+   "kind": "photo",
+   "url": "https://larryslemonade.com/wp-content/uploads/2023/02/veteran-driver-david-starr.jpg",
+   "why": "UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "name": "Distillerie Témiscouata",
+   "kind": "logo",
+   "url": "https://distillerietemiscouata.com/wp-content/uploads/2021/03/logo.png",
+   "why": "EAI_AGAIN"
+  },
+  {
+   "name": "It's Your Winery",
+   "kind": "logo",
+   "url": "https://www.itsyourwinery.com/files/QuickSiteImages/shutterstock_4441558_op_623x967.jpg",
+   "why": "ERR_TLS_CERT_ALTNAME_INVALID"
+  },
+  {
+   "name": "Chapel Hill Wines",
+   "kind": "logo",
+   "url": "https://www.chapelhillwine.us/wp-content/uploads/2020/12/CBD44F24-F8F9-4537-AD58-94C633B1639B.png",
+   "why": "ERR_TLS_CERT_ALTNAME_INVALID"
+  },
+  {
+   "name": "Americana Vineyards",
+   "kind": "logo",
+   "url": "https://americanavineyards.com/images/pagepictures/instaprofile.jpg",
+   "why": "ECONNREFUSED"
+  },
+  {
+   "name": "Castle Rock Winery",
+   "kind": "logo",
+   "url": "https://castlerockwinery.com/wp-content/uploads/2020/04/logo-6.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "The Original Larry's Hard Lemonade Brewing Co.",
+   "kind": "photo",
+   "url": "https://larryslemonade.com/wp-content/uploads/2023/02/veteran-driver-david-starr.jpg",
+   "why": "UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "name": "Budweiser of Columbia",
+   "kind": "logo",
+   "url": "https://www.budweiser.com/sites/g/files/wnfebl5966/files/MicrosoftTeams-image%20%282%29.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Sand Creek Brewing Co.",
+   "kind": "logo",
+   "url": "https://sandcreekbrewing.com/images/sand_creek_fancy_logo_transparent.png",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Eli Madyson Vineyards",
+   "kind": "logo",
+   "url": "https://www.elimadysonvineyards.com/publishImages/index~~element7.jpg",
+   "why": "ERR_TLS_CERT_ALTNAME_INVALID"
+  },
+  {
+   "name": "Ole Dallas Brewery",
+   "kind": "logo",
+   "url": "https://oledallasbrewery.com.s3-website-us-east-1.amazonaws.com/images/logo_odb_main.png",
+   "why": "ECONNRESET"
+  },
+  {
+   "name": "Old South Winery",
+   "kind": "logo",
+   "url": "https://oldsouthwinery.com/images/303_wine_group.jpg",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Budweiser",
+   "kind": "logo",
+   "url": "https://www.budweiser.com/sites/g/files/wnfebl5966/files/MicrosoftTeams-image%20%282%29.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Forchini Vineyards & Winery",
+   "kind": "logo",
+   "url": "https://forchini.com/net10.png",
+   "why": "DEPTH_ZERO_SELF_SIGNED_CERT"
+  },
+  {
+   "name": "R Dee Winery",
+   "kind": "logo",
+   "url": "https://rdeewinery.com/img/logo.png",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Noccalula Mountain Vineyard",
+   "kind": "logo",
+   "url": "https://noccalulamountainvineyard.com/files/2018-11-28_16_06_08_2018-11-28_16_05_57_nmv-jp1nslhhrfef.jpg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "chuparosa VINEYARDS",
+   "kind": "logo",
+   "url": "https://www.chuparosavineyards.com/wp1/wp-content/uploads/2020/11/logo.jpeg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Thackrey & Co.",
+   "kind": "logo",
+   "url": "https://wine-maker.net/Images/RedPouringGoldStars.png",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Ellijay River Vineyards",
+   "kind": "logo",
+   "url": "https://ellijayrivervineyards.com/files/ERV%2Dlogo%2D4c cream 255%2D255%2D198 200x200.png",
+   "why": "ERR_TLS_CERT_ALTNAME_INVALID"
+  },
+  {
+   "name": "Distinctive Wine Cellars",
+   "kind": "logo",
+   "url": "https://distinctivewinecellars.com/wp-content/uploads/2015/05/logo-brown1.png",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Hiatus Brewing Company",
+   "kind": "logo",
+   "url": "https://www.hiatusbrewing.com/wp-content/uploads/2019/04/h-high-res-with-wood.jpg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Bath Ale Works",
+   "kind": "logo",
+   "url": "https://bathaleworks.com/assets/images/index-meta.jpg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Cottonwood Cellars",
+   "kind": "logo",
+   "url": "https://cottonwoodcellars.com/images/360_MVC-004F.JPG",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Ponderosa Winery",
+   "kind": "logo",
+   "url": "https://ponderosawinery.com/logo.jpg",
+   "why": "ECONNREFUSED"
+  },
+  {
+   "name": "Old Colony Brewing",
+   "kind": "logo",
+   "url": "https://oldcolonybrew.com/images/logo/Circle_Stars_flat_001.png",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Prospero Winery & Grapes",
+   "kind": "logo",
+   "url": "https://prosperograpes.com/nx-bg.jpg",
+   "why": "ERR_TLS_CERT_ALTNAME_INVALID"
+  },
+  {
+   "name": "Grape Expectations – Bridgewater",
+   "kind": "logo",
+   "url": "https://www.grapeexpectationsnj.com/wp-content/uploads/2014/08/xGrapeExpectations-Logo.jpg.pagespeed.ic.pMx4l5XWCS.webp",
+   "why": "DEPTH_ZERO_SELF_SIGNED_CERT"
+  },
+  {
+   "name": "Crystal Creek Moonshine",
+   "kind": "logo",
+   "url": "https://www.crystalcreekmoonshine.com/images/icatch01.jpg",
+   "why": "ECONNREFUSED"
+  },
+  {
+   "name": "Bontzu Cellars",
+   "kind": "logo",
+   "url": "https://bontzucellars.com/static/bontzu/img/bontzu-cellars-main-bronze.png",
+   "why": "ECONNREFUSED"
+  },
+  {
+   "name": "Calfkiller Brewing Company",
+   "kind": "logo",
+   "url": "https://www.calfkillerbeer.com/themes/2014/img/logo.20140629162059.png",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Twin Creeks Brewing Company",
+   "kind": "logo",
+   "url": "https://twincreeksbrewing.com/Images/TwinCreeksBrewpub-Color.png",
+   "why": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
+  },
+  {
+   "name": "Woodland Empire",
+   "kind": "logo",
+   "url": "https://www.woodlandempirebeer.com/wp-content/uploads/2026/04/WoodlandEmpire-Charcoal-1024x736.png",
+   "why": "HTTP 404"
+  },
+  {
+   "name": "Rushford Meadery and Winery",
+   "kind": "logo",
+   "url": "https://rushmw.com/wpimages/wpb58bc681_06.png",
+   "why": "ECONNRESET"
+  },
+  {
+   "name": "Riverview Vineyard",
+   "kind": "logo",
+   "url": "https://riverviewvineyard.com/wp-content/themes/riverview/images/logo.jpg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Bull Falls Brewery",
+   "kind": "logo",
+   "url": "https://bullfallsbrewery.com/iisstart.png",
+   "why": "ECONNRESET"
+  },
+  {
+   "name": "Cana Vineyards and Winery",
+   "kind": "logo",
+   "url": "https://canavineyards.com/wp-content/uploads/2023/10/Cana-Logo.png",
+   "why": "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
+  },
+  {
+   "name": "Esser's Cross Plains Brewery",
+   "kind": "logo",
+   "url": "https://essersbest.com/images/CPBOPEN475.jpg",
+   "why": "CERT_HAS_EXPIRED"
+  },
+  {
+   "name": "Greenfield Vineyard",
+   "kind": "logo",
+   "url": "https://www.greenfieldvineyard.com/img/banner.jpg",
+   "why": "ECONNRESET"
+  },
+  {
+   "name": "Chain Reaction Brewing Company",
+   "kind": "logo",
+   "url": "https://www.chainreactionbrewingco.com/img/chainlogo.webp",
+   "why": "UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "name": "Larson Family Winery",
+   "kind": "logo",
+   "url": "https://larsonfamilywinery.com/wp-content/uploads/2023/10/Larson-Family-WInery-Web-Header-Logo.png",
+   "why": "UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "name": "Gold Camp Brewing Co.",
+   "kind": "logo",
+   "url": "https://www.goldcampbrewing.com/wp-content/uploads/2023/11/23016455_m1.jpg",
+   "why": "UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "name": "Green Earth Brewing Company",
+   "kind": "photo",
+   "url": "https://greenearthbrewingco.com/wp-content/uploads/2025/01/0c21f745-a417-4129-b7c3-360f6aa8e306-768x576.jpg",
+   "why": "HTTP 522"
+  }
+ ],
+ "blocked": [
+  {
+   "name": "Rough Edges Brewing Co.",
+   "kind": "photo",
+   "url": "https://studios-client-assets.s3.amazonaws.com/roughedges/4o4s88rgJQqKJqmgPqPXstVL75hOU0wZ9vqQ72Cf.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA5A252KQTMST4VVXX%2F20261108%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261108T194203Z&X-Amz-SignedHeaders=host&X-Amz-Expires=600&X-Amz-Signature=a192617b888410c39e546524b1aa9cec2baddc7b12bc75f32e2364b432266dea",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "The Livery",
+   "kind": "photo",
+   "url": "https://www.liverybrew.com/maglev/assets/e0337ef5-a192-4bfc-973b-21c1b34349f6-prq1n12plo33e89x1by5fh48ejbh.jpeg",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "White Timbers Winery",
+   "kind": "photo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQephZBto4-Y0HuYQkvKksHV-wVDtmqUDElEcA57g4YrIYcc1R6ROCfC-UbgiNCDngOvUmT-SnCewX8HeBYrwP8XsNF3yEW5kNXjoNiOO2drg2NtDEEFDHKX-tSLWRWAe27AqJy-QD3Uh1bBN4d30sFxKYirnYiJdujVcKwjr9xr9PAqhDlli1oG61uoLt__q_pT7H583r-HG7_6cYX1Je9uzmcjXENxsk0THVLRC8Y=w1280",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Borelli Cellars",
+   "kind": "photo",
+   "url": "https://www.borellicellars.com/wp-content/uploads/2024/03/BC_WINECLUB_WEB-copy-1.jpg",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Forged Brewing Co",
+   "kind": "photo",
+   "url": "https://le-cdn.website-editor.net/s/fd56ef4b7f5844638792462046de8914/dms3rep/multi/opt/DSC_4427-2-1920w.jpg?Expires=1796726196&Signature=azxF1Lks6bstr0mpYW4q9D~zONFEX0suHs-FcUyseEUhhQhtxjnsF0vU6YAFQM8MWF~dbBWbyxL4jwb~BgLHLB83Az4qv4CYQVIfJx2yGkUIL77or8rlhslUveUP0UL4Crfytd-9sWu42bqOX~qN-RE6xsuSYfA8G84E3NjptiiSUAcXOVmLAMKoaCwrQmzdmaN1Ov2LXI~Du4Ab0wudD6H3ZdJF0GK~OGc~H6TYyGWQE9tQmlmkZC-fXq9GvpIlCQIm2OsOYkzY71uNkkKAUDPtQLs885aRyylQNeGToZDg6r-TRksm7qNarj1KQTWkhpgmPITwN8YvjetafWxD-A__&Key-Pair-Id=K2NXBXLF010TJW",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "HELM Microbrasserie sur Bernard",
+   "kind": "photo",
+   "url": "https://portal.restomontreal.ca/helm/gallery/images/01_helm-microbra_646-2023-09-12.jpg",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Iron Furnace Brewing",
+   "kind": "photo",
+   "url": "https://le-cdn.website-editor.net/s/7e508b8f74f74ac6bb3292630d0c2fb3/dms3rep/multi/opt/iron_furnace_postcard-1920w.jpg?Expires=1796674123&Signature=i0x0DTbJjQ5NuYEShPFKe0CT2-B2dmS5ysgBXcRL8R2PelydMSgZ5JseKKShXUbguPzARY07sLg20R0iAyqToLKjydguTfzq15-3guuNiwaFHzddADEnnyl9cT6KdIjPGl0m8FvJ5J-HB7HvdNE-lKDW9m1qzRbtdUADFi-FPXY7~s-00L8CeWN1P2uN8yLNAv5UjlqL~x27v3EBQDo8j3kVIRsc-U8UPBtUzm6LGqkoh-8pEAhJv8Frf3bEBVfu48MkqNZdN2nJ3KwGX5BUdunH0UHwa~WOV~fQFyA4Pa1uOmjQDG0BtUiC1mRkJuFbHvMSznqLjJozla46UoIDHA__&Key-Pair-Id=K2NXBXLF010TJW",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Gordon's Grog",
+   "kind": "photo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQcgl87uHxb9IwhxPi0re69z7DsepwFukCTKNIneiX-1gzdm3-25Co5tYVpCPfmtGzGroLYqp6w9wTziMxXKCDv6JtLJKwdz3G_oMMcfBNXCQi7LRsI4UgVlZ98CGkTZfz_mSEBik95aDqKcLsrw_tlpI4z989cLPjVlfw66MPH5ll6437TN48Gg6wJq8EBcN_SkPgaWR8nYjturnWNxQNXP5xjIth0E4kPiruGNzsM=w1280",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Two Shy Brewing Reedsport",
+   "kind": "photo",
+   "url": "https://twoshy.33b082f7fe8ce3a0dc4f431f524954e8.r2.cloudflarestorage.com/e2qzwotpjfhwvq8x1n1cmvxwq3er?response-content-disposition=inline%3B%20filename%3D%22025_TwoShy-2022_CAP_2496.jpg%22%3B%20filename%2A%3DUTF-8%27%27025_TwoShy-2022_CAP_2496.jpg&response-content-type=image%2Fjpeg&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=5c6908b6cf965d102aa4a40b53bdb790%2F20261109%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261109T143333Z&X-Amz-Expires=300&X-Amz-SignedHeaders=host&X-Amz-Signature=87fae4f2caeaed1a6e34f1f61d974452b66c030c3cd5da7230a29412f5f73837",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Two-Shy Brewing",
+   "kind": "photo",
+   "url": "https://twoshy.33b082f7fe8ce3a0dc4f431f524954e8.r2.cloudflarestorage.com/e2qzwotpjfhwvq8x1n1cmvxwq3er?response-content-disposition=inline%3B%20filename%3D%22025_TwoShy-2022_CAP_2496.jpg%22%3B%20filename%2A%3DUTF-8%27%27025_TwoShy-2022_CAP_2496.jpg&response-content-type=image%2Fjpeg&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=5c6908b6cf965d102aa4a40b53bdb790%2F20261109%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261109T143340Z&X-Amz-Expires=300&X-Amz-SignedHeaders=host&X-Amz-Signature=14948b17d16ac09e4f6c5739ddf9b4a176118759d25a32a0c6a9cb613aa18745",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Bandon Brewing",
+   "kind": "photo",
+   "url": "https://twoshy.33b082f7fe8ce3a0dc4f431f524954e8.r2.cloudflarestorage.com/aejq3l0ii0dddm1okie18bjc7q81?response-content-disposition=inline%3B%20filename%3D%22EROCK%20Final.jpg%22%3B%20filename%2A%3DUTF-8%27%27EROCK%2520Final.jpg&response-content-type=image%2Fjpeg&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=5c6908b6cf965d102aa4a40b53bdb790%2F20261109%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261109T143356Z&X-Amz-Expires=300&X-Amz-SignedHeaders=host&X-Amz-Signature=9e399f95b787fb679e4f5dcd9d04033f1a9f042c2576a99981fa8231ba14f9c3",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Division Winemaking Company",
+   "kind": "photo",
+   "url": "https://www.divisionwineco.com/wp-content/uploads/2023/04/Division-Wine-Co-Home.jpg",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Triplehorn Brewing Co",
+   "kind": "photo",
+   "url": "https://triplehornbrewing.com/wp-content/uploads/2026/08/Hordefest-XIV-Poster.png",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Mi Sueno Winery",
+   "kind": "photo",
+   "url": "https://www.misuenowinery.com/wp-content/uploads/2017/06/IG0A4627-Edit2.jpg",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "En Garde Winery",
+   "kind": "photo",
+   "url": "https://le-cdn.website-editor.net/s/626a1488e40b4be6922ce7a4aade906e/dms3rep/multi/opt/Gemini_Generated_Image_ujtpksujtpksujtp-1920w.jpeg?Expires=1796518603&Signature=sZlcJVcLIcE0flWWRdZmU9maxYcAWC-oj51MTLeCsTR~0oYInG~gRogdZA0J6-ndeHNjqdVJ4HsDvzYIQVDkKigHgy13AwR3muYVBLAPkp-63XqqdWDRdfL5J355W1Yu07p6Emne3YvUYq347ZZZFbmHMTVtu81rNyIbmcDgo7ZT4HQMnUvTLUGeJPMYux8bAfiLKvYKGAU~o3BA4sOVN2PJRBWa5ybXG1YJX4AiL6o1XcUiYLQahwqdLEXh0jwL7yR6R-UJ3FG2Ow0LsDYmqTcNyvGUyjxEMfhbMlTT79Bek7Ix3ZBEDwVG6z~OmhMEENH6siy1ch-UAGBEjCkLUg__&Key-Pair-Id=K2NXBXLF010TJW",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Radio Brewing Company",
+   "kind": "photo",
+   "url": "https://radiobrewingcompany.com/wp-content/uploads/2025/11/radio-111-edit.jpg",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Cella Winery",
+   "kind": "photo",
+   "url": "https://www.earthdiver.com/cdn-cgi/image/width=800,quality=75,format=auto/https://assets.earthdiver.com/media/media-2756594.jpg",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Yard House",
+   "kind": "photo",
+   "url": "https://media.yardhouse.com/images/site/responsive/pods/yh-home-music-pod-image-v072023-mobile.jpg",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Brewery Keegan-Hessier American Legion Post 1185",
+   "kind": "photo",
+   "url": "https://uso-dot-org.s3.amazonaws.com/5ef3xsvvdh7rjr4jxxu2gbqug9yg?response-content-disposition=inline%3B%20filename%3D%22EE-Deployed-2.jpg%22%3B%20filename%2A%3DUTF-8%27%27EE-Deployed-2.jpg&response-content-type=image%2Fjpeg&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAWR4J5GBGWC7YPKNP%2F20261109%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261109T162420Z&X-Amz-Expires=300&X-Amz-SignedHeaders=host&X-Amz-Signature=7ad573d185a1a637190215a53f9259169bba940e2a35f4d00b00bad40baff27c",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Borelli Cellars – Pittsburgh",
+   "kind": "photo",
+   "url": "https://www.borellicellars.com/wp-content/uploads/2024/03/BC_WINECLUB_WEB-copy-1.jpg",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "StillFire Brewing",
+   "kind": "photo",
+   "url": "https://stillfirebrewing.com/wp-content/uploads/2026/08/Our-Brewmaster-Phil-Farrell.webp",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "StillFire Brewing - Smyrna",
+   "kind": "photo",
+   "url": "https://stillfirebrewing.com/wp-content/uploads/2026/07/Unknown-1-1-600x468.jpeg",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Haliburton Highlands Brewery",
+   "kind": "photo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQcGVwz9LMiLLcu-9lnr6UnyIeTVZm65nAXsXieparn6hUZ1LM6HB3Pj9Pe5hF_flPEjoCiQ8bMS5Y-TO00bT17gc4mCqJr6ujxZxiTQmeABrj4bQApQeit9WbhLT6PVwUos6P06KSa2geZWtVo2iqTkuWaeQD3wAWPq6pqsGgg48PpItYBQuvILila_nbD3yzurpY1AdEKvN7u5CelKXxo6w5m4fuQUd3Jv0oiMwoU=w1280",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Curran Brewing Co.",
+   "kind": "photo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfci0C9fnUD4WwmslBZKyi_wrS-wvsSXOElXrAoD6SmyYrluWERk8vVlN3z6wTAMsmzCNJpHtfdrZ_phB_chb9fIUSy-Apuz9FW1BAC3LMnWHySG3VwoILzElZBT7kx5nwYcUgXfGsP7cEjSlJKVndFv_FRMfVdfnOId1NNyavxKVL6ARkZJBcC_onCAn6BOhnO0XNhScUxkjQ1xZm3arV7VSK0RAH_PzyuKjetY_Q=w1280",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Amorphic Beer",
+   "kind": "photo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQeuhxPK0cZEtnWQpZnIjWne5iNfmcaTpQVrjjt3pvUKBPzS_nYykGEFFieR0aP_Cbh8oVKN0LylQ2Gqj7pxLui6shVEK6mmjIe5Td4qiNkQvJg8c-_pBx_LWJJaTYRO7OVg5mg6afYIKsL7KJSx9F0N3XlYLvuHappiDAFUiR5mMWnhuizvyhIXg-vnkzB20eRDmSG-A0NvHAcRwllGWUqIT8pmyUIj1eopWdgiAQM=w1280",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Brewery LaHoff",
+   "kind": "photo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfHp89jmmKh0xzm7ENz9PVXNZJgfX7j3XDUCIUsOx_76GyNKpm2m0NT98KxPzA4LleZoYo4EPuBYKSO5wI4RY7rkxSeNE010rjzpWX_7T2NCz88eBPzdc1X6X1yadX57xulpa4ApWDbFKWD3fRddLcuO80YFI0-TwdbuF-E458QJXwoxmjuG3TD8O-XspdZd3Tf8VdRRoqcskaEYUxpTNA689HzDpACGrvJSTZ7hOY=w1280",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Watershed Brewing Company",
+   "kind": "photo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQc6D1aQWV_9_RcLqZQnLFLT0cEtU61JxGf54EuaUV3WuQoalWk1bix1MoMMzA5peC_H7WoBIHJXAO_ecdWwz-3oU2XELZOSJgRg73ZYd2N_xhjK1CLDyBwSthgi59-pkDv5YxoEU-fgo2fC_jhcAHVSYA1XaDsJfpkJGYXmFbcxhhJl-ydtyu5NBaPp9Ztp2BGaSaig7rYWKZlLuA_1Don6pcE5GS6N-wBtezKCGsY=w1280",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Ullsperger Brewing",
+   "kind": "photo",
+   "url": "https://sites.google.com/sitesv-images-rt/APXyLQewQnvsparzjne5Abm97_bWLOGAWTGfsNT-wlpWvggRhiE8ilmAOldk3hZFgY8rwXE45-vDCe0SC8REZAxV5D4XW4Ru3s92zEkfZCCQeM6DvS8PIvdfYswxbPSo5nHCzhpHeSioJp2q1BJtFhIPm6IGXX9We16cW7HZ12D00LSJHvdphoKD_O40xBUkoRATjG7RFnV1g2CAo6o2eSYdKZI2Z2uheKIqAfWTRE0e=w1280",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Fables & Feathers Winery",
+   "kind": "photo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQdTYBXv0nkceJ6ff1XUQJ-ReTi47dRAl7qg4zbqgA9MPbVCspYus-meoV79gQx22d-08YgGQT1Z6bwcIrZ23-IB2YUrfPTzGPMoNcf-mx5mlQtn6iE1w32P6b4xh2zKhbYUEVd5Kzn2GvBQQ011-Z5ZPSKhIqe1k1Yjc080eGzKfKyUxuA3umLe-vrPQ3GiSerAzwwFOEWp_TmdFLLtgnYm9jUkBQibF7E3YGijYbI=w1280",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Triad Winery",
+   "kind": "photo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQcDWbwIOff6_bTOqkL_EQxnnPt1AppG8Wqh-7h0pcFkmlCvohxgH1MsI84vrdtBNnml8OAp5YY3_hxK-n6xGPVZ6NvLtg7cEc9SwMEskOctfqT9V_7o_Pib37ZA6Jb_O18gISIgdLbKovPzSiAb9Rt0JbGnHo2dLmH2-Efzem7XHwjQNBH-MMa8dhI34l7a7mbk5Ex_3Azjw7Vc0hIiEZiGymqbWvDYudNxTf4u=w1280",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Marble Creek Acres",
+   "kind": "photo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfYy83G3-MF-IjGDleQo_-DH21VJG115IQyyUWJtA6wGHa-AvCgtmrO2FTaOuYyn3wkBQmc2otLqbdvvTCP8Qkl3Mlie_pRHba2As-neXZRMtBcpV2GHm3rCHvzeZTnVF64smNRWeySDcBrfFKs9lXUaC72_tBWxzLBPbiwlajWbCFQ88XWUMGcBgmEzf5yQkHaXEzdrA7YTrhMyM84sRYDl-aawccBJ_fm-013=w1280",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Urban Consequence Brewing Company",
+   "kind": "photo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQeFwPxDKeptHNlrl8K0bkRwzTBXS5-iEqgqIdWXsUcxKGVyEAYyk33ZtGksBb4bsDF4Ha_zXdMlQLPC3bQt5cQ9ktqOuzpYoAlQi-G4bZP2GxDklSpr2l7N9EQwjd-lk_JSLgVqHx36cZroqMk4KsD2aTRAdb1MTwdhqjHrXLO6bqhAjmsZHtVTMVHRQYk69cHJ1KYsKRIo5Cs7WWV-cTK9yz4yOhU6IeScCuzdhWo=w1280",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Mad Malts Brewing",
+   "kind": "photo",
+   "url": "https://sites.google.com/sitesv-images-rt/APXyLQeduw0mpzUQ3YhaMbhE2RgztmXA_zY0OKHYqqbyTPGdu8_pzP7tGHlupAlkD94ebpV9Ce0-pKLE9KstrnP-Iw2uhAqq2GDThkt9CX0UttFpjXykjM5r-aBq4pWmFGVLZDFqxJ_upRxh2428vSJRWoiAW-wW3RQ6JGvOVvr7gnUP-7lOWtfVFg5X1SwtGi9--yBthRS-5hCUqnB-c2WrMd4HJLZz7a-FaEC28_Yc3u4=w1280",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Pelican Ranch Winery",
+   "kind": "photo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQd2ke37P0kcIsEob8JlF6h9MWSkOIkLDllOxWkE3QGwEnUAxqnqmYDmTeIHkA4-J2xbiQLr4a7Y2jYcTFUZmxmwgetP19QcHwrDNRrLp7LQCDjTYIP_Dve7KqGC_ti69mtkmhtoRS-R5REzRiDL6FJWI3LE-j0W0ZHDKUCoNvEPhEh6QT_HBvi5qITXHw982cqhvpDIneWvrqGmuuew3NrXPHlLPkeiSGKd0AxO=w1280",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "3 Iron Brewing Co",
+   "kind": "photo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQcNDe7tknAxdNYFLC6-xCiJ3vLArjS4O3hSSbP1rwhMF2KgKQnQfOKHx7u86Ge16eAnTHgiZaRazuMy9OJDFJvxgkTd4hdbI7YDrvzzks-0y7yXq4SLwbxj-G6mbPALUuHvc_OiOTXf-LubB34ks-KFfuamaSPtC0egM6Bd2Hu6SgDUKPLa_ImtZuwLUAgyqUOxLQiMO7Qvw4-Fhhs9YzGvg_-NSd9C2S9WfMv_=w1280",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Fort Selden Winery",
+   "kind": "photo",
+   "url": "https://sites.google.com/sitesv-images-rt/APXyLQc_HDHgLONIAI7ueco_F3vnpTq4vv5gp5mEilGQwaN4DOeGifwisphC1NAO0KrgfNGxxPhM5h5WTe5eOg8hhMag3B0foHa1sHEbJnKmipCKDROEUwvTQhBXzdtWTcn0vohzTDMCGHvFxldo--fztpRwCg=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "River Mile 38 Brewing Co.",
+   "kind": "photo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQdjl-SwBdAsReM2nbQL60ep1mdK5iPEyWiJacLOjr6FGMv61S-H5B6yGoDm_ZNz-6N1lIihiEtLvA2mLt9hS5OLEKUD17Ul17YbyuUh6UjrVaboql30dy9VHhmmwGaJt9Ows2eygg_GWp07cx6Dk87GH33FPIIQPxiEeyqCzh3NLk0Nb_JIJir97N2quFVo121KcODctPTi-qYRMKs=w1280",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Upward Brewing Co.",
+   "kind": "photo",
+   "url": "https://www.upwardbrewing.com/img/upward-landing-page.jpg",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Vashon Winery",
+   "kind": "photo",
+   "url": "https://web.archive.org/web/20070824123842id_/http://vashonwinery.com/images/VW_photo1.jpg",
+   "why": "HTTP 429"
+  },
+  {
+   "name": "Break Rock Brewing",
+   "kind": "photo",
+   "url": "https://breakrockbrewing.com/wp-content/uploads/sites/21/2023/08/BreakRock67.jpg",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Azure Hill Winery",
+   "kind": "logo",
+   "url": "https://le-cdn.website-editor.net/s/40d2eaded2aa4f82ab04d90deb3a0b8b/dms3rep/multi/opt/azure-hill-winery-logo-white-background-1920w.png?Expires=1795912204&Signature=ILXQXqfpEHGj2gKxIa74q5hCMt6BHjJHK~OMZk17sCLKkuwQFEu1hLxdwo2~cdcw6h2E~whPkMqQhMvrNFd1Py-9bYwm8karVzWCbOd9Yfzcs6Mv~78Qhh9Xbr45zUdtR4lIbG62CEp2kiWOrn7lwLDKV2F44MENYHEsWtLWQIvw5ISRUxcDpaXdChRbN62flEcyUX7WixPnSGVoBPtSF4zHyE87M8QvFX-vBmrusLthRdoHcTOK7PlostyCIynOP3x7jUUMzyRYQa7lFDVB4WhbtVnmePRuwr6lRHnoZ52bIbyrHxF7EEmBbijd7VN4Yzt5Pcu3NJAP9n5P2IRWYw__&Key-Pair-Id=K2NXBXLF010TJW",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Gravel Road Brewing Company",
+   "kind": "logo",
+   "url": "https://private-us-east-1.manuscdn.com/sessionFile/otEh9bLkODJh9hv3ulIlqL/sandbox/CcrCBhIqoROuX5z2vzihiK_1789761978094_na1fn_bW1faW1hZ2U.webp?x-oss-process=image/resize,w_1200/crop,h_630,x_0,y_0&Expires=1794196269&Signature=HXruf6gvZ4ePJc21wqvOQcmb30qiRhkyVi5Il0Beylx2bf0XDpvghXB1YYcfWn4F6H6E6-Zm~3A9mMMGtBM4o~Ng4NjSJnM5VTFqoTLG29ISip0vEj4bY4VSFue5Q9fnDUjif4NLRDHS3CsnJ6QjWSjqI8oj~Uo~sSQsohg7U5J1Aq-KcpVr41PkqhBv2hU-~vitd~ZtTSachgGGgHqjesCqbRe-Y9Pno5VmxVxB12GXEzMhebbEKgr-ks~ifgI~QUMS-bnFgk7EciT77~OfMHQ65e6MJoheQLHN7P4ZlqizWs~0VLEfGIyfZVMN1XITPFygB7iQHdLH1D5OnJxuWw__&Key-Pair-Id=K10M74EMLURLMC",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Lucky Sign Spirits",
+   "kind": "logo",
+   "url": "https://private-us-east-1.manuscdn.com/sessionFile/JsIad60oOr5HL3uXfzjVZ9/sandbox/VC6aJxx7L4R0LXaeX0gATk_1789577399266_na1fn_bW1faW1hZ2U.webp?x-oss-process=image/resize,w_1200/crop,h_630,x_0,y_0&Expires=1794196277&Signature=WsrMO-A~Oi3-n5gQr44ZbseemZ~0H5JJhp0Qo2qyJ7VROBLN79BWp9KgGxHV0rpC~0AGnK8gixTsEhRVb0iewrWbrPi-bZoyajO8Wq40MJCi9vp5Wc9PqZ7HWXo8twOtJDtuJ66trELzVX94sIe15Lc7eTF7bTkFL6PgX~zGiFFgGbiRrtXhuYW4IANi5ZJfAU9mgczl83FvV1mUJaHgZzfazry3IpYKD06f5vxG0Vs9KGvw7vR7LbHiS3MgLaYGlctKZXkr~tIUz58EY8oHPyoZz3aVWGpoaPhYZpXQ2jdutyrruYKQKzHg~IHc7RAj93ibQRum4LFwoK7YphUieA__&Key-Pair-Id=K10M74EMLURLMC",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Lucky Sign",
+   "kind": "logo",
+   "url": "https://private-us-east-1.manuscdn.com/sessionFile/JsIad60oOr5HL3uXfzjVZ9/sandbox/VC6aJxx7L4R0LXaeX0gATk_1789577399266_na1fn_bW1faW1hZ2U.webp?x-oss-process=image/resize,w_1200/crop,h_630,x_0,y_0&Expires=1794196277&Signature=WsrMO-A~Oi3-n5gQr44ZbseemZ~0H5JJhp0Qo2qyJ7VROBLN79BWp9KgGxHV0rpC~0AGnK8gixTsEhRVb0iewrWbrPi-bZoyajO8Wq40MJCi9vp5Wc9PqZ7HWXo8twOtJDtuJ66trELzVX94sIe15Lc7eTF7bTkFL6PgX~zGiFFgGbiRrtXhuYW4IANi5ZJfAU9mgczl83FvV1mUJaHgZzfazry3IpYKD06f5vxG0Vs9KGvw7vR7LbHiS3MgLaYGlctKZXkr~tIUz58EY8oHPyoZz3aVWGpoaPhYZpXQ2jdutyrruYKQKzHg~IHc7RAj93ibQRum4LFwoK7YphUieA__&Key-Pair-Id=K10M74EMLURLMC",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Dead Lightning Distillery",
+   "kind": "logo",
+   "url": "https://le-cdn.website-editor.net/s/fb9adf4e2b6445fea238572a4f648897/dms3rep/multi/opt/logo-1920w.png?jxl&v=jxl&Expires=1796306306&Signature=ETBndwDEwCLXK-6kVY27FtSxnKRuDvYarAtcvHe1cXEAlv8vXCtWgtagC-zW9b5GtzgH-vNuDlkZTULBlg11QCGtT3NgdxbOhewOpmnoS8bYJT8Mjm3bozhi5XzWw9UCBQZ3SoEISws2JjXq926lA~enYg8J-DH9Xd0-iP4uJ1v1yAh2bPACZJO2JlU3i6lOR4UAsDLBOBRhNdWHkVnUZiMRJSL~oamFpr7A~vl5KMQwGW0tdS4cpot47FnhXSSjnXhtYhohMrDZX7CThKmeNANE4YZHR~CMyBo3uMGKZXXApJAy0ds2EfGgfvgzDsh4T3Cg001f6paZMfUTpC2~Cg__&Key-Pair-Id=K2NXBXLF010TJW",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Brewery LaHoff",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQcUHEC7eH6E2IWY2eLX0wl7pbg3krcRxiNB_Y4LBDAhjwCFERcWFLfSuH1NWAgPJrCwDabfoIRxeeUsvfs8CxslkkAZfYEjQklhf6z3PrsREXksLQH4FVuqTp4rxkw-iSfR67E-P-An9UNtYAbuX8WR8g2wJH2-_1S_LAWMnbcHxbuRL1brGY72wOpG=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Skunkworks Distillery",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQdKkXLYds8LgIXM9MUZWSQKv_BPlIk-JTlLlYgW4VH8tH3bnMqOZRP7PpfRlQxDX98sdqYqCWAB4muEn7Inkv_hO2qE-4UXsOoNg0VxNqsrBJnbQIZuQf_Sb7bC9bQwABBPqWzwaO6j9Ri987IIh7TfjKuNWcA1aZeVrPxYPeJVGtjoh6hG0seJQHxp26k=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Leduc Brewing Company",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfUAM5Rh9bRdOJxMjwmU50_3HN05V9UI2Af0rH2MYy2-plJjug97E4afvulD1OxwiGPiBXyFRYpRB1w12Q56Mtv6O8AjeM8j4iB1NhfWc5Vx1SJdRNbwF9ZvIJvwnD61cQbzqs79Y-MbN-6snNDGTLTQK7VkhpJjsX1_QPHyIQALpZ6TxhuXKDWa7crZvw=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Maquoketa Brewing",
+   "kind": "logo",
+   "url": "https://maqbrew.com/img/oglogo.png",
+   "why": "HTTP 429"
+  },
+  {
+   "name": "Broken Hatchet Brewing",
+   "kind": "logo",
+   "url": "https://brewedinbelton.com/wp-content/uploads/2020/12/BrokenHatchet-FINALVector-FULL.png",
+   "why": "HTTP 429"
+  },
+  {
+   "name": "Triad Winery",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQcLq9O6-d_KdgbyrJ4PIUG9GSNVY7liYktYajq-GfI_-LfmuyY0NQMVlFF8bUBilDt72-WrmpU_jTTm9UbYfi8gOlx70_15k2V80DZ7Kg1v0VEzmDJ2dKLZMnclwjJ-XrgAzspAyq1ssdFYoMse8-DK4rq8zgNvU4teQFXlq5l0QPQrMGJAhrwH0fuqo9g=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Marble Creek Acres",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQe7jY6h9LpQ6esNbA4JHylGat5ES2IjQBVW2PkODjqDZ9rWotlILbunmGqKP1TgRjhYXz3UaDlVhepSkhREnHiDs8wEiC0s8qY2KclMoN68dwZYDDbCwJz4shd6sEKsoa1MS5olJKy7TzWXzfgF9Xfy1b1_1CO7DyGxMOmpB8wRQBkNR89lq9AownrC=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Chattabrewchee Southern Brewhouse",
+   "kind": "logo",
+   "url": "https://sites.google.com/sitesv-images-rt/APXyLQduSd1SUwL44gCDda-_K5lolhF2ASKpz9SPvalyiuPK90elmi-MwzuSkb8p6UsbAkwTSug7_Byvj3wX8Hp1Irjm64IuHa9LKLnqD278Xlx9Vux-tkbaF8RTpdTvCUOMjD8jJ_2_3FogCQSj6EyNf6ZF2Ru24MMa56RNr9VkLMt94dPxGMxahP6wvl-5v-Q=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Chattabrewchee (The Hangar)",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQduSd1SUwL44gCDda-_K5lolhF2ASKpz9SPvalyiuPK90elmi-MwzuSkb8p6UsbAkwTSug7_Byvj3wX8Hp1Irjm64IuHa9LKLnqD278Xlx9Vux-tkbaF8RTpdTvCUOMjD8jJ_2_3FogCQSj6EyNf6ZF2Ru24MMa56RNr9VkLMt94dPxGMxahP6wvl-5v-Q=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Urban Consequence Brewing Company",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQd_g5AI4rFdM85I0ZNZz3CmKB7Ud-d_3qY5mYo-WoTa05N4BPaCaDndPtbKLYjCFAwi6AeqsjYTqeCjtbW-ySyMg6082JM_mONIYjlPmeuy6nhVaAZViXx5Y3zV3qc3MGtunB2Eq9sizjEsNy9BsihsQ7bEm15Q6qOPVLi9l2FWbwe0bW36JyftdngdzuR6BTnYSplnFGC42KtbVRdbeqS_hIZiGnPKKBtk_1lwZ48=w1280",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Harding House Brewing Co.",
+   "kind": "logo",
+   "url": "https://storage.googleapis.com/honeycomb-uploads/campaign-media/163694d3-c23d-4014-a387-d75a7ab429fd.JPG",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Vertical Spirits",
+   "kind": "logo",
+   "url": "https://verticalspirits.com/assets/images/nautical-desk-logo-c-2041x1362.png",
+   "why": "HTTP 429"
+  },
+  {
+   "name": "Leaven Brewing",
+   "kind": "logo",
+   "url": "https://www.leavenbrewing.com/img/LeavenLogoTrans.png",
+   "why": "HTTP 429"
+  },
+  {
+   "name": "Tallulah Brewing Company",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfTYlZ9r8Z8kOOzJQ5zs3fp-nSY_F1FnX2ufzEX48EuwDJ_WRG9Y6QyVlwZ1WeOz_DD2e8IGNCSnD8mozCNbCKmUMPrqG_amhcSB_yCFMx--rN7WkLmMoTYXpNoJEXXvm7DXBH3gw9F9KUsbMxHXmN2v6oDAqIrQi9l-AX9KpLAj5EnO66HHgfGCJM0JN8=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Mad Malts Brewing",
+   "kind": "logo",
+   "url": "https://sites.google.com/sitesv-images-rt/APXyLQeoVEWpld9-Tf12SDp9clkPBv0Z_o2Xs7ByOE0IHrMDGvqwqmwiOI8wH9R_Q0nCG-BVQ6aIKCkr7V9tL3Kh9aibR2XBk2Km0cV9Lxp5Gdm-7geZiR7pCZJGT9mswlliSVK7C1TbiURzdxmsDRfu3P1jOCDmtdLWju1kB8NmcqErdZnBbEjjMDpHzkCgRFw=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Poco Montaña Vineyards",
+   "kind": "logo",
+   "url": "https://pocomontana.com/wp-content/uploads/2024/11/PM-Website-Graphics-Logo-without-background-10-23-2024--1024x473.png",
+   "why": "HTTP 429"
+  },
+  {
+   "name": "Pelican Ranch Winery",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQcaNy0_A-JePWify7MmQvaax2jQVFHPQfTaRyINjJLPeOW2XJiTjiZqL22asFFUSiaRy4gPxQxqrjToFLOY21rpg5j899FCFKiv72Vn6GxirZOoOXT3VU4MrapeqrxnsjrNibPQHWMn0vOghW9MrqwpmxSoMYcfcOJm3bIjI5D0GcCDrrTrklBRsHLhrQo=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "ManyFriends Brewing Company",
+   "kind": "logo",
+   "url": "https://manyfriendsbrewingcompany.com/images/logo.png",
+   "why": "HTTP 429"
+  },
+  {
+   "name": "Appellation Ventures",
+   "kind": "logo",
+   "url": "https://appellationventures.com/assets/img/brands/3-putt-cocktails/3-Putt-logo-home.gif",
+   "why": "HTTP 429"
+  },
+  {
+   "name": "Thirsty Mule Winery & Vineyard",
+   "kind": "logo",
+   "url": "https://thirstymule.com/wp-content/uploads/2023/02/SchitzCreekLogo.webp",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Fort Selden Winery",
+   "kind": "logo",
+   "url": "https://sites.google.com/sitesv-images-rt/APXyLQemOZ1LN2kWniXhGQQrLI5rTgt8n8QtAgeBVpwIqgu75W_sIOKBv19nITsPCHgfChR_dzgJaTOrwBDMgjQdIl-fNnqrmfFBih9EFsXNoGRTEB9yBOTmU--qu-9Le8A8rC0E5TNGar-SKelVZlS60zwWgg=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Hawaiian SHOCHU Company",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQcmyQIRxj5F3gzjW1doHbxie37TjE3TtJH5AViPc2LML0sRFq8SnRgS-qWQLB8u9NtNcqNmxa4opyVmcPLS7Bsz3uii1JCYzxHRJfkB2_CeWEAwPr2KHjip7xRzGfewVoF6ejqZ0gdUjT1fsBLxv16iJ4VA7jy6hbf9fAlXgTbtYMGwYuQZ_e2Uba3VqBw=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Prairie Street Brewing Co.",
+   "kind": "logo",
+   "url": "https://psbrewingco.com/wp-content/uploads/2025/04/cropped-apple-touch-icon-180x180.png",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Upward Brewing Co.",
+   "kind": "logo",
+   "url": "https://www.upwardbrewing.com/img/landing-imageWLOGO.jpg",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Fireside Meadery",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfMJDRtf3n_lBmnZneG7ubsX7rUUO0NYn_1NUrqbfBIoh8Sgt-qWVagRfX53p0yfl9cLRwo-0CTpAw3CMzN3QCyFEtYELNPD4xuW5QIuPXuv8ubb4PDD2_Ocg90KmCTMLQuZaa_-02SAOXNO5S2Dpql8cPwFqnCMVh2AgTub4-CBj8GGh9MaSaRmsKLjjc=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Birds Nest Brewing Company",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfUdtjpQvZTx3SQKB7mlYDl29WHRBgzo2pEw0xGk_9PSs-WYuPAc7nDWFiPRKxj7uH2Yu_FFXKTnxdsBeXD109zMrZ9a7janS0fMZ6qn9gsvo4Zs6duahOeCYcMxUI4hnuUa8z5e47O_L4lyLAkYGY2mVK4Bgd7AJ26GVOwkidqHHry6z-WZ48cbq9fl5s=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "9 Mile Corner Vineyard",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfHReBe2e1PMQsiZdj43pNb-rci1AwLeTtMnOfLQY7p-GcwWtDzTaepj3SB96Ok65pq13Kb0J-AKalz3eV7PNBvL1m0vJ1yrPftFcIQu2HWqWHe5OD7ZZaKGkyWOab4ayQxCk2lcnWPpmipttt_foGg4pou_7fRTKmTrm0k5nC_xz5QMwh70B0L3absuJA=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Blindhouse Beer Company",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQc8gnKbDavDm5gubbrqeNzcDJHKBurb8j9q1VMWnaKATrJissSAckU3sj9guVn-bW3qWRhUq4-tTOYH1eDAEjjdeHTl-jL5WH0IV9hZWsgjXXPg-W2IVPn5dM1Y5Nz93dtcGQLQON0nlu6T4ZSNXeRKwiUKzhQudmEMmpXgt99bwRAmq0rKMVzkxcJf=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "River Remedy Brewing Co.",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQerMI6qfftjLVlJ18pqKDrzEbf3wwm0zOUwOhHna0-IcY5VPDyw6iJjXuu-d_zoTINP-PV-TBucH0A4l8kDyfuZ-1DUcZiodQGJkMPvuTDuHy6-kGChrKFdMGB5QdDIxM7qNdW2iFcWgQS-Dg0dQgFdQ2eY1cPGgkP7S8vSvL-RIJ57-od0gM46eC8k=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Rezabek Vineyards",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfEf6gLzyZpz7nRHehagHvmnpvnZludjn5wQdgDEUSQApgZi556WuCQSqzMHDK1NBjcGwlo7wPJ1Lr5azn5qSASeBCrnraWGs4mICybN0sVSepl2CXkz_7FSRokbZ6ahcEFsG4lo1jKAwzjVTceJLDB_A1A1IcXyKhzMXXBD3UNdODLtbBgOwR4Wg=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Saltaire Vineyard - San Juan Island",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQcAZvNCxYlqriQz5p26aYnt39cI5Pq4O9KRPVcYmHcBZhlNxpMFJSjseeodthFbKgPsN5f5ikdfDqaRrW3worKRrDF0bs-NBLChhVLCRzDV8OuQ5fm4lySePndtVAvqdjllIl6yNTLLLhFgLet3DeC2ZRiWuqm0CfTTAN0Cl6fko-E9CQMi4y6eoUQ5UwY=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Cork Mobile Bottling",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfP52icsYwxmTCzI_zrwBRalrou00AbMwaLm7nbOJekRDFZg2sh-K0d5IKqYfknNl8-K9elOgKlTxsWIyNgdaCiQNFvwMHE-fBhaYMVxishafxDOBx_CAMWdpCpfYMScTc7wngK8Sz35JdqslCMZuSyHk3G06jbkI79NH8=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Four Gates Wine",
+   "kind": "logo",
+   "url": "https://sites.google.com/sitesv-images-rt/APXyLQfD3_jMW75l5zp8XOvFOGbynRAKOTOho-m3vHruKevyJGts55x4UDX_6LTFsJZDzmdMSbEPcFNHDHiiUhdju6VvAzm0Mijp-mDh7q7yiDwyUUlPHoY5iPT240ZBzo5agLWj2Po2gjnSiNOzIUj5yxOvIdQOPf76twcX_tywHhIaWFgluSBxM3VmH1rpeee3dOgEZW419_Z9NKzJsdYBuzM_RqZxhbSoP0Axj9khQrI=w1280",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Divots Brewery Taproom",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQckjRT9oqJelLDww18SxdHm7Ui5LylvpDJOLeihVH8tK4X68WGdB4w177DotlybdR4ZgjTXfnv-ctYpinI3M8Qjf9BYldgTf0HiutoIXF0UmrSRiSX34DHxf8K2n0Xl1F9M532g1kd60Lw4sVckAGSUjVnkY1mFv6P2MZ1P_bid__SYJwGX_KxUPXxe=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Black Bridge Brewery",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQeQw0V1XXsnxntN5OubbNIzgs0jDshIX9XJdQoFdDNkKJmpnlZ6javmnTroOKzINUg21vOx2kfKb4kO8ENL_YHZpo1hRGNHSxbMUy_HGa1Hk--FxCfhlgKxUqx-tk4mJLGTJakaJTmo0kq52cU6PmhXeAALjDZGJDyt01uasd9185rvceJLnC9Oai-UD5-_kel8zYsQVzo2Gk6zgK3fsw4ZVg",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Deaux Run Vineyard and Venue",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQd0iHkRXBVJpXhlrTMXzIraAXbvVSMc9S489enYiYuZNASDYz8JIbZEcP0QHTHaR9Jm232hzgLlSpCeVdHvhQsgy7USqNjquc3MxI8Mcio4_b6neeinRBCtkZUtc2ouwrS2XMTALetsJBKKsGBUCtu1J1BcPqyzXs6i7e6DMIYaZw8-fEZj9XVC8jMi=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Fighting Hand Brewing Company",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQf84lUoWSAT8kBZVk762GWV0KaOvkZOETbEPnIGAqSKsnEjb16RSzjXfDVMZZ_S86YMU2Qsv-ng0d2AckjalQd7zKE6egHZCDgPPVXkha6F9OQxRM6L5Ekbu2BC1vGEdROflvDhgRoGQhb2dy5uiXUvc8dxC7Uaa_CJ1-dOvgFaRFJDA4iEylbq1sLijPQ=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Mythmaker Brewing",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfHQz7TbelJ-SaQsUYv_fo_w8lL1zqn1sjieIrSO7EYbuuXGtdyJao3bCwGVvcOM4C5yjtKbengkwZS8Kys_KaUDAbRHAtwb9mbrGfYlWwcaf10UXZbW_AE2c66qvSGwPk-0Oh7NrmSaw9dg1IRiDSaj8tyU04AFjYWXhcDwM6rcxQiWccOXz3uk7Ux1tg=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Airline Brewing Company - Amherst",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQf5c9TW8vcsJPAjOkFLj05rSJo_Dn4bJSrcWkwEb1q1IsEL9RfnujlW68zCaAfBtydhzRox8cDw6V4Mo8aMPSezpja3cMgid2-JblSB3ti6HUeLmcklbzHPD_Zdloxj0SiKsbS0gkmtiBl1ZamAbLTwcXurJK8JtZuNyNb-p7w3iq5eYTm8mBoYHuVZ0bE=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Fox Winery",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQdb894HQygqWYTOeRdbpO2uMpdavx0IXjLN58eF8F57zAPdiYn9oUpgjesDKLUbap6m5ahXLVJm_4UflD-6TW91gKVD3MmkbsenNj1lDTKsC2xPI_DECT3H7Mp0VgWBtiXQLuaGx1aL4jtXL9fw0LbDfpejI3SRttDtMgqOzVr1JSYHud8ZxFQbJEtb5k4=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Bearded Lady Brewery",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfyXjFFSvQDOMI-ccB4NYLiMEpUREDQYfB6wd1d9-0eaehbRRsYjQSQqAy832-pvW5UxX-zbPVQ_W_5wG-SW_ritSSoTBkaPNlQVJPV_vWQexPQhIEhRTKxgQyv50UhUt0xUQfktYaQmSNQ1qYGKQxkUOQeM-INqb0sqPFLjt1hnUzveYe779kohl_d=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Cellarman's Pub & Brewery",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQcYWoEFeruuBG3caQhTTx46LCOIY-O62UNdY_NiRD8V4_-5ZXfsQ5kSDkjG-yCILkJx0Nyw-rMOvYFqRnuisEgHWlZPjC-uF4oKB0lUsDU5MaEK74XUMXYB703oz31_3pAmM8trG3o3mQUOW_krIoS7U1m-Iw=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Chattabrewchee Southern Brewhouse – West Point",
+   "kind": "logo",
+   "url": "https://sites.google.com/sitesv-images-rt/APXyLQfwxQe85f2PGwK5oDxq_YUUIWc-cGpmNMbbXjmCWlt4EL6p6g3wz_TZZmQVe_Xg-vQKH8MBEgn7RQlOlwuyqHylVNL9aQmzaVh1B8-WgRzzEE_N9SHovB7J5LLLnL2iyKyJGuV2pIs9wyqUkXPjqZ8cVbY2CkAUHO6qrdMNYnr8D1lQhuRurQC50gOb5ok=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Elysian Fields",
+   "kind": "logo",
+   "url": "https://cdn.cookielaw.org/logos/11821760-d248-4745-b43e-10d85e89e988/1f3c14f4-179f-413f-9392-37e2ae900df4/7af4edd5-194a-4330-954b-b704a6365360/Anheuser-Busch-Log%D0%BE.png",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Foley Family Wines",
+   "kind": "logo",
+   "url": "https://cdn.cookielaw.org/logos/static/ot_company_logo.png",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Nickel & Nickel",
+   "kind": "logo",
+   "url": "https://cdn.cookielaw.org/logos/static/powered_by_logo.svg",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Garland City Beer Works",
+   "kind": "logo",
+   "url": "https://www.garlandcitybw.com/wp-content/uploads/2024/08/garland-city-beer-works-watertown-new-york-craft-beer-1536x1024.jpg",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Toretti Family Vineyard",
+   "kind": "logo",
+   "url": "https://www.toretti.com/wp-content/uploads/2018/08/cropped-Banner2.jpg",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "New Belgium At The Source",
+   "kind": "logo",
+   "url": "https://cdn.cookielaw.org/logos/f4100761-01e3-4c29-aa58-833fadf1d351/0193c12e-19af-799b-b332-080ea4d13508/9b67fd0f-0487-435c-915f-a111dcd90ba0/Large_PNG-NB_Logo_MASTER_NBB_Stack_Red.png",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Antimony Brewing",
+   "kind": "logo",
+   "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQfZEQLPmvKRRXFzSEfutbAuSA9-icynB7Yt1tUYobmZY3Qk3glRop2oDnt2jFMb9jtjF6inhcQeFBNB52MJyJhgQnCV46qqdiE_c-4aaRugz5cVgrMHrY4cFVKnoZyLbiFWOhIQTbKtEwpehhbnlD5QYSHaiBw90dGrMlMcNWwZ1xrkIZe1s_4S-X3Q6so=w16383",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Bella Union Winery",
+   "kind": "logo",
+   "url": "https://cdn.cookielaw.org/logos/static/powered_by_logo.svg",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Littleport Brewing Company",
+   "kind": "logo",
+   "url": "https://dpwigley.com/littleport-brewing.com/wp-content/themes/strute/images/header.jpg",
+   "why": "HTTP 403"
+  },
+  {
+   "name": "Damm Vineyards",
+   "kind": "logo",
+   "url": "https://www.dammvineyards.com/img/logo.png",
+   "why": "HTTP 403"
+  }
+ ]
+}
